@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iraqi Filament Tycoon — Baghdad 3D-Print Empire</title>
+<style>
+  html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#241a10; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  #app { position:relative; width:100%; height:100%; border-radius:0; overflow:hidden;
+         background:#e8c98a; font-family:'Segoe UI',Tahoma,Arial,sans-serif; user-select:none; }
+  #cv { position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; image-rendering:pixelated; }
+  /* ---------- TOP HUD ---------- */
+  #topbar { position:absolute; top:0; left:0; right:0; display:flex; align-items:center; gap:6px;
+    padding:5px 8px; background:linear-gradient(#3a2a1c,#2b1e16); border-bottom:2px solid #c9a24f;
+    color:#ffe9b8; font-size:12px; z-index:20; flex-wrap:nowrap; overflow:hidden; }
+  .pill { display:inline-flex; align-items:center; gap:3px; background:#1d140d; border:1px solid #6b5335;
+    border-radius:10px; padding:2px 7px; white-space:nowrap; }
+  .pill b { color:#fff; }
+  .dot { width:8px; height:8px; border-radius:2px; display:inline-block; }
+  #cashPill b { color:#8df08d; } #iqdPill { color:#d8c49a; font-size:10px; }
+  #rankPill { color:#ffd76e; border-color:#c9a24f; }
+  .spacer { flex:1; }
+  .spd { background:#4a3524; color:#ffe9b8; border:1px solid #6b5335; border-radius:6px; padding:2px 7px;
+    cursor:pointer; font-size:12px; }
+  .spd.on { background:#c9a24f; color:#241a10; font-weight:bold; }
+  /* ---------- BOTTOM BAR ---------- */
+  #botbar { position:absolute; bottom:0; left:0; right:0; display:flex; gap:6px; padding:6px 8px;
+    background:linear-gradient(#2b1e16,#1d140d); border-top:2px solid #c9a24f; z-index:20; align-items:center; }
+  .abtn { position:relative; background:linear-gradient(#7a5a34,#5a4024); color:#ffe9b8; border:1px solid #c9a24f;
+    border-radius:8px; padding:6px 10px; cursor:pointer; font-size:13px; white-space:nowrap; }
+  .abtn:hover { background:linear-gradient(#8f6b3e,#6b4e2c); }
+  .abtn .bdg { position:absolute; top:-7px; right:-7px; background:#d33; color:#fff; border-radius:9px;
+    font-size:10px; padding:1px 5px; border:1px solid #fff; font-weight:bold; }
+  #tickerWrap { position:absolute; bottom:44px; left:8px; width:min(430px, 60%); z-index:19; }
+  #tickerLog { max-height:110px; overflow-y:auto; background:rgba(20,13,8,.88); border:1px solid #6b5335;
+    border-radius:8px; padding:5px 8px; color:#e8d5ae; font-size:11px; display:none; }
+  #tickerLog.open { display:block; }
+  #tickerLog div { padding:1px 0; border-bottom:1px dashed #3a2c1e; }
+  #tickerNow { background:rgba(20,13,8,.75); border:1px solid #6b5335; border-radius:8px; padding:3px 8px;
+    color:#ffd76e; font-size:11px; margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  /* ---------- BUILD MENU ---------- */
+  #buildmenu { position:absolute; left:8px; top:44px; width:250px; background:rgba(28,19,11,.94);
+    border:2px solid #c9a24f; border-radius:10px; padding:8px; color:#ffe9b8; z-index:25; display:none; }
+  #buildmenu.open { display:block; }
+  .bcard { display:flex; gap:8px; align-items:center; padding:5px; border:1px solid #4a3524; border-radius:8px;
+    margin-bottom:5px; cursor:pointer; background:#241a10; }
+  .bcard:hover { border-color:#ffd76e; }
+  .bcard.sel { border-color:#8df08d; background:#22301c; }
+  .bcard.dis { opacity:.45; cursor:not-allowed; }
+  .bcard .bi { width:34px; height:34px; image-rendering:pixelated; flex:none; }
+  .bcard .bn { font-size:12px; font-weight:bold; } .bcard .bc { font-size:10px; color:#c9a24f; }
+  .bcard .bd { font-size:10px; color:#bfa87e; }
+  /* ---------- INSPECTOR ---------- */
+  #inspector { position:absolute; left:8px; top:44px; width:250px; background:rgba(28,19,11,.94);
+    border:2px solid #c9a24f; border-radius:10px; padding:9px; color:#ffe9b8; z-index:25; display:none; }
+  #inspector.open { display:block; }
+  #inspector h3 { margin:0 0 4px; font-size:14px; color:#ffd76e; }
+  #inspector .idesc { font-size:11px; color:#cbb489; margin-bottom:6px; }
+  .ibtn { display:block; width:100%; margin:4px 0; padding:6px; border-radius:7px; border:1px solid #c9a24f;
+    background:linear-gradient(#7a5a34,#5a4024); color:#ffe9b8; cursor:pointer; font-size:12px; text-align:left; }
+  .ibtn:hover { background:linear-gradient(#8f6b3e,#6b4e2c); }
+  .ibtn.danger { border-color:#a55; background:linear-gradient(#6a2c22,#4a1e18); }
+  .ibtn:disabled { opacity:.45; cursor:not-allowed; }
+  select.rsel { width:100%; background:#241a10; color:#ffe9b8; border:1px solid #6b5335; border-radius:6px;
+    padding:4px; font-size:11px; margin:3px 0; }
+  /* ---------- MODALS ---------- */
+  .modal { position:absolute; inset:0; background:rgba(10,6,3,.62); z-index:40; display:none;
+    align-items:center; justify-content:center; }
+  .modal.open { display:flex; }
+  .mbox { width:min(680px, 96%); max-height:calc(100% - 64px); overflow-y:auto; background:linear-gradient(#33241663, #241a10), #241a10;
+    background:#2b1e16; border:2px solid #c9a24f; border-radius:12px; padding:12px 14px; color:#ffe9b8; }
+  .mhead { display:flex; align-items:center; margin-bottom:8px; }
+  .mhead h2 { margin:0; font-size:17px; color:#ffd76e; flex:1; }
+  .mx { background:#5a4024; border:1px solid #c9a24f; color:#ffe9b8; border-radius:7px; cursor:pointer;
+    font-size:14px; padding:2px 9px; }
+  .suprow { display:flex; gap:6px; margin-bottom:8px; }
+  .supcard { flex:1; background:#241a10; border:1px solid #4a3524; border-radius:9px; padding:6px; cursor:pointer;
+    text-align:center; }
+  .supcard.sel { border-color:#ffd76e; background:#33241a; box-shadow:0 0 8px #c9a24f55; }
+  .supcard canvas { image-rendering:pixelated; width:56px; height:56px; }
+  .supcard .sn { font-size:11px; font-weight:bold; } .supcard .sf { font-size:9px; color:#bfa87e; }
+  .stars { color:#ffd76e; font-size:11px; letter-spacing:1px; }
+  .optrow { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0; align-items:center; }
+  .opt { background:#241a10; border:1px solid #6b5335; border-radius:7px; padding:4px 9px; cursor:pointer;
+    font-size:12px; color:#ffe9b8; }
+  .opt.sel { border-color:#8df08d; background:#22301c; color:#c8ffc8; }
+  .opt:disabled { opacity:.4; cursor:not-allowed; }
+  .hag { background:#1d140d; border:1px solid #6b5335; border-radius:9px; padding:8px; margin-top:6px; }
+  .hagrow { display:flex; justify-content:space-between; font-size:12px; padding:2px 0; }
+  .pbar { height:10px; background:#000; border:1px solid #6b5335; border-radius:5px; overflow:hidden; margin:3px 0 7px; }
+  .pbar > div { height:100%; background:linear-gradient(90deg,#d33,#fc3,#8df08d); transition:width .25s; }
+  input[type=range] { width:100%; accent-color:#c9a24f; }
+  .tacrow { display:flex; gap:5px; flex-wrap:wrap; margin-top:6px; }
+  .tac { background:linear-gradient(#7a5a34,#5a4024); border:1px solid #c9a24f; border-radius:7px;
+    color:#ffe9b8; padding:5px 8px; cursor:pointer; font-size:11px; }
+  .tac:hover { background:linear-gradient(#8f6b3e,#6b4e2c); }
+  .tac:disabled { opacity:.4; cursor:not-allowed; }
+  .tac.green { border-color:#8df08d; background:linear-gradient(#3a6a34,#2a4a24); }
+  .tac.red { border-color:#d88; background:linear-gradient(#6a2c22,#4a1e18); }
+  .buyer { display:flex; gap:8px; background:#241a10; border:1px solid #4a3524; border-radius:9px;
+    padding:7px; margin-bottom:6px; cursor:pointer; align-items:center; }
+  .buyer:hover { border-color:#ffd76e; }
+  .buyer canvas { image-rendering:pixelated; width:48px; height:48px; flex:none; }
+  .buyer .binfo { flex:1; font-size:11px; }
+  .buyer .bname { font-weight:bold; font-size:12px; color:#ffd76e; }
+  .citybadge { background:#1d4a2a; border:1px solid #4a8a5a; color:#a8e8b8; border-radius:6px;
+    font-size:9px; padding:1px 5px; margin-left:4px; }
+  .expbar { font-size:10px; color:#bfa87e; }
+  .logline { color:#8df08d; font-size:11px; margin-top:5px; min-height:14px; }
+  .craftgrid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .craftcell { background:#241a10; border:1px solid #4a3524; border-radius:8px; padding:7px; font-size:11px; }
+  .craftcell b { color:#ffd76e; }
+  #toasts { position:absolute; top:44px; right:8px; z-index:35; display:flex; flex-direction:column; gap:5px; }
+  .toast { background:rgba(28,19,11,.92); border:1px solid #c9a24f; border-radius:8px; padding:6px 10px;
+    color:#ffe9b8; font-size:12px; animation:tin .3s; max-width:280px; }
+  @keyframes tin { from { transform:translateX(30px); opacity:0; } to { transform:none; opacity:1; } }
+  #hint { position:absolute; bottom:48px; right:8px; color:#5a4024; font-size:10px; z-index:15;
+    background:rgba(255,233,184,.55); border-radius:6px; padding:2px 6px; }
+  @media (max-width:860px){
+    #topbar{ gap:4px; padding:5px 6px; font-size:11px; }
+    .pill{ padding:2px 5px; gap:2px; }
+    #iqdPill{ display:none; }
+    .spd{ padding:2px 5px; font-size:11px; }
+    .abtn{ padding:5px 8px; font-size:12px; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="cv"></canvas>
+  <div id="topbar">
+    <span class="pill" id="cashPill">💵 <b id="cashV">$0</b></span>
+    <span class="pill" id="iqdPill"></span>
+    <span class="pill"><span class="dot" style="background:#39d3f0"></span>PLA <b id="plaV">0</b></span>
+    <span class="pill"><span class="dot" style="background:#f0a030"></span>PETG <b id="petgV">0</b></span>
+    <span class="pill"><span class="dot" style="background:#c050e0"></span>CF <b id="cfaV">0</b></span>
+    <span class="pill">📦 <b id="prodV">0</b></span>
+    <span class="pill">⚡ <b id="pwrV">0/0</b></span>
+    <span class="pill" id="rankPill">🏆 <span id="rankV">Street Importer</span></span>
+    <span class="spacer"></span>
+    <span class="pill">📅 Day <b id="dayV">1</b></span>
+    <button class="spd" data-spd="0">⏸</button>
+    <button class="spd on" data-spd="1">1×</button>
+    <button class="spd" data-spd="2">2×</button>
+    <button class="spd" id="sndBtn" title="Sound (muted by default)">🔇</button>
+  </div>
+  <div id="tickerWrap">
+    <div id="tickerNow">☀️ Baghdad, Day 1 — Welcome to your filament compound!</div>
+    <div id="tickerLog"></div>
+  </div>
+  <div id="botbar">
+    <button class="abtn" id="btnBuild">🏗 Build</button>
+    <button class="abtn" id="btnChina">🇨🇳 Import <span class="bdg" id="bdgShip" style="display:none">0</span></button>
+    <button class="abtn" id="btnIraq">🇮🇶 Deals <span class="bdg" id="bdgBuy">0</span></button>
+    <button class="abtn" id="btnCraft">🏭 Craft/Stock</button>
+    <button class="abtn" id="btnLog">📜 Log</button>
+    <span class="spacer"></span>
+    <span style="color:#8a7050;font-size:10px" id="spotV"></span>
+  </div>
+  <div id="buildmenu"></div>
+  <div id="inspector"></div>
+  <div class="modal" id="modal-china"><div class="mbox" id="chinaBox"></div></div>
+  <div class="modal" id="modal-iraq"><div class="mbox" id="iraqBox"></div></div>
+  <div class="modal" id="modal-craft"><div class="mbox" id="craftBox"></div></div>
+  <div id="toasts"></div>
+  <div id="hint">drag: pan · wheel: zoom · WASD/arrows</div>
+</div>
+<script>
+"use strict";
+window.__TYCOON__ = window.__TYCOON__ || {}; window.__TYCOON__.errors = [];
+window.addEventListener('error', e => { window.__TYCOON__.errors.push(String(e.message)); });
+/* ============================================================
+   CHUNK: SPRITES — procedural pixel-art baker
+   ============================================================ */
+const PAL = { out:'#2b1e16', sand:'#e0bd7e', sand2:'#d4ae6c', sand3:'#c69d58',
+  stone:'#c9b28a', stone2:'#b89e74', teal:'#2a9d8f', tealD:'#1f7268', tealL:'#4fc4b5',
+  gold:'#ffd76e', goldD:'#c9a24f', red:'#c04a3a', redD:'#8a3226', white:'#f5ecd8',
+  wood:'#8a6238', woodD:'#6b4a28', metal:'#8a9aa8', metalD:'#5f6e7c', metalL:'#b8c6d0',
+  glass:'#a8d8e8', glassD:'#6aa8c0', green:'#5a9a4a', greenD:'#3a6e30',
+  water:'#3a8ab0', waterL:'#5ab0d0', waterD:'#2a6a90', trunk:'#7a5a38', trunkD:'#5a4028',
+  cyan:'#39d3f0', orange:'#f0a030', mag:'#c050e0', shadow:'rgba(43,30,22,.30)' };
+function mkC(w,h){ const c=document.createElement('canvas'); c.width=w; c.height=h; return c; }
+function P(g,x,y,w,h,c){ g.fillStyle=c; g.fillRect(x|0,y|0,w|0,h|0); }
+function outlineRect(g,x,y,w,h,c){ P(g,x-1,y,w+2,1,c); P(g,x-1,y+h,w+2,1,c); P(g,x-1,y,1,h,c); P(g,x+w,y,1,h,c); }
+
+const SPR = {}; // sprite atlas cache
+
+/* ---------- ISO GROUND TILES (64x32) ---------- */
+const TW=64, TH=32;
+function isoDiamond(g,c1,c2){ // diamond fill with 2-tone checker dither
+  for(let y=0;y<TH;y++){ const half=Math.min(y,TH-y)*2; // half-width in px
+    const x0=(TW/2-half)|0, w=half*2;
+    P(g,x0,y,w,1,c1);
+    for(let x=x0;x<x0+w;x+=4) if(((x>>2)+y)%2===0) P(g,x,y,2,1,c2);
+  }
+}
+function bakeGround(){
+  SPR.ground=[];
+  for(let v=0;v<3;v++){
+    const c=mkC(TW,TH), g=c.getContext('2d');
+    isoDiamond(g, v===1?PAL.sand:PAL.sand2, v===2?PAL.sand3:PAL.sand2);
+    // pebbles
+    let s=1234+v*77;
+    for(let i=0;i<10;i++){ s=(s*9301+49297)%233280; const x=8+(s%48), y=6+(s%20);
+      P(g,x,y,2,1,'#b8935a'); }
+    SPR.ground.push(c);
+  }
+  // paver (courtyard) tile
+  const pv=mkC(TW,TH), pg=pv.getContext('2d');
+  isoDiamond(pg,PAL.stone,PAL.stone2);
+  pg.strokeStyle='#9a825c'; pg.lineWidth=1;
+  pg.beginPath(); pg.moveTo(32,2); pg.lineTo(62,16); pg.moveTo(2,16); pg.lineTo(32,30);
+  pg.moveTo(32,30); pg.lineTo(2,16); pg.moveTo(62,16); pg.lineTo(32,2); pg.stroke();
+  P(pg,30,14,4,4,'#a8906a');
+  SPR.paver=pv;
+  // road tile
+  const rd=mkC(TW,TH), rg=rd.getContext('2d');
+  isoDiamond(rg,'#9a8a72','#8a7a62');
+  for(let i=0;i<6;i++) P(rg,10+i*8,14+(i%2),4,2,'#7a6a52');
+  SPR.road=rd;
+  // canal water frames
+  SPR.water=[];
+  for(let f=0;f<4;f++){
+    const w=mkC(TW,TH), wg=w.getContext('2d');
+    isoDiamond(wg,PAL.water,PAL.waterD);
+    for(let i=0;i<5;i++){ const x=(i*13+f*8)%50+7, y=6+(i*7)%18;
+      P(wg,x,y,6,1,PAL.waterL); P(wg,x+2,y+2,4,1,'#7ac8e0'); }
+    SPR.water.push(w);
+  }
+  // grass/dirt edge tile
+  const gt=mkC(TW,TH), gg=gt.getContext('2d');
+  isoDiamond(gg,'#c8a868','#b89858');
+  SPR.edge=gt;
+}
+
+/* ---------- BUILDING SPRITES ---------- */
+// Each returns a canvas; anchor = bottom center. Drawn with u=2 "fat pixels".
+function bCanvas(w,h){ const c=mkC(w,h); const g=c.getContext('2d'); return [c,g]; }
+function u2(g,x,y,w,h,c){ P(g,x*2,y*2,w*2,h*2,c); }
+/* 2.5D helpers: sunlit-left / shaded-right iso faces + stepped iso roofs */
+function isoBox(g,x,y,w,h,cL,cR){ // w=front width, h=front height; adds iso depth above
+  P(g,x,y,w,h,cL);                       // sunlit front-left face
+  const d=Math.max(6,w>>3);              // iso depth
+  g.fillStyle=cR; g.beginPath();         // shaded right iso face
+  g.moveTo(x+w,y); g.lineTo(x+w+d,y-d*0.5); g.lineTo(x+w+d,y+h-d*0.5); g.lineTo(x+w,y+h); g.closePath(); g.fill();
+  P(g,x,y,w,2,'#ffffff2e');              // top edge light on front
+  P(g,x,y+h-2,w,2,'#00000030');          // ground contact shade
+  return d;
+}
+function isoRoof(g,x,y,w,cTop,cSide){ // stepped overhanging iso roof slab
+  const d=Math.max(6,w>>3);
+  P(g,x-3,y-6,w+6,6,cTop);                       // front fascia (overhang)
+  P(g,x-3,y-6,w+6,2,'#ffffff38');
+  g.fillStyle=cSide; g.beginPath();              // right slab face
+  g.moveTo(x+w+3,y-6); g.lineTo(x+w+3+d,y-6-d*0.5); g.lineTo(x+w+3+d,y-d*0.5); g.lineTo(x+w+3,y); g.closePath(); g.fill();
+  g.fillStyle=cTop; g.beginPath();               // top slab (parallelogram)
+  g.moveTo(x-3,y-6); g.lineTo(x-3+d,y-6-d*0.5); g.lineTo(x+w+3+d,y-6-d*0.5); g.lineTo(x+w+3,y-6); g.closePath(); g.fill();
+  P(g,x+2,y-6-d*0.5,w-2,1,'#ffffff22');
+}
+function archDoor(g,x,y,w,h,frameC,doorC){ // arched Iraqi doorway
+  P(g,x,y+h*0.4,w,h*0.6,frameC);
+  g.fillStyle=frameC; g.beginPath(); g.arc(x+w/2,y+h*0.4,w/2,Math.PI,0); g.fill();
+  const i=2; P(g,x+i,y+h*0.4+2,w-i*2,h*0.6-2,doorC);
+  g.fillStyle=doorC; g.beginPath(); g.arc(x+w/2,y+h*0.4+2,w/2-i,Math.PI,0); g.fill();
+  P(g,x+i+1,y+h*0.4+3,2,h*0.5,'#ffffff26');
+}
+function archWin(g,x,y,w,h){ // arched window with glass + sill
+  P(g,x-1,y-1,w+2,h+3,PAL.out);
+  P(g,x,y,w,h,PAL.glassD);
+  g.fillStyle=PAL.glassD; g.beginPath(); g.arc(x+w/2,y,w/2,Math.PI,0); g.fill();
+  P(g,x+1,y+1,w-2,2,PAL.glass);
+  g.fillStyle=PAL.glass; g.beginPath(); g.arc(x+w/2,y+1,w/2-1,Math.PI,0); g.fill();
+  P(g,x+(w>>1),y-((w>>1)),1,h+(w>>1),PAL.out); // mullion
+  P(g,x-2,y+h,w+4,2,PAL.stone2); // sill
+}
+function plasterDither(g,x,y,w,h,c){ for(let i=0;i<w*h/22;i++){ const px=x+((i*37)%w), py=y+((i*53)%h); P(g,px,py,1,1,c); } }
+function acUnit(g,x,y){ P(g,x,y,12,8,PAL.metal); P(g,x+1,y+1,10,6,PAL.metalD); P(g,x+2,y+2,3,4,'#3a4650'); P(g,x+7,y+2,3,4,'#3a4650'); P(g,x,y,12,1,PAL.metalL); }
+function satDish(g,x,y){ P(g,x+3,y+6,2,8,PAL.metalD); g.fillStyle=PAL.metal; g.beginPath(); g.ellipse(x+4,y+4,6,4,-.5,0,7); g.fill(); P(g,x+3,y+1,2,2,PAL.red); }
+function solarCell(g,x,y,w){ P(g,x,y,w,7,'#2a4a7a'); P(g,x,y,w,2,'#4a7ab0'); for(let k=2;k<w-1;k+=5) P(g,x+k,y+2,1,4,'#1a3a60'); P(g,x+w/2-1,y+7,2,4,PAL.metalD); }
+
+function bakeHQ(lv){
+  const [c,g]=bCanvas(128,136);
+  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(60,126,48,10,0,0,7); g.fill();
+  // plinth
+  P(g,6,110,100,10,PAL.stone2); P(g,6,110,100,2,PAL.stone); P(g,106,106,10,10,'#8a744e');
+  // main sandstone body: sunlit front + shaded right iso face
+  const d=isoBox(g,8,58,92,54,PAL.sand,'#b08a4e');
+  // stone block courses + plaster dither
+  for(let y=64;y<110;y+=8){ P(g,8,y,92,1,'#cfa968'); for(let x=14+((y>>3)%2)*8;x<98;x+=16) P(g,x,y-8,1,8,'#cfa968'); }
+  plasterDither(g,8,58,92,54,'#e8cc92');
+  // arched Iraqi doorway + arched windows with teal shutters
+  archDoor(g,44,74,24,36,PAL.woodD,PAL.wood); P(g,63,92,3,3,PAL.gold);
+  archWin(g,16,72,14,14); archWin(g,80,72,14,14);
+  P(g,12,72,4,16,PAL.tealD); P(g,30,72,4,16,PAL.tealD); P(g,76,72,4,16,PAL.tealD); P(g,94,72,4,16,PAL.tealD);
+  // stepped iso roofline
+  isoRoof(g,8,58,92,PAL.stone,'#8a744e');
+  // teal dome on the roof
+  P(g,34,44,32,8,PAL.tealD); P(g,36,38,28,8,PAL.teal); P(g,40,32,20,8,PAL.teal);
+  P(g,44,27,12,6,PAL.teal); P(g,48,24,4,4,PAL.teal);
+  P(g,38,34,5,10,PAL.tealL); P(g,56,34,5,10,PAL.tealD);
+  P(g,46,18,4,8,PAL.gold); P(g,44,16,8,3,PAL.gold); // finial
+  // rooftop details on the iso slab
+  acUnit(g,14,44); satDish(g,88,40);
+  if(lv>=2){ // striped awning + balcony rail
+    for(let i=0;i<12;i++) P(g,10+i*8,102,4,9,i%2?'#c04a3a':'#f5ecd8');
+    P(g,10,111,96,2,PAL.out);
+    P(g,16,66,36,2,PAL.metal); for(let x=17;x<51;x+=3) P(g,x,62,1,4,PAL.metal);
+  }
+  if(lv>=3){ // gilded dome cap + banner
+    P(g,38,32,24,8,PAL.gold); P(g,42,26,16,7,PAL.gold); P(g,40,28,5,6,'#fff0b8');
+    P(g,112,52,4,58,PAL.woodD); P(g,116,54,10,26,'#1f7268'); P(g,117,58,8,3,PAL.gold); P(g,117,64,8,3,PAL.gold);
+  }
+  return c;
+}
+function bakeWarehouse(lv){
+  const [c,g]=bCanvas(128,110);
+  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(60,100,50,9,0,0,7); g.fill();
+  // corrugated shed: sunlit front + shaded right iso face
+  const d=isoBox(g,8,52,88,48,'#b8a888','#8a7c60');
+  for(let x=10;x<96;x+=5) P(g,x,53,1,45,'#a09070');       // corrugation ribs
+  for(let x=10;x<96;x+=5) P(g,x,53,1,1,'#d0c0a0');
+  plasterDither(g,8,52,88,48,'#c8b898');
+  // curved corrugated roof (iso slab + arc)
+  isoRoof(g,8,52,88,'#8a9aa8','#5f6e7c');
+  P(g,10,40,84,4,'#a8b8c4'); P(g,14,36,76,4,'#8a9aa8'); P(g,10,44,84,2,'#6a7a88');
+  // open bay with stacked colorful filament reels
+  P(g,18,62,60,38,PAL.out); P(g,19,63,58,36,'#4a3a28');
+  const cols=[PAL.cyan,PAL.orange,PAL.mag,PAL.gold,PAL.green];
+  for(let r=0;r<3;r++) for(let i=0;i<4;i++){ const sx=22+i*14, sy=66+r*12;
+    P(g,sx,sy,11,11,'#1a120c'); P(g,sx+1,sy+1,9,9,cols[(r*4+i)%5]);
+    P(g,sx+4,sy+4,3,3,'#2b1e16'); P(g,sx+1,sy+1,4,2,'#ffffff88'); P(g,sx+8,sy+7,2,3,'#00000033'); }
+  P(g,18,60,60,2,'#c9a24f'); // bay light strip
+  // teal signage board
+  P(g,24,44,52,10,PAL.tealD); P(g,24,44,52,2,'#2fb8a8'); P(g,30,48,8,3,PAL.gold); P(g,42,48,8,3,PAL.gold); P(g,54,48,8,3,PAL.gold); P(g,66,48,4,3,PAL.gold);
+  if(lv>=2){ // side office + crates
+    P(g,100,72,18,28,'#8a7a5a'); P(g,101,73,16,26,'#a08a68'); P(g,103,78,8,8,PAL.out); P(g,104,79,6,6,PAL.glassD);
+    P(g,104,96,10,6,'#6b5335'); P(g,106,92,8,5,'#8a6238');
+  }
+  if(lv>=3){ P(g,14,50,84,2,PAL.gold); P(g,4,58,4,22,PAL.metal); P(g,100,58,4,22,PAL.metal); P(g,4,56,100,3,PAL.metalL); }
+  return c;
+}
+function bakePrintFarm(lv){
+  const [c,g]=bCanvas(124,110);
+  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(58,100,48,9,0,0,7); g.fill();
+  // workshop body: sunlit front + shaded right iso face
+  const d=isoBox(g,8,54,84,46,'#d8c8a8','#a89878');
+  plasterDither(g,8,54,84,46,'#ecdfc2');
+  // stepped iso roof + solar cells on top slab
+  isoRoof(g,8,54,84,'#7a6a52','#5a4a38');
+  for(let i=0;i<3;i++) solarCell(g,16+i*24,36,20);
+  // big glass front with printer bays
+  P(g,12,62,60,32,PAL.out); P(g,13,63,58,30,'#3a5a70');
+  for(let i=0;i<3;i++){ const px0=16+i*19;
+    P(g,px0,72,15,18,'#5a5a66'); P(g,px0+1,73,13,16,'#23232e');   // printer frame
+    P(g,px0+2,75,11,1,'#c8c8d0'); P(g,px0+2,80,11,1,'#c8c8d0');   // rails
+    P(g,px0+4,76,7,3,PAL.cyan); P(g,px0+5,79,5,2,PAL.orange);     // print in progress
+    P(g,px0+6,71,3,2,'#8a8a92'); P(g,px0+7,73,1,2,PAL.metalL);    // nozzle gantry
+    P(g,px0+12,70,2,2,i===1?PAL.green:PAL.orange); }              // status LED
+  P(g,20,66,12,1,'rgba(255,255,255,.5)'); P(g,46,66,10,1,'rgba(255,255,255,.5)'); // sheen
+  // arched side door + red sign band
+  archDoor(g,76,66,14,32,PAL.woodD,PAL.wood);
+  P(g,20,56,52,6,PAL.redD); P(g,20,56,52,2,'#d86a5a'); P(g,26,58,8,2,PAL.gold); P(g,38,58,8,2,PAL.gold); P(g,50,58,8,2,PAL.gold);
+  if(lv>=2){ P(g,98,44,4,12,PAL.metal); P(g,94,40,12,5,PAL.metalL); P(g,96,36,8,4,'#c8c8c8'); } // exhaust vent + puff
+  if(lv>=3){ for(let i=0;i<4;i++) P(g,14+i*20,58,12,2,PAL.gold); }
+  return c;
+}
+function bakeExtruder(lv){
+  const [c,g]=bCanvas(112,110);
+  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(52,100,44,9,0,0,7); g.fill();
+  // brick kiln: sunlit front + shaded right iso face
+  const d=isoBox(g,10,56,72,44,'#a85a3a','#7a3c24');
+  for(let y=58;y<100;y+=6){ P(g,10,y,72,1,'#8a4a30'); for(let x=13+((y/6)%2)*6;x<80;x+=12) P(g,x,y-6,1,6,'#8a4a30'); }
+  plasterDither(g,10,56,72,44,'#c07048');
+  isoRoof(g,10,56,72,'#904a30','#68341e');
+  // chimney with baked smoke puffs
+  P(g,20,20,14,38,'#904a30'); P(g,20,20,14,3,'#b06040'); P(g,18,16,18,5,'#703a24');
+  P(g,22,24,2,32,'#a85a3a');
+  P(g,40,10,8,8,'#c8c8c8'); P(g,48,4,10,8,'#d8d8d8'); P(g,58,10,6,6,'#c0c0c0');
+  // glowing melt window (arched)
+  archDoor(g,26,66,20,30,PAL.out,'#ff8a20');
+  P(g,30,78,12,10,'#ffc040'); P(g,33,82,6,6,'#ffe080'); P(g,48,92,8,4,'#ffe080');
+  // output spool rack
+  P(g,56,72,20,26,'#6b5335'); P(g,56,72,20,2,'#8a6238');
+  P(g,58,76,8,8,'#39d3f0'); P(g,60,78,4,4,'#1a120c'); P(g,68,76,6,6,'#f0a030'); P(g,70,78,2,2,'#1a120c');
+  P(g,58,88,8,8,'#f0a030'); P(g,60,90,4,4,'#1a120c'); P(g,68,88,6,6,'#39d3f0'); P(g,70,90,2,2,'#1a120c');
+  if(lv>=2){ P(g,88,64,14,3,PAL.metal); P(g,100,54,3,13,PAL.metal); P(g,88,58,12,4,PAL.metalL); }
+  if(lv>=3){ P(g,84,26,6,6,PAL.gold); P(g,86,22,2,4,PAL.gold); P(g,12,56,72,2,PAL.gold); }
+  return c;
+}
+function bakeSouq(lv){
+  const [c,g]=bCanvas(120,104);
+  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(56,96,46,9,0,0,7); g.fill();
+  // stall posts + counter (front + iso right side)
+  P(g,10,34,5,38,PAL.woodD); P(g,96,34,5,38,PAL.woodD); P(g,102,32,4,36,'#5a4024');
+  P(g,8,60,92,14,PAL.wood); P(g,8,60,92,3,'#a07848'); P(g,8,71,92,4,'#5a4024');
+  g.fillStyle='#6b4a28'; g.beginPath(); g.moveTo(100,60); g.lineTo(108,55); g.lineTo(108,70); g.lineTo(100,75); g.closePath(); g.fill();
+  // striped bazaar awning — scalloped, with iso right slope
+  for(let i=0;i<15;i++){ P(g,4+i*7,22,7,13,i%2?'#c04a3a':'#f5ecd8'); }
+  for(let i=0;i<15;i++){ P(g,4+i*7,35,7,4,i%2?'#a03a2a':'#d8ccb0'); P(g,5+i*7,39,5,2,i%2?'#a03a2a':'#d8ccb0'); } // scallops
+  g.fillStyle='#8a3226'; g.beginPath(); g.moveTo(109,22); g.lineTo(116,17); g.lineTo(116,36); g.lineTo(109,39); g.closePath(); g.fill();
+  P(g,4,20,112,3,PAL.woodD); P(g,109,15,7,3,'#5a4024');
+  // hanging spools
+  const cols=[PAL.cyan,PAL.orange,PAL.mag,PAL.gold];
+  for(let i=0;i<4;i++){ P(g,20+i*20,40,1,6,'#3a2c1e'); P(g,17+i*20,46,8,8,cols[i]); P(g,19+i*20,48,4,4,'#1a120c'); P(g,18+i*20,47,3,2,'#ffffff66'); }
+  // display goods on counter
+  P(g,16,50,10,9,PAL.cyan); P(g,18,52,6,5,'#1a120c'); P(g,32,50,10,9,PAL.orange); P(g,34,52,6,5,'#1a120c');
+  P(g,48,51,9,8,PAL.mag); P(g,50,53,5,4,'#1a120c'); P(g,64,52,8,7,PAL.gold); P(g,78,50,10,9,'#a8d8e8');
+  // teal sign board with gold script
+  P(g,28,8,44,11,PAL.tealD); P(g,28,8,44,2,'#2fb8a8'); P(g,33,12,7,3,PAL.gold); P(g,44,12,7,3,PAL.gold); P(g,55,12,7,3,PAL.gold);
+  if(lv>=2){ P(g,100,64,14,22,'#6b5335'); P(g,102,66,10,7,PAL.gold); P(g,102,75,10,7,PAL.red); }
+  if(lv>=3){ P(g,4,18,112,2,PAL.gold); P(g,96,44,16,10,PAL.green); P(g,100,40,3,5,PAL.greenD); P(g,106,42,3,3,PAL.greenD); }
+  return c;
+}
+function bakePower(lv){
+  const [c,g]=bCanvas(112,116);
+  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(52,106,44,9,0,0,7); g.fill();
+  if(lv>=3){ // solar farm: angled iso panels on posts
+    for(let r=0;r<2;r++) for(let i=0;i<3;i++){ const x=8+i*32, y=42+r*28;
+      P(g,x+12,y+16,4,16,PAL.metalD); P(g,x+20,y+18,3,14,'#4a5660');
+      P(g,x,y,30,14,'#2a4a7a'); P(g,x,y,30,3,'#4a7ab0');
+      for(let k=0;k<4;k++) P(g,x+3+k*7,y+3,1,9,'#1a3a60');
+      g.fillStyle='#1a3a60'; g.beginPath(); g.moveTo(x+30,y); g.lineTo(x+35,y-3); g.lineTo(x+35,y+11); g.lineTo(x+30,y+14); g.closePath(); g.fill(); }
+    P(g,46,96,18,14,PAL.metal); P(g,48,98,14,10,PAL.metalD); P(g,50,100,10,5,'#8df08d'); P(g,46,96,18,2,PAL.metalL);
+  } else {
+    // muwallida diesel generator hut: sunlit front + shaded right iso face
+    const d=isoBox(g,12,56,68,44,'#b8a060','#8a7440');
+    for(let x=15;x<78;x+=6) P(g,x,58,1,38,'#a08848');
+    plasterDither(g,12,56,68,44,'#d0b878');
+    isoRoof(g,12,56,68,'#8a7a5a','#6a5a40');
+    // engine window with glow bars
+    P(g,20,64,20,20,PAL.out); P(g,21,65,18,18,'#3a3a42'); P(g,24,70,12,3,PAL.orange); P(g,24,76,8,2,'#f0c060');
+    // exhaust stack + smoke
+    P(g,64,34,7,24,PAL.metalD); P(g,62,28,11,7,PAL.metal); P(g,64,23,7,5,'#5a5a62');
+    P(g,72,18,8,7,'#c8c8c8'); P(g,79,11,8,7,'#d8d8d8'); P(g,86,17,5,5,'#c0c0c0');
+    if(lv>=2){ solarCell(g,14,42,30); solarCell(g,52,42,30); }
+  }
+  if(lv>=2){ P(g,92,100,10,6,PAL.gold); P(g,94,96,6,4,PAL.gold); }
+  return c;
+}
+function bakeTruckBay(lv){
+  const [c,g]=bCanvas(128,104);
+  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(60,96,52,9,0,0,7); g.fill();
+  // canopy: iso slab roof on posts
+  P(g,10,56,4,40,PAL.woodD); P(g,110,56,4,40,PAL.woodD); P(g,116,53,4,38,'#5a4024');
+  isoRoof(g,8,52,104,'#7a6a52','#5a4a38');
+  P(g,10,40,100,4,'#9a8a6a'); P(g,14,36,92,4,'#8a7a5a');
+  // parked flatbed truck (side view, iso cab face)
+  P(g,22,68,68,14,'#c04a3a'); P(g,22,68,68,3,'#d86a5a'); P(g,22,79,68,3,'#8a3226');
+  P(g,80,54,24,28,'#e8b830'); P(g,82,56,16,11,PAL.glass); P(g,82,56,16,3,'#c8e8f0');
+  g.fillStyle='#c09020'; g.beginPath(); g.moveTo(104,54); g.lineTo(110,50); g.lineTo(110,78); g.lineTo(104,82); g.closePath(); g.fill();
+  P(g,106,60,3,4,'#fff0a0'); // headlight
+  for(const wx of [32,54,88]){ P(g,wx,80,12,12,'#1a1a22'); P(g,wx+3,83,6,6,'#4a4a52'); P(g,wx+5,85,2,2,'#8a8a92'); }
+  // cargo crates + spool on bed
+  P(g,26,56,14,12,'#8a6238'); P(g,28,58,10,8,'#a07848'); P(g,30,60,2,4,'#6b4a28'); P(g,34,60,2,4,'#6b4a28');
+  P(g,44,58,12,10,'#8a6238'); P(g,46,60,8,6,'#a07848');
+  P(g,60,60,10,9,PAL.cyan); P(g,63,62,4,4,'#1a120c'); P(g,61,61,3,2,'#ffffff66');
+  if(lv>=2){ P(g,112,32,4,24,PAL.metalD); P(g,98,30,18,4,PAL.metal); P(g,98,34,2,10,'#3a2c1e'); P(g,98,44,4,4,'#8a6238'); } // crane + hook
+  if(lv>=3){ P(g,16,32,92,2,PAL.gold); P(g,104,88,14,8,'#6b5335'); P(g,106,84,10,4,'#8a6238'); }
+  return c;
+}
+/* ---------- DECOR SPRITES ---------- */
+function bakePalm(frame){
+  const [c,g]=bCanvas(72,110);
+  // shadow sits at the trunk foot (y=102); trunk base must land inside it
+  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(36,101,15,5,0,0,7); g.fill();
+  P(g,30,99,13,3,'rgba(43,30,22,.22)'); // darker contact patch right under trunk
+  // trunk with segments — bottom row lands at y=101 (inside the shadow oval)
+  for(let y=0;y<76;y++){ const x=32+Math.round(Math.sin(y/76*Math.PI)*3); P(g,x,97-y,7,1,y%6<3?PAL.trunk:PAL.trunkD); }
+  P(g,32,97,7,4,PAL.trunkD); P(g,31,99,9,2,'#4a3520'); // root flare in shadow
+  // fronds (2 frames sway)
+  const sw=frame?2:0;
+  const fr=(dx,dy,c)=>{ for(let i=0;i<8;i++) P(g,34+dx*i+ (dx>0?sw*i/4:-sw*i/4), 22+dy*i+((i*i)/6|0), 6,3-(i>4?1:0), c); };
+  fr(3,-1,PAL.green); fr(-3,-1,PAL.greenD); fr(3,0,PAL.greenD); fr(-3,0,PAL.green);
+  fr(2,-2,PAL.green); fr(-2,-2,PAL.green); fr(1,1,PAL.green); fr(-1,1,PAL.greenD);
+  // dates cluster
+  P(g,32,26,3,3,'#c06a20'); P(g,36,28,3,3,'#a85a18'); P(g,34,30,3,2,'#c06a20');
+  P(g,35,20,2,2,PAL.greenD);
+  return c;
+}
+function bakeCrate(){ const [c,g]=bCanvas(40,36);
+  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(20,32,14,4,0,0,7); g.fill();
+  P(g,4,8,32,24,'#8a6238'); P(g,4,8,32,3,'#a07848'); P(g,4,29,32,3,'#6b4a28');
+  P(g,8,12,24,16,'#a07848'); P(g,10,14,8,12,'#8a6238'); P(g,22,14,8,12,'#8a6238');
+  P(g,16,18,8,4,'#c9a24f'); return c; }
+function bakeTruck(frame){ const [c,g]=bCanvas(72,44);
+  // flatbed + cab with iso face
+  P(g,2,16,40,12,'#c04a3a'); P(g,2,16,40,3,'#d86a5a'); P(g,2,25,40,3,'#8a3226');
+  P(g,44,8,20,20,'#e8b830'); P(g,46,10,13,8,PAL.glass); P(g,46,10,13,3,'#c8e8f0');
+  g.fillStyle='#c09020'; g.beginPath(); g.moveTo(64,8); g.lineTo(69,5); g.lineTo(69,23); g.lineTo(64,28); g.closePath(); g.fill();
+  P(g,66,12,2,3,'#fff0a0'); // headlight
+  // filament spool cargo strapped to bed
+  P(g,8,8,10,9,PAL.cyan); P(g,11,10,4,4,'#1a120c'); P(g,9,9,3,2,'#ffffff66');
+  P(g,22,9,10,9,PAL.orange); P(g,25,11,4,4,'#1a120c');
+  P(g,34,10,8,7,PAL.mag); P(g,36,12,4,3,'#1a120c');
+  P(g,6,14,36,2,'#6b4a28'); // strap
+  // wheels (2-frame spin: hub marks rotate)
+  for(const wx of [8,30,50]){ P(g,wx,28,10,10,'#1a1a22'); P(g,wx+2,30,6,6,'#4a4a52');
+    if(frame){ P(g,wx+4,31,2,4,'#8a8a92'); } else { P(g,wx+3,32,4,2,'#8a8a92'); } }
+  return c; }
+function bakeBarge(frame){ const [c,g]=bCanvas(96,44);
+  // hull with bow
+  P(g,4,24,84,10,'#6b4a28'); P(g,4,24,84,3,'#8a6238'); P(g,8,31,76,4,'#5a4024');
+  g.fillStyle='#5a4024'; g.beginPath(); g.moveTo(88,24); g.lineTo(95,20); g.lineTo(95,30); g.lineTo(88,34); g.closePath(); g.fill();
+  // container stack
+  P(g,12,10,22,14,'#c04a3a'); P(g,12,10,22,3,'#d86a5a'); P(g,16,13,2,11,'#8a3226'); P(g,24,13,2,11,'#8a3226');
+  P(g,36,13,20,11,'#2a9d8f'); P(g,36,13,20,2,'#4fc4b5'); P(g,40,15,2,9,'#1f7268'); P(g,48,15,2,9,'#1f7268');
+  P(g,58,15,14,9,'#e8b830'); P(g,60,17,8,4,PAL.glass);
+  // wheelhouse + mast
+  P(g,72,8,12,16,'#f5ecd8'); P(g,73,10,10,5,PAL.glassD); P(g,72,8,12,2,'#d8ccb0');
+  P(g,77,2,2,6,'#5a4024'); P(g,76,2,4,2,frame?PAL.gold:PAL.red);
+  // wake foam (animated)
+  const fx=frame?0:2;
+  P(g,0,36,10+fx,2,'#cfe8f0'); P(g,6,39,14-fx,2,'#b8d8e8'); P(g,88,36,8,2,'#cfe8f0');
+  return c; }
+function bakeWorker(color,frame){ const [c,g]=bCanvas(20,26);
+  P(g,6,22,3,4,'#3a2c1e'); P(g,11,22,3,4,'#3a2c1e'); // legs
+  const lo=frame?1:0; P(g,5+lo,24,4,2,'#2b1e16'); P(g,11-lo,24,4,2,'#2b1e16');
+  P(g,5,12,10,10,'#f5ecd8'); P(g,5,12,10,2,'#d8ccb0'); // thobe
+  P(g,6,4,8,8,'#e8c8a0'); P(g,6,3,8,3,'#f5ecd8'); P(g,7,7,2,2,'#2b1e16'); P(g,11,7,2,2,'#2b1e16'); // head+ghutra
+  P(g,12,13,5,5,color); P(g,13,14,3,3,'#1a120c'); // carried spool
+  return c; }
+function bakeCoin(){ const [c,g]=bCanvas(20,20);
+  P(g,4,2,12,16,'#c9a24f'); P(g,2,4,16,12,'#c9a24f'); P(g,4,3,12,14,'#ffd76e'); P(g,6,5,8,10,'#ffe9a0');
+  P(g,9,7,2,6,'#c9a24f'); P(g,7,9,6,2,'#c9a24f'); return c; }
+function bakeLamp(){ const [c,g]=bCanvas(20,56);
+  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(10,52,7,3,0,0,7); g.fill();
+  P(g,8,14,4,38,PAL.metalD); P(g,8,14,1,38,'#7a8a98');
+  P(g,6,50,8,3,'#4a5660');
+  P(g,5,6,10,10,'#3a2c1e'); P(g,6,7,8,8,'#ffd76e'); P(g,7,8,4,4,'#fff0b8'); // lantern glow
+  P(g,4,4,12,3,PAL.metalD); P(g,9,1,2,3,PAL.metalD);
+  g.fillStyle='rgba(255,215,110,.25)'; g.beginPath(); g.arc(10,11,9,0,7); g.fill();
+  return c; }
+function bakePotPalm(){ const [c,g]=bCanvas(36,44);
+  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(18,40,12,4,0,0,7); g.fill();
+  // terracotta pot
+  P(g,8,28,20,12,'#b06038'); P(g,8,28,20,3,'#c87848'); P(g,10,38,16,3,'#8a4828'); P(g,7,26,22,3,'#a05830');
+  // small palm
+  for(let y=0;y<14;y++) P(g,17,14-y,3,1,y%5<3?PAL.trunk:PAL.trunkD);
+  const fr=(dx,dy,col)=>{ for(let i=0;i<5;i++) P(g,18+dx*i,6+dy*i+((i*i)/4|0),4,2,col); };
+  fr(2,-1,PAL.green); fr(-2,-1,PAL.greenD); fr(2,0,PAL.greenD); fr(-2,0,PAL.green); fr(1,-2,PAL.green); fr(-1,-2,PAL.greenD);
+  P(g,17,8,3,2,'#c06a20');
+  return c; }
+function bakeMiniCrate(){ const [c,g]=bCanvas(20,20);
+  P(g,2,4,16,14,'#8a6238'); P(g,2,4,16,3,'#a07848'); P(g,5,8,10,8,'#a07848'); P(g,8,10,4,4,'#c9a24f'); return c; }
+/* ---------- PORTRAITS (28x28) ---------- */
+// mood: 0 happy, 1 neutral, 2 annoyed. Returns a canvas — ALWAYS cache the
+// result and blit into a persistent canvas so live canvases are never blanked.
+const _portCache = new Map();
+function bakePortrait(p, mood){
+  const key = JSON.stringify(p)+'|'+mood;
+  if(_portCache.has(key)) return _portCache.get(key);
+  const [c,g]=bCanvas(28,28);
+  const sk=p.skin, skd=p.skinD, hair=p.hair||'#2b1e16';
+  // framed background
+  P(g,0,0,28,28,p.bg);
+  for(let y=2;y<26;y+=4) for(let x=((y>>2)&1)*4;x<26;x+=8) P(g,x,y,2,2,p.bg2);
+  P(g,0,0,28,1,'#00000044'); P(g,0,27,28,1,'#00000044');
+  P(g,0,0,1,28,'#00000033'); P(g,27,0,1,28,'#00000033');
+  // shoulders / torso
+  P(g,5,20,18,8,p.cloth); P(g,5,20,18,2,'#00000026'); P(g,4,22,20,6,p.cloth);
+  if(p.collar){ P(g,11,20,6,2,p.collar); P(g,12,22,4,3,sk); P(g,13,22,2,6,'#ffffff33'); }
+  // head base
+  P(g,8,6,12,13,sk); P(g,8,16,12,3,skd); P(g,7,8,1,9,skd); P(g,20,8,1,9,skd);
+  if(p.hijab){
+    P(g,7,3,14,4,p.hijab); P(g,6,5,16,4,p.hijab); P(g,5,8,3,10,p.hijab); P(g,20,8,3,10,p.hijab);
+    P(g,7,4,14,1,'#ffffff2e'); P(g,6,20,16,8,p.hijab); P(g,9,19,10,2,p.hijab); // drape over shoulders
+    P(g,8,7,12,10,sk); // face opening
+  } else {
+    P(g,7,3,14,4,hair); P(g,7,3,14,1,'#ffffff22'); P(g,6,5,2,8,hair); P(g,20,5,2,8,hair);
+    if(p.kufi){ P(g,8,2,12,4,'#f5ecd8'); P(g,8,2,12,1,'#d8ccb0'); P(g,9,3,2,2,hair); P(g,13,3,2,2,hair); P(g,17,3,2,2,hair); }
+  }
+  // beard (drawn before glasses so frames sit on top)
+  if(p.beard){ P(g,7,13,2,5,p.beard); P(g,19,13,2,5,p.beard); P(g,8,16,12,4,p.beard); P(g,10,19,8,2,p.beard); }
+  // eyes / brows by mood
+  if(mood===2){
+    P(g,9,9,4,1,hair); P(g,15,9,4,1,hair);           // angry brows
+    P(g,10,11,3,1,'#2b1e16'); P(g,15,11,3,1,'#2b1e16'); // narrowed eyes
+  } else {
+    P(g,10,10,2,2,'#2b1e16'); P(g,16,10,2,2,'#2b1e16');
+    P(g,10,10,1,1,'#fff'); P(g,16,10,1,1,'#fff');
+    if(mood===0){ P(g,9,8,4,1,hair); P(g,15,8,4,1,hair); } // raised happy brows
+  }
+  if(p.glasses){ P(g,9,9,4,4,'#2b1e16'); P(g,15,9,4,4,'#2b1e16'); P(g,10,10,2,2,'#a8d8e8'); P(g,16,10,2,2,'#a8d8e8'); P(g,13,10,2,1,'#2b1e16'); }
+  // nose + mouth
+  P(g,13,12,2,2,skd);
+  if(mood===0){ P(g,10,15,8,1,'#8a4a3a'); P(g,11,16,6,1,'#a85a48'); }
+  else if(mood===1){ P(g,11,15,6,1,'#8a4a3a'); }
+  else { P(g,11,16,6,1,'#8a4a3a'); P(g,12,15,4,1,'#8a4a3a'); }
+  if(p.mustache) P(g,10,14,8,2,p.beard||hair);
+  _portCache.set(key,c);
+  return c;
+}
+// paint a baked portrait into a persistent target canvas (never blank)
+function paintPortrait(cvEl, p, mood){
+  if(!cvEl||!p) return;
+  const g=cvEl.getContext('2d'); g.imageSmoothingEnabled=false;
+  g.clearRect(0,0,cvEl.width,cvEl.height);
+  g.drawImage(bakePortrait(p,mood),0,0,cvEl.width,cvEl.height);
+}
+function bakeAll(){
+  bakeGround();
+  SPR.hq=[null,bakeHQ(1),bakeHQ(2),bakeHQ(3)];
+  SPR.wh=[null,bakeWarehouse(1),bakeWarehouse(2),bakeWarehouse(3)];
+  SPR.pf=[null,bakePrintFarm(1),bakePrintFarm(2),bakePrintFarm(3)];
+  SPR.ex=[null,bakeExtruder(1),bakeExtruder(2),bakeExtruder(3)];
+  SPR.sq=[null,bakeSouq(1),bakeSouq(2),bakeSouq(3)];
+  SPR.pw=[null,bakePower(1),bakePower(2),bakePower(3)];
+  SPR.tb=[null,bakeTruckBay(1),bakeTruckBay(2),bakeTruckBay(3)];
+  SPR.palm=[bakePalm(0),bakePalm(1)];
+  SPR.crate=bakeCrate(); SPR.truck=[bakeTruck(0),bakeTruck(1)];
+  SPR.barge=[bakeBarge(0),bakeBarge(1)];
+  SPR.lamp=bakeLamp(); SPR.potpalm=bakePotPalm();
+  SPR.worker=[bakeWorker(PAL.cyan,0),bakeWorker(PAL.cyan,1),bakeWorker(PAL.orange,0),bakeWorker(PAL.orange,1),
+              bakeWorker(PAL.mag,0),bakeWorker(PAL.mag,1)];
+  SPR.coin=bakeCoin(); SPR.minicrate=bakeMiniCrate();
+}
+const SUPPLIERS = [
+  { id:'wei', name:'Wei Lin', fac:'Shenzhen SunSpool', spec:'PLA', trust:1, pat:55,
+    portrait:{ bg:'#a83232', bg2:'#8a2828', skin:'#e8c8a0', skinD:'#c8a880', hair:'#1a1a22', cloth:'#3a5a8a', collar:'#f5ecd8', mustache:false, glasses:false, beard:false },
+    blurb:'Cheapest bulk PLA. Impatient — don\'t lowball!' },
+  { id:'mei', name:'Mei Chen', fac:'Yiwu PolyCraft Tech', spec:'PETG', trust:2, pat:75,
+    portrait:{ bg:'#c05a8a', bg2:'#a84a78', skin:'#f0d0a8', skinD:'#d0b088', hair:'#2b1e16', cloth:'#e8e0d0', hijab:'#c04a6a', collar:'#ffd0e0', mustache:false, glasses:false, beard:false },
+    blurb:'Loves volume deals & long-term trust.' },
+  { id:'zhao', name:'Director Zhao', fac:'Ningbo CarbonWorks', spec:'CF-ABS', trust:3, pat:60,
+    portrait:{ bg:'#2a4a3a', bg2:'#22402f', skin:'#e0c098', skinD:'#c0a078', hair:'#3a3a3a', cloth:'#2b2b33', collar:'#c04a3a', mustache:true, glasses:true, beard:false },
+    blurb:'Premium CF-ABS. Strict pricing, big discounts at 3★+.' },
+];
+const BUYER_DEFS = [
+  { id:'ali', name:'Abu Ali', city:'Baghdad · Al-Sina\'a St.', type:'raw', want:'PLA', qty:[15,30], pay:1.6,
+    p:{ bg:'#7a5a34', bg2:'#6b4e2c', skin:'#d8b088', skinD:'#b89068', hair:'#2b1e16', cloth:'#f5ecd8', kufi:true, beard:'#3a2c1e', mustache:true, glasses:false }, blurb:'Bulk raw spools. Sharp haggler!' },
+  { id:'noor', name:'Dr. Noor', city:'Baghdad · Univ. FabLab', type:'raw', want:'PETG', qty:[10,25], pay:2.2,
+    p:{ bg:'#3a6a8a', bg2:'#2f5a78', skin:'#e8c8a0', skinD:'#c8a880', hair:'#2b1e16', cloth:'#e8e8f0', hijab:'#4a7ab0', collar:'#ffffff', mustache:false, glasses:true, beard:false }, blurb:'Clean PETG/CF-ABS. Fair & patient.' },
+  { id:'mustafa', name:'Mustafa', city:'Najaf Print Collective', type:'raw', want:'PLA', qty:[20,40], pay:1.4,
+    p:{ bg:'#5a7a4a', bg2:'#4a6a3e', skin:'#d8b088', skinD:'#b89068', hair:'#1a1a22', cloth:'#8a8a72', kufi:true, beard:'#2b1e16', mustache:false, glasses:false }, blurb:'Steady raw PLA buyer.' },
+  { id:'karim', name:'Karim', city:'Baghdad · Karrada Auto', type:'prod', want:'Car Trim & AC Clips', qty:[4,10], pay:34,
+    p:{ bg:'#8a4a2a', bg2:'#7a3f22', skin:'#d0a880', skinD:'#b08860', hair:'#2b1e16', cloth:'#c04a3a', collar:'#2b1e16', beard:'#3a2c1e', mustache:true, glasses:false }, blurb:'High repair-shop demand!' },
+  { id:'shilan', name:'Shilan', city:'Erbil Skyline Arch.', type:'prod', want:'Architectural Models', qty:[3,8], pay:52,
+    p:{ bg:'#8a7ab0', bg2:'#7a6aa0', skin:'#f0d0a8', skinD:'#d0b088', hair:'#2b1e16', cloth:'#e8d8c0', hijab:'#c9a24f', collar:'#fff0c8', mustache:false, glasses:false, beard:false }, blurb:'Pays top dollar for models!' },
+  { id:'tariq', name:'Eng. Tariq', city:'Basra Oilfield Svcs.', type:'prod', want:'Oilfield Parts', qty:[2,6], pay:95,
+    p:{ bg:'#3a3a4a', bg2:'#2f2f3f', skin:'#c8a078', skinD:'#a88058', hair:'#3a3a3a', cloth:'#e8b830', collar:'#f5ecd8', mustache:true, glasses:true, beard:false }, blurb:'Massive payout. Serious buyer.' },
+  { id:'hussain', name:'Hussain', city:'Baghdad · Mansour Souq', type:'prod', want:'Phone Stands & Cases', qty:[6,14], pay:18,
+    p:{ bg:'#4a8a6a', bg2:'#3f7a5c', skin:'#e0c098', skinD:'#c0a078', hair:'#1a1a22', cloth:'#f5ecd8', kufi:true, beard:'#2b1e16', mustache:false, glasses:false }, blurb:'High volume phone accessories!' },
+];
+/* ============================================================
+   CHUNK: SIM — state, economy, negotiation, events
+   ============================================================ */
+const GRID = 12;
+const RECIPES = {
+  phone:  { name:'Phone Stands & Cases', short:'Phone Stands', in:{PLA:2}, out:'Phone Stands & Cases', ticks:6, val:14 },
+  trim:   { name:'Car Trim & AC Clips', short:'Car Trim', in:{PETG:3}, out:'Car Trim & AC Clips', ticks:8, val:26 },
+  arch:   { name:'Architectural Models', short:'Arch Models', in:{PLA:4,PETG:2}, out:'Architectural Models', ticks:10, val:44 },
+  oil:    { name:'Oilfield / Drone Parts', short:'Oilfield Parts', in:{'CF-ABS':4}, out:'Oilfield Parts', ticks:12, val:82 },
+};
+const BTYPES = {
+  hq:  { name:'Trading HQ', arabic:'Maktab al-Tijara', cost:0, up:[0,2200,4800], pwr:0, spr:'hq',
+         desc:'Teal-domed office. Unlocks PETG (Lv2) & CF-ABS (Lv3), +building cap, better haggling.' },
+  wh:  { name:'Customs Warehouse', arabic:'Makhzan Umm Qasr', cost:900, up:[900,1400,2600], pwr:2, spr:'wh',
+         desc:'+250kg storage per level. Trims customs clearance time.' },
+  pf:  { name:'3D Print Farm', arabic:'Warshet al-Tiba\'a', cost:1100, up:[1100,1700,3000], pwr:6, spr:'pf',
+         desc:'Crafts products from raw filament. Assign a recipe in the inspector.' },
+  ex:  { name:'Filament Recycler', arabic:'Maksnat al-PLA', cost:800, up:[800,1300,2400], pwr:4, spr:'ex',
+         desc:'Melts scrap into bonus PLA/PETG spools each cycle.' },
+  sq:  { name:'Karrada Souq Stall', arabic:'Mahal al-Souq', cost:700, up:[700,1200,2200], pwr:1, spr:'sq',
+         desc:'Passively sells finished goods for steady income + reputation.' },
+  pw:  { name:'Muwallida / Solar', arabic:'Muwallida', cost:600, up:[600,1100,2100], pwr:0, spr:'pw',
+         desc:'+12kW grid capacity per level. Keeps farms running at 100%.' },
+  tb:  { name:'Logistics Truck Bay', arabic:'Marasib Shahnat', cost:1000, up:[1000,1500,2700], pwr:2, spr:'tb',
+         desc:'Faster China→Baghdad shipping & bigger container orders.' },
+};
+const RANKS = [[0,'Street Importer'],[6000,'Karrada Workshop'],[15000,'Tigris Distributor'],[32000,'Baghdad Filament Baron'],[60000,'Mesopotamian 3D Mogul']];
+const EVENTS = [
+  { id:'heat', txt:'🔥 Baghdad Summer Heatwave! +35% power load today.', fn:s=>{ s.evPower=1.35; } },
+  { id:'backlog', txt:'⚓ Umm Qasr Port Backlog — sea shipments +1 day.', fn:s=>{ s.evPort=1; } },
+  { id:'surplus', txt:'🏭 Shenzhen Factory Surplus — PLA spot price -20%!', fn:s=>{ s.spot.PLA*=0.8; } },
+  { id:'expo', txt:'🎪 Baghdad Tech Expo! Product demand +30% (better sale prices).', fn:s=>{ s.evDemand=1.3; } },
+  { id:'outage', txt:'⚡ NATIONAL GRID OUTAGE! Grid power halved — Muwallidas are heroes!', fn:s=>{ s.evGrid=0.5; } },
+];
+
+const S = {
+  cash:2500, day:1, dayT:0, speed:1, muted:true,
+  raw:{ 'PLA':40, 'PETG':0, 'CF-ABS':0 },
+  products:{ 'Phone Stands & Cases':0, 'Car Trim & AC Clips':0, 'Architectural Models':0, 'Oilfield Parts':0 },
+  scrap:6, rep:10, iqdRate:1450,
+  spot:{ PLA:10.5, PETG:14, 'CF-ABS':23 },
+  buildings:[], nextId:1,
+  shipments:[], buyers:[], buyerTimer:0,
+  powerUsed:0, powerCap:12, evPower:1, evPort:0, evDemand:1, evGrid:1,
+  event:null, eventDay:0,
+  workers:[], popups:[], collectibles:[], trucks:[], barge:null,
+  activeModal:null, selBuild:null, selBuilding:null,
+  hag:{ sup:null, fil:'PLA', qty:50, freight:'sea', price:0, ask:0, patience:55, trust:1, offers:0, log:'', closed:false },
+  iHag:{ buyer:null, offer:0, patience:50, chai:false, log:'' },
+  totalEarned:0,
+};
+function maxBuildings(){ const hq=S.buildings.find(b=>b.t==='hq'); return 5 + (hq?hq.lv:1)*2; }
+function rawCap(){ const wh=S.buildings.filter(b=>b.t==='wh').reduce((a,b)=>a+b.lv,0); return 200 + wh*250; }
+function prodCap(){ return 60 + S.buildings.filter(b=>b.t==='wh').reduce((a,b)=>a+b.lv,0)*40; }
+function rank(){ let r=RANKS[0][1]; for(const [t,n] of RANKS) if(S.totalEarned>=t) r=n; return r; }
+
+function addB(t,gx,gy,lv,recipe){ const b={ id:S.nextId++, t, gx, gy, lv:lv||1, recipe:recipe||null, prog:0, cool:0 };
+  S.buildings.push(b); return b; }
+function starterCompound(){
+  addB('hq',5,4,1); addB('wh',8,3,1); addB('pf',3,7,1,'phone'); addB('pw',8,7,1);
+  // decor
+  S.decor=[ {t:'palm',gx:0,gy:0},{t:'palm',gx:10,gy:1},{t:'palm',gx:1,gy:9},{t:'palm',gx:9,gy:0},
+            {t:'crate',gx:7,gy:5},{t:'crate',gx:7,gy:6},{t:'crate',gx:9,gy:5},
+            {t:'lamp',gx:4,gy:2},{t:'lamp',gx:7,gy:2},{t:'lamp',gx:2,gy:6},
+            {t:'potpalm',gx:4,gy:6},{t:'potpalm',gx:9,gy:2},{t:'potpalm',gx:6,gy:8} ];
+  genBuyers(); genBuyers();
+}
+function isWater(gx,gy){ return gy>=GRID-2 && gx>=GRID-5; }
+function isRoad(gx,gy){ return gy===GRID-1 && gx<GRID-5; }
+function isPaver(gx,gy){ return Math.abs(gx-5.5)<=2 && Math.abs(gy-4.5)<=2; }
+function tileFree(gx,gy){
+  if(gx<0||gy<0||gx>=GRID||gy>=GRID) return false;
+  if(isWater(gx,gy)||isRoad(gx,gy)) return false;
+  if(S.buildings.some(b=>b.gx===gx&&b.gy===gy)) return false;
+  if(S.decor && S.decor.some(d=>d.gx===gx&&d.gy===gy)) return false;
+  return true;
+}
+function placeBuilding(t,gx,gy){
+  if(!BTYPES[t]) return false;
+  if(S.buildings.length>=maxBuildings()){ toast('⚠️ Max buildings! Upgrade HQ to expand.'); return false; }
+  if(S.cash<BTYPES[t].cost){ toast('⚠️ Not enough cash!'); return false; }
+  if(!tileFree(gx,gy)) return false;
+  S.cash-=BTYPES[t].cost;
+  const b=addB(t,gx,gy,1, t==='pf'?'phone':null);
+  popup(bx(gx,gy),by(gx,gy)-30,'-$'+BTYPES[t].cost,'#ff9a8a');
+  log(`🏗 Built ${BTYPES[t].name} at (${gx},${gy})`);
+  return b;
+}
+function upgradeB(b){ const c=BTYPES[b.t].up[b.lv]; if(b.lv>=3) return;
+  if(S.cash<c){ toast('⚠️ Need $'+c+' to upgrade'); return; }
+  S.cash-=c; b.lv++; popup(bx(b.gx,b.gy),by(b.gx,b.gy)-40,'★ LEVEL UP!','#ffd76e');
+  log(`★ ${BTYPES[b.t].name} upgraded to Lv${b.lv}!`); }
+function demolishB(b){ if(b.t==='hq'){ toast('⚠️ Cannot demolish your HQ!'); return; }
+  S.cash+=Math.floor(BTYPES[b.t].cost*0.5); S.buildings=S.buildings.filter(x=>x!==b);
+  log(`🧨 Demolished ${BTYPES[b.t].name} (+$${Math.floor(BTYPES[b.t].cost*0.5)} salvage)`); }
+
+/* ---------- DAY TICK ---------- */
+const DAY_LEN = 14; // seconds per game day at 1x
+function tick(dt){
+  if(S.speed===0) return;
+  S.dayT += dt*S.speed;
+  if(S.dayT>=DAY_LEN){ S.dayT=0; newDay(); }
+  // production
+  const pEff = Math.min(1, (S.powerCap*S.evGrid) / Math.max(1,S.powerUsed));
+  for(const b of S.buildings){
+    if(b.t==='pf' && b.recipe){
+      const r=RECIPES[b.recipe];
+      const canIn=Object.entries(r.in).every(([k,v])=>S.raw[k]>=v);
+      const prodOK = Object.values(S.products).reduce((a,v)=>a+v,0) < prodCap();
+      if(canIn && prodOK && pEff>0.05){
+        b.prog += dt*S.speed*(1+b.lv*0.35)*pEff;
+        if(b.prog>=r.ticks){ b.prog=0;
+          for(const [k,v] of Object.entries(r.in)) S.raw[k]-=v;
+          S.products[r.out]++;
+          popup(bx(b.gx,b.gy),by(b.gx,b.gy)-46,'+1 '+r.short,'#8df08d');
+        }
+      }
+    }
+    if(b.t==='ex'){
+      b.prog += dt*S.speed*(1+b.lv*0.4)*pEff;
+      if(b.prog>=10){ b.prog=0;
+        const amt = 2+b.lv*2 + (Math.random()<0.3?2:0);
+        S.raw['PLA']=Math.min(rawCap(),S.raw['PLA']+amt);
+        popup(bx(b.gx,b.gy),by(b.gx,b.gy)-46,`+${amt}kg PLA`,'#39d3f0');
+        if(b.lv>=2 && Math.random()<0.4){ S.raw['PETG']=Math.min(rawCap(),S.raw['PETG']+2); }
+      }
+    }
+    if(b.t==='sq'){
+      b.cool-=dt*S.speed;
+      if(b.cool<=0){ b.cool=12-b.lv*2;
+        const keys=Object.keys(S.products).filter(k=>S.products[k]>0);
+        if(keys.length){ const k=keys[Math.floor(Math.random()*keys.length)];
+          const sell=Math.min(S.products[k],1+b.lv); S.products[k]-=sell;
+          const price=RECIPES[Object.keys(RECIPES).find(r=>RECIPES[r].out===k)].val * 0.8 * S.evDemand;
+          const money=Math.round(sell*price); S.cash+=money; S.totalEarned+=money; S.rep+=0.5;
+          popup(bx(b.gx,b.gy),by(b.gx,b.gy)-40,`+$${money}`,'#ffd76e');
+          spawnCollectible(bx(b.gx,b.gy),by(b.gx,b.gy)-20,'coin',money);
+        }
+      }
+    }
+  }
+  // shipments
+  for(const sh of S.shipments){
+    if(sh.done) continue;
+    sh.prog += dt*S.speed/(sh.days*DAY_LEN);
+    if(sh.prog>=1){ sh.done=true; arriveShipment(sh); }
+  }
+  S.shipments=S.shipments.filter(sh=>!sh.done || sh.arrived);
+  // power
+  S.powerCap = Math.max(6, S.buildings.filter(b=>b.t==='pw').reduce((a,b)=>a+12*b.lv,0));
+  S.powerUsed = S.buildings.reduce((a,b)=>a+BTYPES[b.t].pwr*b.lv,0) * (S.evPower>1?S.evPower:1);
+  // workers wander
+  updateWorkers(dt);
+  // popups
+  for(const p of S.popups) p.t+=dt;
+  S.popups=S.popups.filter(p=>p.t<1.6);
+  for(const c of S.collectibles) c.t+=dt;
+  S.collectibles=S.collectibles.filter(c=>c.t<8);
+  // truck animation
+  for(const t of S.trucks) t.x+=dt*t.v;
+  S.trucks=S.trucks.filter(t=>t.x<1.2);
+  if(S.barge){ S.barge.x+=dt*0.06; if(S.barge.x>1.3) S.barge=null; }
+}
+function newDay(){
+  S.day++;
+  // spot price drift
+  for(const k of Object.keys(S.spot)){
+    const base = k==='PLA'?10.5 : k==='PETG'?14 : 23;
+    S.spot[k]=Math.max(base*0.7, Math.min(base*1.35, S.spot[k]*(0.92+Math.random()*0.16)));
+  }
+  S.iqdRate = 1430+Math.round(Math.random()*60);
+  // buyer refresh
+  S.buyerTimer++;
+  S.buyers=S.buyers.filter(b=>{ b.days--; return b.days>0; });
+  if(S.buyers.length<4 || S.buyerTimer>=2){ S.buyerTimer=0; genBuyers(); }
+  // events every ~3 days
+  S.evPower=1; S.evPort=0; S.evDemand=1; S.evGrid=1;
+  if(S.day%3===0){ const ev=EVENTS[Math.floor(Math.random()*EVENTS.length)]; S.event=ev; ev.fn(S);
+    ticker(ev.txt); toast('📰 '+ev.txt); log('📰 '+ev.txt); }
+  else if(S.day%3===1) S.event=null;
+  // power dip flavor
+  if(Math.random()<0.15){ popup(bx(5,4),by(5,4)-60,'⚡ GRID DIP!','#ffe080'); }
+  refreshBadges();
+}
+function genBuyers(){
+  const pool=BUYER_DEFS.filter(d=>!S.buyers.some(b=>b.def.id===d.id));
+  const n=Math.min(2,pool.length);
+  for(let i=0;i<n;i++){
+    const d=pool[Math.floor(Math.random()*pool.length)]; pool.splice(pool.indexOf(d),1);
+    const qty=d.qty[0]+Math.floor(Math.random()*(d.qty[1]-d.qty[0]+1));
+    const mult=0.9+Math.random()*0.5;
+    const unitPay = d.type==='raw' ? S.spot[d.want]*d.pay : d.pay;
+    S.buyers.push({ def:d, qty, offer:Math.round(qty*unitPay*mult*S.evDemand), days:2+Math.floor(Math.random()*3) });
+  }
+  refreshBadges();
+}
+
+/* ---------- CHINA IMPORT ---------- */
+function openHaggle(supId){
+  const s=SUPPLIERS.find(x=>x.id===supId);
+  const h=S.hag; h.sup=s; h.patience=s.pat; h.offers=0; h.closed=false; h.log=''; h.price=92;
+  h.trust = s.trust + (s.id==='zhao'&&S.rep>25?1:0);
+  h.fil = (s.spec==='PLA'||(s.spec==='PETG'&&hqLv()>=2)||(s.spec==='CF-ABS'&&hqLv()>=3)) ? s.spec : 'PLA';
+  recalcAsk(); renderChina();
+}
+function recalcAsk(){
+  const h=S.hag;
+  const base=S.spot[h.fil];
+  let mult = h.sup.id==='wei'?0.95 : h.sup.id==='mei'?1.05 : 1.12;
+  if(h.fil==='PLA'&&h.sup.id==='zhao') mult=1.1;
+  mult -= Math.min(0.12, h.trust*0.02); // trust discount
+  if(h.qty>=100) mult-=0.05; if(h.qty>=200) mult-=0.08;
+  h.ask = Math.round(base*mult*h.qty + (h.freight==='air'? h.qty*1.8+40 : h.qty*0.6+25));
+}
+function chinaTactic(kind){
+  const h=S.hag; if(h.closed||!h.sup) return;
+  if(kind==='counter'){
+    const offer=Math.round(h.ask*(h.price/100));
+    const fair=0.93;
+    if(offer>=h.ask*fair){ h.ask=Math.round(h.ask*(0.96+Math.random()*0.02)); h.patience-=4;
+      h.log=`${h.sup.name}: "Okay okay... $${h.ask}. Final-ish!"`; }
+    else if(offer>=h.ask*0.8){ h.patience-=12; h.ask=Math.round(h.ask*0.985);
+      h.log=`${h.sup.name}: "You push too hard. Price barely moves."`; }
+    else { h.patience-=25; h.log=`${h.sup.name}: "Insulting! We almost walk out!" 😠`; }
+    h.price=100;
+  } else if(kind==='compete'){
+    if(h.patience<20){ h.log='Too annoyed to listen...'; }
+    else { const cut=0.06+Math.random()*0.04; h.ask=Math.round(h.ask*(1-cut)); h.patience-=8;
+      h.log=`${h.sup.name}: "Fine, we'll match the quote." (-${Math.round(cut*100)}%)`; }
+  } else if(kind==='repeat'){
+    if(h.trust<2){ h.log=`Needs Trust ≥ 2★ (currently ${h.trust}★)`; }
+    else { h.ask=Math.round(h.ask*0.94); h.patience=Math.min(100,h.patience+10); h.trust+=0.5;
+      h.log=`${h.sup.name}: "Loyal partner! Repeat discount applied." 🤝`; }
+  } else if(kind==='chai'){
+    h.patience=Math.min(100,h.patience+15); h.log='You send virtual chai ☕. Patience restored a bit.';
+  }
+  if(h.patience<=0){ h.closed=true; h.log=`${h.sup.name} WALKED OUT! 😤 Try another supplier.`; }
+  renderChina();
+}
+function commitDeal(){
+  const h=S.hag; if(h.closed) return;
+  const cost=h.ask;
+  if(S.cash<cost){ h.log='⚠️ Not enough USD to wire!'; renderChina(); return; }
+  S.cash-=cost;
+  const tb=S.buildings.filter(b=>b.t==='tb').reduce((a,b)=>a+b.lv,0);
+  let days = h.freight==='sea' ? 3 - (tb>0?1:0) + S.evPort : 1;
+  days=Math.max(1,days);
+  const customs = h.freight==='sea' && Math.random()<0.25 ? 1 : 0;
+  S.shipments.push({ fil:h.fil, qty:h.qty, days:days+customs, prog:0, from:h.sup.name, freight:h.freight, done:false });
+  log(`🇨🇳 Deal closed: ${h.qty}kg ${h.fil} from ${h.sup.name} for $${cost} (${h.freight}, ${days+customs}d)`);
+  toast(`🚢 Shipment ordered! ${h.qty}kg ${h.fil} → Umm Qasr`);
+  h.closed=true; h.log=`✅ WIRED $${cost}! Shipment en route. Trust ${h.trust}★`;
+  refreshBadges(); renderChina();
+}
+function arriveShipment(sh){
+  const room=rawCap()-Object.values(S.raw).reduce((a,v)=>a+v,0);
+  const got=Math.min(sh.qty,Math.max(0,room));
+  S.raw[sh.fil]+=got;
+  if(got<sh.qty) log(`⚠️ Storage full — only ${got}/${sh.qty}kg unloaded!`);
+  log(`📦 Arrived: ${got}kg ${sh.fil} at Baghdad compound!`);
+  popup(bx(8,3),by(8,3)-50,`+${got}kg ${sh.fil}`,'#39d3f0');
+  spawnCollectible(bx(8,3),by(8,3)-30,'crate',0);
+  // trigger truck animation
+  S.trucks.push({ x:-0.2, v:0.35+Math.random()*0.2 });
+  S.barge = sh.freight==='sea' ? { x:0 } : null;
+  sh.arrived=true; setTimeout(()=>{ sh.arrived=false; },100);
+  refreshBadges();
+}
+
+/* ---------- IRAQ DEALS ---------- */
+function openIHaggle(buyer){
+  S.iHag={ buyer, offer:buyer.offer, patience:60, chai:false, log:'' };
+  renderIraq();
+}
+function iTactic(kind){
+  const h=S.iHag; const b=h.buyer; if(!b) return;
+  if(kind==='chai'){ if(h.chai){ h.log='Already offered chai today!'; }
+    else { h.chai=true; h.patience=Math.min(100,h.patience+18); h.log='☕ Chai & dates served! Authentic hospitality. +18% patience'; } }
+  else if(kind==='pitch'){ const up=0.08+Math.random()*0.06; h.offer=Math.round(h.offer*(1+up)); h.patience-=6;
+    h.log=`Impressed by the zero-tangle guarantee! Offer +${Math.round(up*100)}%`; }
+  else if(kind==='counter'){
+    const want=Math.round(b.offer*1.45);
+    if(h.patience>35){ h.offer=Math.round(h.offer*1.12); h.patience-=14; h.log=`Pushes back but agrees to $${h.offer}... barely.`; }
+    else { h.patience-=10; h.log='Not today, friend. The price stands.'; }
+  } else if(kind==='close'){
+    const d=b.def;
+    if(d.type==='raw'){
+      if(S.raw[d.want]<b.qty){ h.log=`⚠️ Need ${b.qty}kg ${d.want} (have ${S.raw[d.want]})`; renderIraq(); return; }
+      S.raw[d.want]-=b.qty;
+    } else {
+      if(S.products[d.want]<b.qty){ h.log=`⚠️ Need ${b.qty} ${d.want} (have ${S.products[d.want]})`; renderIraq(); return; }
+      S.products[d.want]-=b.qty;
+    }
+    S.cash+=h.offer; S.totalEarned+=h.offer; S.rep+=2;
+    S.buyers=S.buyers.filter(x=>x!==b);
+    popup(bx(5,4),by(5,4)-50,`+$${h.offer}`,'#ffd76e');
+    spawnCollectible(bx(5,4),by(5,4)-25,'coin',h.offer);
+    log(`🤝 Sold ${d.type==='raw'?b.qty+'kg '+d.want:b.qty+'× '+d.want} to ${d.name} for $${h.offer} (${(h.offer*S.iqdRate).toLocaleString()} IQD)`);
+    toast(`💵 +$${h.offer} from ${d.name}! Reputation up!`);
+    h.buyer=null; h.log='';
+    refreshBadges(); renderIraq(); return;
+  }
+  if(h.patience<=0){ h.log=`${b.def.name} lost patience and left!`; S.buyers=S.buyers.filter(x=>x!==b); h.buyer=null; }
+  renderIraq();
+}
+
+/* ---------- FX ---------- */
+function popup(x,y,txt,col){ S.popups.push({x,y,txt,col,t:0}); }
+function spawnCollectible(x,y,kind,val){ S.collectibles.push({x,y,kind,val,t:0}); }
+/* ============================================================
+   CHUNK: RENDER — isometric renderer, camera, living world
+   ============================================================ */
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const app = document.getElementById('app');
+const cam = { x:0, y:0, z:1 };
+let W=0, H=0, DPR=1;
+let hover = { gx:-1, gy:-1, ok:false };
+let mouse = { x:0, y:0, down:false, dx:0, dy:0, moved:false };
+
+function isoX(gx,gy){ return (gx-gy)*(TW/2); }
+function isoY(gx,gy){ return (gx+gy)*(TH/2); }
+function bx(gx,gy){ return isoX(gx,gy); }
+function by(gx,gy){ return isoY(gx,gy); }
+function screenToTile(sx,sy){
+  const wx=(sx-W/2)/cam.z+cam.x, wy=(sy-H/2)/cam.z+cam.y;
+  const gx=(wx/(TW/2)+wy/(TH/2))/2, gy=(wy/(TH/2)-wx/(TW/2))/2;
+  return { gx:Math.round(gx), gy:Math.round(gy) };
+}
+function resize(){
+  const w=app.clientWidth; if(w<=0) return;
+  W=w; H=app.clientHeight; DPR=Math.min(2,window.devicePixelRatio||1);
+  cv.width=W*DPR; cv.height=H*DPR;
+}
+new ResizeObserver(resize).observe(app);
+resize();
+
+/* workers */
+function spawnWorkers(){
+  S.workers=[];
+  for(let i=0;i<5;i++) S.workers.push({ t:i*0.2, dir:1, kind:i%3, path:null, pi:0 });
+}
+function workerPath(){
+  const wh=S.buildings.find(b=>b.t==='wh')||{gx:8,gy:3};
+  const farms=S.buildings.filter(b=>b.t==='pf');
+  const sqs=S.buildings.filter(b=>b.t==='sq');
+  const targets = farms.length?farms:sqs;
+  if(!targets.length) return [[wh.gx,wh.gy],[wh.gx+1,wh.gy]];
+  const t=targets[Math.floor(Math.random()*targets.length)];
+  return [[wh.gx,wh.gy],[5,5],[t.gx,t.gy]];
+}
+function updateWorkers(dt){
+  for(const w of S.workers){
+    if(!w.path){ w.path=workerPath(); w.pi=0; w.t=0; }
+    const [a,b]= [w.path[w.pi], w.path[w.pi+1]];
+    if(!b){ w.path=null; continue; }
+    w.t+=dt*0.5*S.speed;
+    if(w.t>=1){ w.pi++; w.t=0; if(w.pi>=w.path.length-1){ w.path=null; } }
+  }
+}
+function workerPos(w){
+  if(!w.path) return null;
+  const a=w.path[w.pi], b=w.path[w.pi+1]; if(!a||!b) return null;
+  const x=a[0]+(b[0]-a[0])*w.t, y=a[1]+(b[1]-a[1])*w.t;
+  return { x:isoX(x,y), y:isoY(x,y) };
+}
+
+/* ---------- DRAW ---------- */
+let lastT=0;
+function frame(ts){
+  const dt=Math.min(0.05,(ts-lastT)/1000||0.016); lastT=ts;
+  try{ tick(dt); }catch(e){ window.__TYCOON__.errors.push('tick:'+e.message); }
+  draw(ts/1000);
+  requestAnimationFrame(frame);
+}
+function draw(time){
+  if(!W||!H) return;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.imageSmoothingEnabled=false;
+  // sun-drenched sky gradient behind everything
+  const sky=ctx.createLinearGradient(0,0,0,H);
+  sky.addColorStop(0,'#f5dfa8'); sky.addColorStop(0.5,'#e8c98a'); sky.addColorStop(1,'#d8b478');
+  ctx.fillStyle=sky; ctx.fillRect(0,0,W,H);
+  // distant dunes
+  ctx.fillStyle='#d0a860';
+  ctx.beginPath(); ctx.moveTo(0,H*0.30);
+  for(let x=0;x<=W;x+=40) ctx.lineTo(x, H*0.30+Math.sin(x*0.01+2)*14+Math.sin(x*0.03)*6);
+  ctx.lineTo(W,H*0.5); ctx.lineTo(0,H*0.5); ctx.fill();
+  ctx.fillStyle='#c89c54';
+  ctx.beginPath(); ctx.moveTo(0,H*0.36);
+  for(let x=0;x<=W;x+=30) ctx.lineTo(x, H*0.36+Math.sin(x*0.014+5)*10);
+  ctx.lineTo(W,H*0.55); ctx.lineTo(0,H*0.55); ctx.fill();
+  // desert floor below horizon so the compound sits on solid ground
+  const floor=ctx.createLinearGradient(0,H*0.42,0,H);
+  floor.addColorStop(0,'#cfa258'); floor.addColorStop(0.5,'#d8b06a'); floor.addColorStop(1,'#c89850');
+  ctx.fillStyle=floor; ctx.fillRect(0,H*0.42,W,H*0.58);
+  // scattered floor texture
+  ctx.fillStyle='rgba(160,120,60,.25)';
+  for(let i=0;i<40;i++){ const x=(i*97)%W, y=H*0.45+((i*53)%(H*0.5)); ctx.fillRect(x,y,6,2); }
+
+  ctx.save();
+  ctx.translate(W/2,H/2); ctx.scale(cam.z,cam.z); ctx.translate(-cam.x,-cam.y);
+
+  const wf=Math.floor(time*3)%4;
+  // ---- ground pass ----
+  for(let gy=0;gy<GRID;gy++) for(let gx=0;gx<GRID;gx++){
+    const x=isoX(gx,gy)-TW/2, y=isoY(gx,gy);
+    let spr;
+    if(isWater(gx,gy)) spr=SPR.water[wf];
+    else if(isRoad(gx,gy)) spr=SPR.road;
+    else if(isPaver(gx,gy)) spr=SPR.paver;
+    else spr=SPR.ground[(gx*7+gy*13)%3];
+    ctx.drawImage(spr,x,y);
+    // compound border walls on top row & right edge (non-water)
+    if(gy===0){ P2(gx,gy); }
+  }
+  // continuous compound walls: top edge + right edge (with gate gap on top)
+  for(let gx=0;gx<GRID;gx++){ if(gx===5||gx===6) continue; // gate gap
+    const x=isoX(gx,0)-TW/2, y=isoY(gx,0);
+    ctx.drawImage(SPR.wall, x+16, y-14);
+  }
+  for(let gy=1;gy<GRID;gy++){
+    const x=isoX(GRID-1,gy)-TW/2, y=isoY(GRID-1,gy);
+    ctx.drawImage(SPR.wall, x+16, y-14);
+  }
+  // gate arch at gap
+  { const gx=5, x=isoX(gx,0)-TW/2+TW/2, y=isoY(gx,0);
+    ctx.drawImage(SPR.gate, x-TW/2+8, y-38); }
+
+  // ---- hover highlight / ghost ----
+  if(hover.gx>=0 && !S.selBuilding && S.selBuild){
+    const ok=tileFree(hover.gx,hover.gy)&&S.cash>=BTYPES[S.selBuild].cost;
+    ctx.globalAlpha=0.45;
+    ctx.drawImage(ok?SPR[BTYPES[S.selBuild].spr][1]:SPR.ground[0], isoX(hover.gx,hover.gy)-TW/2, isoY(hover.gx,hover.gy)-(ok?0:0));
+    ctx.globalAlpha=1;
+    ctx.strokeStyle=ok?'#8df08d':'#ff6a5a'; ctx.lineWidth=2;
+    isoOutline(hover.gx,hover.gy);
+  } else if(hover.gx>=0 && hover.gy>=0 && hover.gy<GRID && hover.gx<GRID){
+    ctx.strokeStyle='rgba(255,215,110,.7)'; ctx.lineWidth=2;
+    isoOutline(hover.gx,hover.gy);
+  }
+
+  // ---- depth-sorted entity pass (painter's order gx+gy) ----
+  const ents=[];
+  for(const b of S.buildings) ents.push({ d:b.gx+b.gy, k:'b', o:b });
+  if(S.decor) for(const d of S.decor) ents.push({ d:d.gx+d.gy, k:'d', o:d });
+  for(const w of S.workers){ const p=workerPos(w); if(p) ents.push({ d:(p.x/(TW/2)+p.y/(TH/2))/2+(p.y/(TH/2)-p.x/(TW/2))/2+0.5, k:'w', o:w, p }); }
+  ents.sort((a,b)=>a.d-b.d);
+  for(const e of ents){
+    if(e.k==='b'){
+      const b=e.o, spr=SPR[BTYPES[b.t].spr][b.lv];
+      const x=isoX(b.gx,b.gy), y=isoY(b.gx,b.gy)+TH/2;
+      ctx.drawImage(spr, x-spr.width/2, y-spr.height+6);
+      // blinking printer LEDs on print farms
+      if(b.t==='pf'&&Math.sin(time*6+b.id)>0){ ctx.fillStyle='#8df08d'; ctx.fillRect(x-14,y-52,3,3); }
+      // recipe progress bar
+      if(b.t==='pf'&&b.recipe){ const r=RECIPES[b.recipe];
+        ctx.fillStyle='#1a120c'; ctx.fillRect(x-16,y-58,32,5);
+        ctx.fillStyle='#39d3f0'; ctx.fillRect(x-15,y-57,30*Math.min(1,b.prog/r.ticks),3); }
+      if(b.t==='ex'){ ctx.fillStyle='#1a120c'; ctx.fillRect(x-16,y-58,32,5);
+        ctx.fillStyle='#f0a030'; ctx.fillRect(x-15,y-57,30*Math.min(1,b.prog/10),3); }
+      if(S.selBuilding===b){ ctx.strokeStyle='#ffd76e'; ctx.lineWidth=2; isoOutline(b.gx,b.gy); }
+    } else if(e.k==='d'){
+      const d=e.o; const x=isoX(d.gx,d.gy), y=isoY(d.gx,d.gy)+TH/2;
+      if(d.t==='palm'){ const f=Math.floor(time*1.5+d.gx)%2; ctx.drawImage(SPR.palm[f], x-36, y-101); }
+      else if(d.t==='lamp') ctx.drawImage(SPR.lamp, x-10, y-52);
+      else if(d.t==='potpalm') ctx.drawImage(SPR.potpalm, x-18, y-40);
+      else ctx.drawImage(SPR.crate, x-20, y-30);
+    } else if(e.k==='w'){
+      const w=e.o, p=e.p; const f=Math.floor(time*8)%2;
+      ctx.drawImage(SPR.worker[w.kind*2+f], p.x-10, p.y-24);
+    }
+  }
+  // ---- trucks on road ----
+  const tf=Math.floor(time*6)%2;
+  for(const t of S.trucks){
+    const gx=t.x*(GRID-5), x=isoX(gx,GRID-1), y=isoY(gx,GRID-1)+TH/2;
+    ctx.drawImage(SPR.truck[tf], x-32, y-34);
+  }
+  // ---- barge on canal ----
+  if(S.barge){
+    const bf=Math.floor(time*3)%2;
+    const gx=GRID-4+S.barge.x*3, x=isoX(gx,GRID-1), y=isoY(gx,GRID-1)+TH/2;
+    ctx.drawImage(SPR.barge[bf], x-44, y-30+Math.sin(time*2)*2);
+  }
+  // ---- collectibles ----
+  for(const c of S.collectibles){
+    const bob=Math.sin(time*4+c.x)*3;
+    const spr=c.kind==='coin'?SPR.coin:SPR.minicrate;
+    ctx.drawImage(spr, c.x-10, c.y-10+bob);
+    ctx.globalAlpha=0.5+Math.sin(time*6)*0.3;
+    ctx.strokeStyle='#ffd76e'; ctx.strokeRect(c.x-12,c.y-12+bob,24,24); ctx.globalAlpha=1;
+  }
+  // ---- popups ----
+  ctx.textAlign='center'; ctx.font='bold 13px "Segoe UI",Arial';
+  for(const p of S.popups){
+    const a=1-p.t/1.6;
+    ctx.globalAlpha=Math.max(0,a);
+    ctx.fillStyle='#1a120c'; ctx.fillText(p.txt, p.x+1, p.y-p.t*24+1);
+    ctx.fillStyle=p.col; ctx.fillText(p.txt, p.x, p.y-p.t*24);
+    ctx.globalAlpha=1;
+  }
+  ctx.restore();
+  // heat shimmer vignette
+  ctx.fillStyle='rgba(255,200,80,'+(0.04+Math.sin(time)*0.015)+')';
+  ctx.fillRect(0,0,W,H);
+}
+function isoOutline(gx,gy){
+  const x=isoX(gx,gy), y=isoY(gx,gy);
+  ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+TW/2,y+TH/2); ctx.lineTo(x,y+TH); ctx.lineTo(x-TW/2,y+TH/2); ctx.closePath(); ctx.stroke();
+}
+function P2(gx,gy){ /* reserved */ }
+
+/* extra baked decor sprites used above */
+function bakeDecor(){
+  const w=mkC(32,26), g=w.getContext('2d');
+  P(g,0,8,32,14,PAL.stone); P(g,0,8,32,3,'#d8c49a'); P(g,0,19,32,3,'#a08a64');
+  for(let x=0;x<32;x+=8){ P(g,x,8,1,14,'#a08a64'); }
+  P(g,0,6,32,3,'#b89e74');
+  SPR.wall=w;
+  const gt=mkC(48,54), gg=gt.getContext('2d');
+  P(gg,2,14,10,38,PAL.stone); P(gg,36,14,10,38,PAL.stone);
+  P(gg,2,14,10,3,'#d8c49a'); P(gg,36,14,10,3,'#d8c49a');
+  P(gg,2,10,44,8,PAL.tealD); P(gg,4,6,40,6,PAL.teal);
+  // arch
+  gg.fillStyle='#1a120c'; gg.beginPath(); gg.arc(24,32,12,Math.PI,0); gg.fill(); gg.fillRect(12,32,24,20);
+  P(gg,10,4,28,3,PAL.gold);
+  SPR.gate=gt;
+}
+
+/* ---------- INPUT ---------- */
+cv.addEventListener('pointerdown', e=>{
+  mouse.down=true; mouse.moved=false; mouse.dx=e.clientX; mouse.dy=e.clientY;
+  cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener('pointermove', e=>{
+  const r=cv.getBoundingClientRect();
+  mouse.x=e.clientX-r.left; mouse.y=e.clientY-r.top;
+  if(mouse.down){
+    const dx=e.clientX-mouse.dx, dy=e.clientY-mouse.dy;
+    if(Math.abs(dx)+Math.abs(dy)>4) mouse.moved=true;
+    cam.x-=dx/cam.z; cam.y-=dy/cam.z; clampCam();
+    mouse.dx=e.clientX; mouse.dy=e.clientY;
+  }
+  const t=screenToTile(mouse.x,mouse.y);
+  hover.gx=t.gx; hover.gy=t.gy;
+});
+cv.addEventListener('pointerup', e=>{
+  mouse.down=false;
+  if(!mouse.moved) handleClick();
+});
+cv.addEventListener('wheel', e=>{
+  e.preventDefault();
+  cam.z=Math.max(0.6,Math.min(2.2,cam.z*(e.deltaY<0?1.1:0.9)));
+},{passive:false});
+window.addEventListener('keydown', e=>{
+  const k=e.key.toLowerCase();
+  if(k==='w'||k==='arrowup') cam.y-=40/cam.z;
+  if(k==='s'||k==='arrowdown') cam.y+=40/cam.z;
+  if(k==='a'||k==='arrowleft') cam.x-=40/cam.z;
+  if(k==='d'||k==='arrowright') cam.x+=40/cam.z;
+  if(k==='+'||k==='=') cam.z=Math.min(2.2,cam.z*1.1);
+  if(k==='-') cam.z=Math.max(0.6,cam.z*0.9);
+  clampCam();
+});
+function clampCam(){
+  const m=GRID*TW/2;
+  cam.x=Math.max(-m,Math.min(m,cam.x));
+  cam.y=Math.max(-80,Math.min(m+120,cam.y));
+}
+function handleClick(){
+  // collectibles first
+  for(const c of S.collectibles){
+    const sx=(c.x-cam.x)*cam.z+W/2, sy=(c.y-cam.y)*cam.z+H/2;
+    if(Math.abs(mouse.x-sx)<22 && Math.abs(mouse.y-sy)<22){
+      if(c.kind==='coin'&&c.val){ S.cash+=c.val; S.totalEarned+=c.val; popup(c.x,c.y,'+$'+c.val+'!','#ffd76e'); }
+      else { S.scrap+=3; popup(c.x,c.y,'+3 scrap','#39d3f0'); }
+      c.t=99; return;
+    }
+  }
+  const t=screenToTile(mouse.x,mouse.y);
+  if(S.selBuild){
+    const b=placeBuilding(S.selBuild,t.gx,t.gy);
+    if(b){ /* keep menu open for multiple placements */ }
+    return;
+  }
+  const b=S.buildings.find(x=>x.gx===t.gx&&x.gy===t.gy);
+  if(b){ S.selBuilding=b; openInspector(b); }
+  else { S.selBuilding=null; closeInspector(); }
+}
+/* ============================================================
+   CHUNK: UI — HUD, menus, modals, API
+   ============================================================ */
+const $ = id => document.getElementById(id);
+function toast(txt){ const t=document.createElement('div'); t.className='toast'; t.textContent=txt;
+  $('toasts').appendChild(t); setTimeout(()=>t.remove(),4200);
+  if($('toasts').children.length>3) $('toasts').firstChild.remove(); }
+function log(txt){ const d=document.createElement('div'); d.textContent=`D${S.day} · ${txt}`;
+  const lg=$('tickerLog'); lg.insertBefore(d,lg.firstChild);
+  while(lg.children.length>30) lg.lastChild.remove(); }
+function ticker(txt){ $('tickerNow').textContent=txt; }
+
+function refreshBadges(){
+  $('bdgBuy').textContent=S.buyers.length;
+  const n=S.shipments.filter(s=>!s.done).length;
+  $('bdgShip').style.display=n?'':'none'; $('bdgShip').textContent=n;
+}
+function refreshHUD(){
+  $('cashV').textContent='$'+S.cash.toLocaleString();
+  $('iqdPill').textContent='≈ '+(S.cash*S.iqdRate).toLocaleString()+' IQD';
+  $('plaV').textContent=Math.floor(S.raw['PLA']);
+  $('petgV').textContent=Math.floor(S.raw['PETG']);
+  $('cfaV').textContent=Math.floor(S.raw['CF-ABS']);
+  $('prodV').textContent=Object.values(S.products).reduce((a,v)=>a+v,0);
+  const cap=Math.round(S.powerCap*S.evGrid);
+  $('pwrV').textContent=Math.round(S.powerUsed)+'/'+cap;
+  $('pwrV').style.color = S.powerUsed>cap*S.evGrid? '#ff8a7a':'#8df08d';
+  $('rankV').textContent=rank();
+  $('dayV').textContent=S.day;
+  $('spotV').textContent=`Spot: PLA $${S.spot['PLA'].toFixed(1)} · PETG $${S.spot.PETG.toFixed(1)} · CF $${S.spot['CF-ABS'].toFixed(1)} | $1=${S.iqdRate} IQD`;
+}
+setInterval(refreshHUD,200);
+
+/* ---------- speed & sound ---------- */
+document.querySelectorAll('.spd[data-spd]').forEach(b=>{
+  b.addEventListener('click',()=>{ S.speed=+b.dataset.spd;
+    document.querySelectorAll('.spd[data-spd]').forEach(x=>x.classList.toggle('on',x===b)); });
+});
+$('sndBtn').addEventListener('click',()=>{ S.muted=!S.muted; $('sndBtn').textContent=S.muted?'🔇':'🔊'; });
+
+/* ---------- build menu ---------- */
+function renderBuildMenu(){
+  const bm=$('buildmenu'); bm.innerHTML='<b style="font-size:13px;color:#ffd76e">🏗 Build Menu</b><div style="font-size:10px;color:#bfa87e;margin-bottom:6px">Click a tile to place · cap '+S.buildings.length+'/'+maxBuildings()+'</div>';
+  for(const [t,d] of Object.entries(BTYPES)){
+    const card=document.createElement('div'); card.className='bcard';
+    const afford=S.cash>=d.cost && S.buildings.length<maxBuildings();
+    if(!afford) card.classList.add('dis');
+    if(S.selBuild===t) card.classList.add('sel');
+    const ic=mkC(34,34); const g=ic.getContext('2d'); g.imageSmoothingEnabled=false;
+    const spr=SPR[d.spr][1]; g.drawImage(spr,0,0,spr.width,spr.height,0,0,34,34);
+    card.appendChild(ic);
+    const info=document.createElement('div');
+    info.innerHTML=`<div class="bn">${d.name}</div><div class="bc">$${d.cost} · ⚡${d.pwr}kW · ${d.arabic}</div><div class="bd">${d.desc}</div>`;
+    card.appendChild(info);
+    card.addEventListener('click',()=>{ if(!afford) return;
+      S.selBuild = S.selBuild===t?null:t; S.selBuilding=null; closeInspector(); renderBuildMenu(); });
+    bm.appendChild(card);
+  }
+}
+$('btnBuild').addEventListener('click',()=>{
+  const bm=$('buildmenu'); const open=bm.classList.toggle('open');
+  closeInspector(); if(open) renderBuildMenu();
+});
+function openInspector(b){
+  const ins=$('inspector'); $('buildmenu').classList.remove('open');
+  const d=BTYPES[b.t];
+  let html=`<h3>${d.name} <span style="color:#c9a24f">Lv${b.lv}</span></h3>
+    <div class="idesc">${d.arabic} — ${d.desc}</div>`;
+  if(b.t==='pf'){
+    html+=`<div style="font-size:11px;color:#ffd76e">Recipe:</div><select class="rsel" id="rsel">`;
+    for(const [k,r] of Object.entries(RECIPES)){
+      const ins2=Object.entries(r.in).map(([m,v])=>`${v}kg ${m}`).join(' + ');
+      html+=`<option value="${k}" ${b.recipe===k?'selected':''}>${r.name} (${ins2})</option>`;
+    }
+    html+=`</select>`;
+  }
+  if(b.lv<3) html+=`<button class="ibtn" id="iUp">⬆ Upgrade to Lv${b.lv+1} — $${d.up[b.lv]}</button>`;
+  else html+=`<button class="ibtn" disabled>★ Max Level</button>`;
+  if(b.t==='hq') html+=`<button class="ibtn" onclick="openModal('china')">🇨🇳 Open Import Desk</button>`;
+  if(b.t!=='hq') html+=`<button class="ibtn danger" id="iDel">🧨 Demolish (+$${Math.floor(d.cost*0.5)})</button>`;
+  html+=`<button class="ibtn" id="iClose">✖ Close</button>`;
+  ins.innerHTML=html; ins.classList.add('open');
+  const up=$('iUp'); if(up) up.addEventListener('click',()=>{ upgradeB(b); openInspector(b); });
+  const del=$('iDel'); if(del) del.addEventListener('click',()=>{ demolishB(b); S.selBuilding=null; closeInspector(); });
+  $('iClose').addEventListener('click',()=>{ S.selBuilding=null; closeInspector(); });
+  const rs=$('rsel'); if(rs) rs.addEventListener('change',()=>{ b.recipe=rs.value; b.prog=0; });
+}
+function closeInspector(){ $('inspector').classList.remove('open'); }
+
+/* ---------- modals ---------- */
+function openModal(id){
+  ['china','iraq','craft'].forEach(m=>$('modal-'+m).classList.remove('open'));
+  S.activeModal=id;
+  if(id==='china') renderChina();
+  if(id==='iraq') renderIraq();
+  if(id==='craft') renderCraft();
+  if(id) $('modal-'+id).classList.add('open');
+}
+function closeModal(){ S.activeModal=null;
+  ['china','iraq','craft'].forEach(m=>$('modal-'+m).classList.remove('open')); }
+document.querySelectorAll('.modal').forEach(m=>{
+  m.addEventListener('pointerdown',e=>{ if(e.target===m) closeModal(); });
+});
+$('btnChina').addEventListener('click',()=>openModal('china'));
+$('btnIraq').addEventListener('click',()=>openModal('iraq'));
+$('btnCraft').addEventListener('click',()=>openModal('craft'));
+$('btnLog').addEventListener('click',()=>$('tickerLog').classList.toggle('open'));
+
+/* ---------- China modal ---------- */
+function moodOf(pat){ return pat>60?0:pat>30?1:2; }
+function renderChina(){
+  const box=$('chinaBox'); const h=S.hag;
+  let html=`<div class="mhead"><h2>🇨🇳 Import Filament from China</h2><button class="mx" onclick="closeModal()">✖</button></div>
+  <div class="suprow">`;
+  SUPPLIERS.forEach((s,i)=>{
+    const sel=h.sup&&h.sup.id===s.id;
+    html+=`<div class="supcard ${sel?'sel':''}" data-s="${s.id}">
+      <canvas width="28" height="28" data-p="${i}"></canvas>
+      <div class="sn">${s.name}</div><div class="sf">${s.fac}</div>
+      <div class="stars">${'★'.repeat(Math.min(5,Math.round(h.sup&&h.sup.id===s.id?h.trust:s.trust)))}${'☆'.repeat(5-Math.min(5,Math.round(h.sup&&h.sup.id===s.id?h.trust:s.trust)))}</div>
+      <div class="sf">${s.blurb}</div></div>`;
+  });
+  html+=`</div>`;
+  if(!h.sup){ box.innerHTML=html+`<div class="logline">Select a factory supplier to open negotiations.</div>`;
+    box.querySelectorAll('canvas[data-p]').forEach(c=>{
+      const i=+c.dataset.p;
+      paintPortrait(c, SUPPLIERS[i].portrait, 0);
+    });
+    wireChina(box); return; }
+  // config
+  const unlocked = h.fil==='PLA' || (h.fil==='PETG'&&hqLv()>=2) || (h.fil==='CF-ABS'&&hqLv()>=3);
+  html+=`<div class="optrow"><b style="font-size:12px">Filament:</b>`;
+  for(const f of ['PLA','PETG','CF-ABS']){
+    const ok = f==='PLA'||(f==='PETG'&&hqLv()>=2)||(f==='CF-ABS'&&hqLv()>=3);
+    html+=`<button class="opt ${h.fil===f?'sel':''}" data-f="${f}" ${ok?'':'disabled'}>${f}${ok?'':' 🔒HQ'+(f==='PETG'?2:3)}</button>`;
+  }
+  html+=`</div><div class="optrow"><b style="font-size:12px">Volume:</b>`;
+  for(const q of [20,50,100,200]){
+    const tb=S.buildings.filter(b=>b.t==='tb').reduce((a,b)=>a+b.lv,0);
+    const maxq=100+tb*50;
+    html+=`<button class="opt ${h.qty===q?'sel':''}" data-q="${q}" ${q>maxq?'disabled':''}>${q}kg${q>maxq?' 🔒':''}</button>`;
+  }
+  html+=`</div><div class="optrow"><b style="font-size:12px">Freight:</b>
+    <button class="opt ${h.freight==='sea'?'sel':''}" data-fr="sea">⚓ Umm Qasr Sea (3d, cheap, customs risk)</button>
+    <button class="opt ${h.freight==='air'?'sel':''}" data-fr="air">✈ Baghdad Air (1d, pricey, safe)</button></div>`;
+  // haggle panel
+  const spotTotal=Math.round(S.spot[h.fil]*h.qty);
+  html+=`<div class="hag">
+    <div class="hagrow"><span>🏭 ${h.sup.name} asking:</span><b style="color:#ffd76e">$${h.ask.toLocaleString()}</b></div>
+    <div class="hagrow"><span>📊 Market spot (${h.qty}kg):</span><span>$${spotTotal.toLocaleString()}</span></div>
+    <div class="hagrow"><span>🤝 Trust: <span class="stars">${'★'.repeat(Math.round(h.trust))}</span></span><span>Patience ${Math.round(h.patience)}%</span></div>
+    <div class="pbar"><div style="width:${Math.max(0,h.patience)}%"></div></div>
+    <div class="hagrow"><span>Your offer: <b id="offV" style="color:#8df08d">$${Math.round(h.ask*h.price/100).toLocaleString()}</b></span>
+    <span style="font-size:10px;color:#bfa87e">drag slider → counter</span></div>
+    <input type="range" id="hagSlider" min="60" max="105" value="${h.price}">
+    <div class="tacrow">
+      <button class="tac" data-t="counter">💬 Submit Counter-Offer</button>
+      <button class="tac" data-t="compete">📉 Cite Competitor Quote</button>
+      <button class="tac" data-t="repeat" ${h.trust<2?'disabled':''}>🤝 Commit Repeat Order</button>
+      <button class="tac" data-t="chai">🍵 Send Chai Gesture</button>
+      <button class="tac green" data-t="accept" ${h.closed?'disabled':''}>✅ Accept & Wire USD</button>
+    </div>
+    <div class="logline">${h.log}</div>
+  </div>`;
+  box.innerHTML=html;
+  // draw portraits (persistent target canvases, never blank)
+  box.querySelectorAll('canvas[data-p]').forEach(c=>{
+    const i=+c.dataset.p;
+    paintPortrait(c, SUPPLIERS[i].portrait, h.sup&&h.sup.id===SUPPLIERS[i].id?moodOf(h.patience):0);
+  });
+  wireChina(box);
+}
+function hqLv(){ const h=S.buildings.find(b=>b.t==='hq'); return h?h.lv:1; }
+function wireChina(box){
+  box.querySelectorAll('.supcard').forEach(c=>c.addEventListener('click',()=>{ openHaggle(c.dataset.s); }));
+  box.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{ S.hag.fil=b.dataset.f; recalcAsk(); renderChina(); }));
+  box.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{ S.hag.qty=+b.dataset.q; recalcAsk(); renderChina(); }));
+  box.querySelectorAll('[data-fr]').forEach(b=>b.addEventListener('click',()=>{ S.hag.freight=b.dataset.fr; recalcAsk(); renderChina(); }));
+  const sl=box.querySelector('#hagSlider');
+  if(sl) sl.addEventListener('input',()=>{ S.hag.price=+sl.value;
+    const ov=box.querySelector('#offV'); if(ov) ov.textContent='$'+Math.round(S.hag.ask*S.hag.price/100).toLocaleString(); });
+  box.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{
+    const t=b.dataset.t;
+    if(t==='accept') commitDeal(); else chinaTactic(t);
+  }));
+}
+
+/* ---------- Iraq modal ---------- */
+function renderIraq(){
+  const box=$('iraqBox'); const h=S.iHag;
+  let html=`<div class="mhead"><h2>🇮🇶 Iraqi Buyer Deals</h2><button class="mx" onclick="closeModal()">✖</button></div>
+  <div style="font-size:11px;color:#bfa87e;margin-bottom:6px">Reputation: <span class="stars">${'★'.repeat(Math.min(5,1+Math.floor(S.rep/10)))}</span> · Rate: $1 = ${S.iqdRate.toLocaleString()} IQD</div>`;
+  if(!h.buyer){
+    if(!S.buyers.length) html+=`<div class="logline">No active buyers — new contracts arrive every couple of days.</div>`;
+    S.buyers.forEach((b,i)=>{
+      const d=b.def;
+      const stock = d.type==='raw' ? S.raw[d.want] : S.products[d.want];
+      html+=`<div class="buyer" data-b="${i}">
+        <canvas width="28" height="28" data-bp="${i}"></canvas>
+        <div class="binfo"><span class="bname">${d.name}</span><span class="citybadge">${d.city}</span>
+        <div>Wants: <b style="color:#ffd76e">${d.type==='raw'?b.qty+'kg '+d.want:b.qty+'× '+d.want}</b> · Your stock: <b style="color:${stock>=b.qty?'#8df08d':'#ff8a7a'}">${stock}</b></div>
+        <div>Opening offer: <b style="color:#8df08d">$${b.offer}</b> <span style="color:#bfa87e">(${(b.offer*S.iqdRate).toLocaleString()} IQD)</span></div>
+        <div class="expbar">⏳ Expires in ${b.days} day(s) — ${d.blurb}</div></div>
+        <div style="color:#ffd76e;font-size:18px">➜</div></div>`;
+    });
+    box.innerHTML=html;
+    box.querySelectorAll('canvas[data-bp]').forEach(c=>{
+      paintPortrait(c, S.buyers[+c.dataset.bp].def.p, 0);
+    });
+    box.querySelectorAll('.buyer').forEach(c=>c.addEventListener('click',()=>openIHaggle(S.buyers[+c.dataset.b])));
+    return;
+  }
+  const b=h.buyer, d=b.def;
+  const stock = d.type==='raw' ? S.raw[d.want] : S.products[d.want];
+  html+=`<div class="hag">
+    <div style="display:flex;gap:10px;align-items:center">
+      <canvas width="28" height="28" id="bpCv" style="width:64px;height:64px;image-rendering:pixelated;border:1px solid #6b5335;border-radius:8px"></canvas>
+      <div style="flex:1">
+        <b style="color:#ffd76e;font-size:14px">${d.name}</b> <span class="citybadge">${d.city}</span>
+        <div style="font-size:11px;margin-top:3px">Wants <b>${d.type==='raw'?b.qty+'kg '+d.want:b.qty+'× '+d.want}</b> · Your stock: <b style="color:${stock>=b.qty?'#8df08d':'#ff8a7a'}">${stock}</b></div>
+      </div></div>
+    <div class="hagrow"><span>Current offer:</span><b style="color:#8df08d;font-size:15px">$${h.offer.toLocaleString()}</b></div>
+    <div class="hagrow"><span>IQD equivalent:</span><span>${(h.offer*S.iqdRate).toLocaleString()} IQD</span></div>
+    <div class="hagrow"><span>Buyer patience:</span><span>${Math.round(h.patience)}%</span></div>
+    <div class="pbar"><div style="width:${Math.max(0,h.patience)}%"></div></div>
+    <div class="tacrow">
+      <button class="tac" data-it="chai" ${h.chai?'disabled':''}>☕ Offer Chai & Dates (+18%)</button>
+      <button class="tac" data-it="pitch">✨ Pitch Zero-Tangle Guarantee</button>
+      <button class="tac" data-it="counter">💰 Counter Higher Price</button>
+      <button class="tac green" data-it="close" ${stock<b.qty?'disabled':''}>🤝 Close Deal & Deliver</button>
+    </div>
+    <div class="logline">${h.log}</div>
+    <button class="tac" style="margin-top:6px" data-it="back">← Back to buyer list</button>
+  </div>`;
+  box.innerHTML=html;
+  paintPortrait($('bpCv'), d.p, moodOf(h.patience));
+  box.querySelectorAll('[data-it]').forEach(bt=>bt.addEventListener('click',()=>{
+    const t=bt.dataset.it;
+    if(t==='back'){ S.iHag.buyer=null; renderIraq(); }
+    else iTactic(t);
+  }));
+}
+
+/* ---------- Craft modal ---------- */
+function renderCraft(){
+  const box=$('craftBox');
+  const rawTotal=Object.values(S.raw).reduce((a,v)=>a+v,0);
+  let html=`<div class="mhead"><h2>🏭 Craft & Stock</h2><button class="mx" onclick="closeModal()">✖</button></div>
+  <div style="font-size:12px;margin-bottom:8px">Raw filament: <b>${Math.floor(rawTotal)}/${rawCap()}kg</b> · Products: <b>${Object.values(S.products).reduce((a,v)=>a+v,0)}/${prodCap()}</b> · Scrap: <b>${S.scrap}</b></div>
+  <div class="craftgrid">`;
+  for(const [k,r] of Object.entries(RECIPES)){
+    const ins=Object.entries(r.in).map(([m,v])=>`${v}kg ${m}`).join(' + ');
+    html+=`<div class="craftcell"><b>${r.name}</b><br>${ins} → 1 unit<br>
+      Stock: <b style="color:#ffd76e">${S.products[r.out]}</b> · Retail ~$${r.val}<br>
+      <span style="color:#bfa87e">Crafted by Print Farms (${RECIPES[k].ticks}s cycles)</span></div>`;
+  }
+  html+=`</div><div style="font-size:11px;color:#bfa87e;margin-top:8px">💡 Click a Print Farm on the map to assign its recipe. Souq Stalls sell passively. Recyclers turn scrap into spools.</div>`;
+  box.innerHTML=html;
+}
+
+/* ---------- boot ---------- */
+bakeAll(); bakeDecor(); starterCompound(); spawnWorkers();
+cam.x=isoX(5.5,5.5); cam.y=isoY(5.5,5.5)+64; cam.z=1.18;
+log('🏜 Welcome to Baghdad! Your filament compound awaits.');
+ticker('☀️ Baghdad, Day 1 — Import filament from China, print products, sell to Iraqi buyers!');
+refreshBadges(); refreshHUD();
+requestAnimationFrame(frame);
+
+/* ---------- __TYCOON__ API ---------- */
+window.__TYCOON__.openModal = openModal;
+window.__TYCOON__.closeModal = closeModal;
+window.__TYCOON__.selectBuild = t => { S.selBuild=t; $('buildmenu').classList.add('open'); renderBuildMenu(); };
+window.__TYCOON__.placeBuilding = (t,gx,gy) => placeBuilding(t,gx,gy);
+window.__TYCOON__.advanceDays = n => {
+  for(let i=0;i<n;i++){
+    S.dayT=0; newDay();
+    for(const sh of S.shipments){ if(!sh.done){ sh.prog=1; } }
+    for(const sh of [...S.shipments]) if(!sh.done){ sh.done=true; arriveShipment(sh); }
+    // instant production for a day
+    for(const b of S.buildings){
+      if(b.t==='pf'&&b.recipe){
+        const r=RECIPES[b.recipe];
+        let cycles=Math.floor(DAY_LEN/r.ticks);
+        while(cycles-->0){
+          const ok=Object.entries(r.in).every(([k,v])=>S.raw[k]>=v);
+          if(!ok) break;
+          for(const [k,v] of Object.entries(r.in)) S.raw[k]-=v;
+          S.products[r.out]++;
+        }
+      }
+    }
+  }
+};
+window.__TYCOON__.getState = () => ({
+  cash:S.cash, day:S.day,
+  buildings:S.buildings.map(b=>({t:b.t,gx:b.gx,gy:b.gy,lv:b.lv,recipe:b.recipe})),
+  raw:{...S.raw}, products:{...S.products},
+  shipments:S.shipments.map(s=>({fil:s.fil,qty:s.qty,prog:s.prog,done:s.done})),
+  buyers:S.buyers.map(b=>({name:b.def.name,qty:b.qty,offer:b.offer,type:b.def.type})),
+  powerUsed:Math.round(S.powerUsed), powerCap:Math.round(S.powerCap*S.evGrid),
+  activeModal:S.activeModal, errors:window.__TYCOON__.errors,
+});
+</script>
+</body>
+</html>
