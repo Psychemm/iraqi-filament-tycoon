@@ -3033,31 +3033,49 @@ function isBridge(gx,gy){ return (gx===19||gx===20) && gy>=10 && gy<=16; } // ar
 function isRiverAdjLand(gx,gy){
   return isWorldWater(gx+1,gy)||isWorldWater(gx,gy+1)||isWorldWater(gx-1,gy)||isWorldWater(gx,gy-1);
 }
-// PASS 6B FIX 1: every avenue terminates cleanly at the city boundary (-22..33) and
-// NEVER crosses the Tigris — asphalt stops dead at the riverbank instead of shooting across water/desert!
+// PASS 12a: ONE single-source-of-truth connected Baghdad avenue grid (CITY_MIN..CITY_MAX = -22..33)
 function inCityBounds(gx,gy){ return gx>=CITY_MIN&&gx<=CITY_MAX&&gy>=CITY_MIN&&gy<=CITY_MAX&&!isWorldWater(gx,gy); }
-function isMainRoad(gx,gy){ return (gy===GRID-1||gy===GRID) && gx>=CITY_MIN && gx<=6 && !isWorldWater(gx,gy); }        // inner front boulevard
-function isFeederRoad(gx,gy){ return (gy===-1||gy===-2) && gx>=CITY_MIN && gx<=23 && !isWorldWater(gx,gy); }           // inner north street
-function isFarNorthRoad(gx,gy){ return (gy===-7||gy===-8) && gx>=CITY_MIN && gx<=23 && !isWorldWater(gx,gy); }         // far north avenue
-function isFarSouthRoad(gx,gy){ return (gy===20||gy===21) && gx>=CITY_MIN && gx<=6 && !isWorldWater(gx,gy); }          // south-bank avenue (west of Tigris)
-function isCrossRoad(gx,gy){ return (gx===-1||gx===-2) && gy>=CITY_MIN && gy<=21 && !isWorldWater(gx,gy); }            // inner west avenue
-function isFarWestRoad(gx,gy){ return (gx===-7||gx===-8) && gy>=CITY_MIN && gy<=21 && !isWorldWater(gx,gy); }          // far west avenue
-function isEastRoad(gx,gy){ return (gx===13||gx===14) && gy>=CITY_MIN && gy<=9 && !isWorldWater(gx,gy); }              // inner east street
 function isDriveway(gx,gy){ return (gx===5||gx===6) && (gy===-1||gy===0); }
-// PASS 7: south-bank avenues run on BOTH sides of the Tigris, stopping dead at CITY bounds.
-// gy=18..19 avenue spans gx=-20..33 (crosses the bridge at gx=19..20); gy=24..25 spans gx=8..33 (east bank only).
-function isSouthAveX(gx,gy){ return ((gy===18||gy===19)&&gx>=CITY_MIN&&gx<=CITY_MAX) || ((gy===24||gy===25)&&gx>=8&&gx<=CITY_MAX); }
-function isEastAveY(gx,gy){ return (gx===26||gx===27||gx===32||gx===33) && gy>=CITY_MIN && gy<=CITY_MAX; }
-function isWorldRoad(gx,gy){ return isMainRoad(gx,gy)||isFeederRoad(gx,gy)||isFarNorthRoad(gx,gy)||isFarSouthRoad(gx,gy)
-  ||isCrossRoad(gx,gy)||isFarWestRoad(gx,gy)||isEastRoad(gx,gy)||isDriveway(gx,gy)
-  ||(inCityBounds(gx,gy)&&(isSouthAveX(gx,gy)||isEastAveY(gx,gy))); }
+// horizontal avenues (+gx): [topLane, botLane] + gx range
+const ROAD_GY_PAIRS = [
+  { top:-14, bot:-13, x0:-20, x1:33 }, // North Tigris Ave
+  { top:-8,  bot:-7,  x0:-20, x1:33 }, // Far North Ave
+  { top:-2,  bot:-1,  x0:-20, x1:33 }, // Compound Gate / Al-Rashid Ave
+  { top:11,  bot:12,  x0:-20, x1:6  }, // West Corniche Blvd (stops at West Quay gx=6)
+  { top:18,  bot:19,  x0:-20, x1:33 }, // South Bank Tigris Blvd (meets bridge south end)
+  { top:24,  bot:25,  x0:-20, x1:33 }, // Outer South Blvd
+];
+// vertical avenues (+gy): [leftLane, rightLane] + gy ranges (river-crossing ones skip non-bridge water)
+const ROAD_GX_PAIRS = [
+  { left:-14, right:-13, y0:-20, y1:25 },
+  { left:-8,  right:-7,  y0:-20, y1:25 },
+  { left:-2,  right:-1,  y0:-20, y1:25 },
+  { left:13,  right:14,  y0:-20, y1:9  }, // Inner East St (terminates at North Corniche)
+  { left:19,  right:20,  y0:-20, y1:25 }, // TIGRIS BRIDGE AVENUE (asphalt over the Stone Bridge!)
+  { left:26,  right:27,  y0:-20, y1:25, skipRiver:true },
+  { left:32,  right:33,  y0:-20, y1:25, skipRiver:true },
+];
+function isWorldRoad(gx,gy){
+  if(!inCityBounds(gx,gy)) return false;
+  for(const p of ROAD_GY_PAIRS) if((gy===p.top||gy===p.bot) && gx>=p.x0 && gx<=p.x1) return true;
+  for(const p of ROAD_GX_PAIRS){
+    if((gx===p.left||gx===p.right) && gy>=p.y0 && gy<=p.y1){
+      if(p.skipRiver && isWorldWater(gx,gy) && !isBridge(gx,gy)) continue;
+      return true;
+    }
+  }
+  if(isDriveway(gx,gy)) return true;
+  return false;
+}
+// PASS 12a: drivable = real asphalt or the Stone Tigris Bridge deck; NEVER non-bridge water!
+function isDrivable(gx,gy){ return (isWorldRoad(gx,gy) && !isDriveway(gx,gy)) || isBridge(gx,gy); }
 function isPlazaTile(gx,gy){
   if(gx<0||gy<0||gx>=GRID||gy>=GRID) return false;
   return isPaver(gx,gy);
 }
 // curated dense neighborhood buildings — 100% strictly off roads, off water, outside 0..11 compound!
 const WORLD_BUILDINGS = [
-  // ---- West Block (gx=-6..-3, gy=0..10; gx=-3 is sidewalk facing West Ave gx=-2) ----
+  // ---- West Block (gx=-6..-3, gy=0..10) ----
   { spr:'houseA',     gx:-5, gy: 1, door:[-3, 1] },
   { spr:'cornerShop', gx:-4, gy: 3, door:[-3, 3] },
   { spr:'houseB',     gx:-5, gy: 5, door:[-3, 5] },
@@ -3072,18 +3090,18 @@ const WORLD_BUILDINGS = [
   { spr:'cornerShop', gx:-10, gy: 9, door:[-9, 9] },
   { spr:'houseA',     gx:-10, gy:14, door:[-9,14] },
   { spr:'houseB',     gx:-10, gy:16, door:[-9,16] },
-  // ---- North-West Block (gx=-6..-3, gy=-6..-3) + Clock Tower plaza ----
+  // ---- North-West Block + Clock Tower plaza ----
   { spr:'aptBlock',   gx:-5, gy:-5, door:[-3,-5] },
   { spr:'clockTower', gx:-3, gy:-6, door:[-3,-5] },
   { spr:'houseB',     gx:-4, gy:-3, door:[-3,-3] },
-  // ---- North Central Block (gx=0..12, gy=-6..-3, across from compound gate!) ----
+  // ---- North Central Block (across from compound gate) ----
   { spr:'mosque',     gx: 1, gy:-4, door:[ 2,-3] },
   { spr:'chaiShop',   gx: 4, gy:-3, door:[ 5,-3] },
   { spr:'houseB',     gx: 6, gy:-5, door:[ 6,-3] },
   { spr:'bazaarRow',  gx: 8, gy:-4, door:[ 8,-3] },
   { spr:'cornerShop', gx:10, gy:-3, door:[10,-3] },
   { spr:'houseA',     gx:12, gy:-4, door:[12,-3] },
-  // ---- Far-North Skyline (gy=-11..-9, zero buildings on gx=-8,-7,-2,-1,13,14!) ----
+  // ---- Far-North Skyline (gy=-11..-9) ----
   { spr:'houseB',     gx:-10, gy:-10, door:[-10,-9] },
   { spr:'aptBlock',   gx:-5, gy:-10, door:[-5,-9] },
   { spr:'aptBlock',   gx: 0, gy:-10, door:[ 0,-9] },
@@ -3092,7 +3110,7 @@ const WORLD_BUILDINGS = [
   { spr:'houseC',     gx:11, gy:-9,  door:[11,-9] },
   { spr:'aptBlock',   gx:16, gy:-10, door:[16,-9] },
   { spr:'houseB',     gx:19, gy:-9,  door:[19,-9] },
-  // ---- East / Riverside District (gx=15..21, strictly off gy=-2,-1 & river!) ----
+  // ---- East / Riverside District (gx=15..21) ----
   { spr:'houseA',     gx:16, gy:-5, door:[15,-5] },
   { spr:'cornerShop', gx:16, gy:-3, door:[15,-3] },
   { spr:'chaiShop',   gx:16, gy: 1, door:[15, 1] },
@@ -3101,7 +3119,7 @@ const WORLD_BUILDINGS = [
   { spr:'houseC',     gx:20, gy:-4, door:[19,-4] },
   { spr:'houseA',     gx:20, gy: 2, door:[19, 2] },
   { spr:'houseB',     gx:20, gy: 6, door:[19, 6] },
-  // ---- South-West District (gy=13..16 & 19..21, strictly off gx=-8,-7,-2,-1!) ----
+  // ---- South-West District ----
   { spr:'cornerShop', gx:-5, gy:14, door:[-4,13] },
   { spr:'houseB',     gx: 0, gy:14, door:[ 0,13] },
   { spr:'bazaarRow',  gx: 3, gy:14, door:[ 3,13] },
@@ -3111,10 +3129,9 @@ const WORLD_BUILDINGS = [
   { spr:'houseB', gx:-5, gy:23, door:[-5,22] },
   { spr:'chaiShop', gx: 0, gy:23, door:[ 0,22] },
   { spr:'houseA', gx: 3, gy:23, door:[ 3,22] },
-  // ---- PASS 7: South-Bank Baghdad District (gy=18..30) — west of the Tigris ----
+  // ---- South-Bank Baghdad District (gy=18..30) ----
   { spr:'houseA',     gx:-16, gy:19, door:[-15,19] },
   { spr:'cornerShop', gx:-12, gy:19, door:[-11,19] },
-  { spr:'houseB',     gx: -8, gy:19, door:[ -7,19] },
   { spr:'chaiShop',   gx: -3, gy:19, door:[ -2,19] },
   { spr:'bazaarRow',  gx: 2, gy:19, door:[  3,19] },
   { spr:'houseC',     gx: 8, gy:19, door:[  9,19] },
@@ -3148,7 +3165,7 @@ const WORLD_PROPS = [
   // riverside palm clusters + jetties + mashoof boats
   { t:'palm', gx:12, gy: 4 }, { t:'palm', gx:12, gy: 7 }, { t:'palm', gx:15, gy: 3 },
   { t:'palm', gx:15, gy: 6 }, { t:'palm', gx:15, gy: 9 }, { t:'palm', gx:18, gy: 9 },
-  // PASS 7: piers ONLY on water-edge tiles (gy=10 north bank / gy=16 south bank), boats strictly in open water
+  // piers ONLY on water-edge tiles (gy=10 north bank / gy=16 south bank), boats strictly in open water
   { t:'pier', gx: 9, gy:10 }, { t:'pier', gx:14, gy:10 }, { t:'pier', gx:24, gy:10 },
   { t:'pier', gx:12, gy:16 }, { t:'pier', gx:23, gy:16 },
   { t:'boat', gx: 9, gy:12 }, { t:'boat', gx:12, gy:13 }, { t:'boat', gx:15, gy:14 },
@@ -3156,8 +3173,8 @@ const WORLD_PROPS = [
   // south-bank palm courtyards (strictly off the gy=18..19 avenue)
   { t:'palm', gx:-11, gy:26 }, { t:'palm', gx:-9, gy:26 }, { t:'palm', gx:-6, gy:26 },
   { t:'palm', gx:-4, gy:26 }, { t:'palm', gx: 1, gy:26 }, { t:'palm', gx: 4, gy:26 },
-  { t:'bush', gx:-9, gy:25 }, { t:'bush', gx:-3, gy:25 }, { t:'bush', gx: 2, gy:25 }, { t:'bush', gx: 5, gy:25 },
-  // west sidewalk lamps, palms, bushes, signs (gx=-3 & gx=-6 & gx=-9)
+  { t:'bush', gx:-9, gy:26 }, { t:'bush', gx:-3, gy:26 }, { t:'bush', gx: 2, gy:26 }, { t:'bush', gx: 5, gy:26 },
+  // west sidewalk lamps, palms, bushes, signs
   { t:'palm', gx:-6, gy: 0 }, { t:'palm', gx:-6, gy: 8 }, { t:'palm', gx:-9, gy:-6 },
   { t:'palm', gx:-9, gy: 6 }, { t:'palm', gx:-9, gy:13 },
   { t:'streetlight', gx:-3, gy:-5 }, { t:'streetlight', gx:-3, gy: 0 }, { t:'streetlight', gx:-3, gy: 6 },
@@ -3165,7 +3182,7 @@ const WORLD_PROPS = [
   { t:'streetlight', gx:-9, gy: 2 }, { t:'streetlight', gx:-9, gy:10 },
   { t:'bush', gx:-3, gy: 2 }, { t:'bush', gx:-3, gy: 8 }, { t:'bush', gx:-6, gy:-3 },
   { t:'signpost', gx:-3, gy:-3 }, { t:'signpost', gx:-6, gy:10 },
-  // north sidewalk lamps, palms, bushes, signs (gy=-3 & gy=-6 & gy=-9)
+  // north sidewalk lamps, palms, bushes, signs
   { t:'streetlight', gx: 0, gy:-3 }, { t:'streetlight', gx: 7, gy:-3 }, { t:'streetlight', gx:12, gy:-3 },
   { t:'streetlight', gx:-4, gy:-6 }, { t:'streetlight', gx: 4, gy:-6 }, { t:'streetlight', gx:11, gy:-6 },
   { t:'streetlight', gx:15, gy:-3 }, { t:'streetlight', gx:18, gy:-6 },
@@ -3185,8 +3202,9 @@ const WORLD_PROPS = [
 // ---- PASS 8: scenic stone bridge parapets & warm lampposts along BOTH outer edges (after WORLD_PROPS init!) ----
 for(let gy=10;gy<=16;gy++) WORLD_PROPS.push({ t:'bparaNW', gx:19, gy }); // NW edge (gx=19)
 for(let gy=10;gy<=16;gy++) WORLD_PROPS.push({ t:'bparaSE', gx:20, gy }); // SE edge (gx=20)
-WORLD_PROPS.push({ t:'blamp', gx:19, gy:9 }, { t:'blamp', gx:20, gy:17 }); // grand entrance lamps
-WORLD_PROPS.push({ t:'blamp', gx:19, gy:17 }, { t:'blamp', gx:20, gy:9 });
+// PASS 12b: grand entrance lamps moved 1 tile outward onto the flanking riverbanks — NEVER on Tigris Bridge Avenue asphalt (gx=19..20)!
+WORLD_PROPS.push({ t:'blamp', gx:18, gy:9 }, { t:'blamp', gx:21, gy:9 });
+WORLD_PROPS.push({ t:'blamp', gx:18, gy:17 }, { t:'blamp', gx:21, gy:17 });
 // ---- PASS 8: riverside reed/palm clusters along the south bank (gy=17) ----
 for(const [rx2,ry2] of [[8,17],[11,17],[14,17],[23,17],[26,17],[29,17],[32,17],[17,18],[22,18]])
   WORLD_PROPS.push({ t:'reed', gx:rx2, gy:ry2 });
@@ -3195,6 +3213,27 @@ for(const bx4 of [10,16,25,31]) WORLD_PROPS.push({ t:'bench', gx:bx4, gy:9 });
 for(const bx4 of [10,26,31]) WORLD_PROPS.push({ t:'bench', gx:bx4, gy:17 });
 for(const px4 of [8,13,27,33]) WORLD_PROPS.push({ t:'potpalm', gx:px4, gy:9 });
 for(const px4 of [12,24,29]) WORLD_PROPS.push({ t:'potpalm', gx:px4, gy:17 });
+// ---- PASS 12a: HARD FILTER — zero buildings/solid props on any avenue, the Stone Tigris
+// Bridge deck, or non-bridge water. Flat pier/reed water-dressing is preserved. ----
+{
+  const onBadTile = (gx,gy) => isWorldRoad(gx,gy) || isBridge(gx,gy) || (isWorldWater(gx,gy) && !isBridge(gx,gy));
+  for(let i=WORLD_BUILDINGS.length-1;i>=0;i--){ const b=WORLD_BUILDINGS[i]; if(onBadTile(b.gx,b.gy)) WORLD_BUILDINGS.splice(i,1); }
+  for(let i=WORLD_PROPS.length-1;i>=0;i--){ const p=WORLD_PROPS[i];
+    if(p.t==='pier'||p.t==='boat'||p.t==='reed'||p.t.indexOf('bpara')===0||p.t==='blamp') continue;
+    if(onBadTile(p.gx,p.gy)) WORLD_PROPS.splice(i,1); }
+  // snap every door to a guaranteed walkable neighbor tile (never water / another building)
+  const occ = new Set(WORLD_BUILDINGS.map(b=>b.gx+','+b.gy));
+  for(const b of WORLD_BUILDINGS){
+    const [dx,dy]=b.door;
+    const bad=(x,y)=> x<0||y<0||x>WORLD_MAX||y>WORLD_MAX || (isWorldWater(x,y)&&!isBridge(x,y)) || (occ.has(x+','+y)&&!(x===b.gx&&y===b.gy));
+    if(!bad(dx,dy)) continue;
+    let found=false;
+    for(const [ox,oy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){
+      if(!bad(b.gx+ox,b.gy+oy)){ b.door=[b.gx+ox,b.gy+oy]; found=true; break; }
+    }
+    if(!found) b.door=[b.gx,b.gy+1];
+  }
+}
 /* ---------- PASS 6: MASSIVE METROPOLIS GENERATION (deterministic mulberry32) ---------- */
 function mulberry32(a){ return function(){ a|=0; a=(a+0x6D2B79F5)|0; let t=Math.imul(a^(a>>>15),1|a);
   t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }; }
@@ -3202,7 +3241,7 @@ const wGenOcc = new Set();
 for(const wb of WORLD_BUILDINGS){ wGenOcc.add(wb.gx+','+wb.gy); for(const d of wb.door) wGenOcc.add(d[0]+','+d[1]); }
 for(const wp of WORLD_PROPS){ wGenOcc.add(wp.gx+','+wp.gy); if(wp.t==='pier'||wp.t==='boat') wGenOcc.add('W'+wp.gx+','+wp.gy); }
 function wFree(gx,gy){
-  if(isWorldRoad(gx,gy)||isWorldWater(gx,gy)) return false;
+  if(isWorldRoad(gx,gy)||isWorldWater(gx,gy)||isBridge(gx,gy)) return false;
   if(gx>=0&&gy>=0&&gx<GRID&&gy<GRID) return false;
   if(wGenOcc.has(gx+','+gy)) return false;
   return true;
@@ -3423,9 +3462,13 @@ function tick(dt){
   S.popups=S.popups.filter(p=>p.t<1.6);
   for(const c of S.collectibles) c.t+=dt;
   S.collectibles=S.collectibles.filter(c=>c.t<8);
-  // truck animation (drives all the way in from the outer incoming street)
-  for(const t of S.trucks) t.x+=dt*t.v;
-  S.trucks=S.trucks.filter(t=>t.x<1.2);
+  // truck animation (drives in on North Gate Avenue gy=-1, pauses 1.5s at the gate, drives east out to gx=22)
+  for(const t of S.trucks){
+    if(t.phase==='in'){ t.x+=dt*t.v*S.speed; if(t.x>=5.5){ t.x=5.5; t.phase='unload'; t.wait=1.5; } }
+    else if(t.phase==='unload'){ t.wait-=dt*S.speed; if(t.wait<=0) t.phase='out'; }
+    else t.x+=dt*t.v*S.speed;
+  }
+  S.trucks=S.trucks.filter(t=>t.x<22);
   // living world: pedestrians, cars, birds
   updatePeds(dt); updateCars(dt); updateBirds(dt);
   if(S.barge){ S.barge.x+=dt*0.06; if(S.barge.x>1.3) S.barge=null; }
@@ -3659,8 +3702,8 @@ function arriveShipment(sh){
   log(`📦 Arrived: ${got}kg ${sh.fil} at Baghdad compound!`);
   popup(bx(8,3),by(8,3)-50,`+${got}kg ${sh.fil}`,'#39d3f0');
   spawnCollectible(bx(8,3),by(8,3)-30,'crate',0);
-  // trigger truck animation
-  S.trucks.push({ x:-6.5, v:2.2+Math.random()*0.8 }); // drives in from the outer incoming street
+  // trigger truck animation — spawns on the real North Gate Avenue (gy=-1, gx=-8 heading +gx)
+  S.trucks.push({ x:-8, v:2.2+Math.random()*0.8, phase:'in', wait:0 });
   S.barge = sh.freight==='sea' ? { x:0 } : null;
   sh.arrived=true; setTimeout(()=>{ sh.arrived=false; },100);
   refreshBadges();
@@ -3738,25 +3781,68 @@ resize();
 /* workers */
 function spawnWorkers(){
   S.workers=[];
-  for(let i=0;i<5;i++) S.workers.push({ t:i*0.2, dir:1, kind:i%3, path:null, pi:0 });
+  for(let i=0;i<5;i++) S.workers.push({ t:i*0.2, dir:1, kind:i%3, path:null, pi:0, wait:Math.random()*2 });
+}
+// PASS 12a: worker walkability inside the 0..11 compound — no buildings, no solid decor
+function isWorkerWalkable(gx,gy){
+  if(gx<0||gy<0||gx>=GRID||gy>=GRID) return false;
+  if(isWater(gx,gy)) return false;
+  for(const b of S.buildings) if(b.gx===gx&&b.gy===gy) return false;
+  if(S.decor) for(const d of S.decor){
+    if(d.gx===gx&&d.gy===gy && (d.t==='fountain'||d.t==='crate'||d.t==='palm'||d.t==='potpalm'||d.t==='spools'||d.t==='planterM'||d.t==='planterC')) return false;
+  }
+  return true;
+}
+// PASS 12a: real BFS grid pathfinding around ALL buildings AND the courtyard fountain
+function findCompoundPath(sx,sy,tx,ty){
+  if(!isWorkerWalkable(sx,sy)||!isWorkerWalkable(tx,ty)) return null;
+  if(sx===tx&&sy===ty) return [[sx,sy]];
+  const key=(x,y)=>x+','+y;
+  const prev=new Map([[key(sx,sy),null]]);
+  const q=[[sx,sy]]; let qi=0;
+  while(qi<q.length && qi<400){
+    const [x,y]=q[qi++];
+    if(x===tx&&y===ty){
+      const path=[]; let k=key(x,y);
+      while(k){ const [px,py]=k.split(',').map(Number); path.unshift([px,py]); k=prev.get(k); }
+      return path;
+    }
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const nx=x+dx, ny=y+dy, nk=key(nx,ny);
+      if(prev.has(nk)) continue;
+      if(!isWorkerWalkable(nx,ny)) continue;
+      prev.set(nk,key(x,y)); q.push([nx,ny]);
+    }
+  }
+  return null;
 }
 function workerPath(){
   const wh=S.buildings.find(b=>b.t==='wh')||{gx:8,gy:3};
   const farms=S.buildings.filter(b=>b.t==='pf');
   const sqs=S.buildings.filter(b=>b.t==='sq');
   const targets = farms.length?farms:sqs;
-  if(!targets.length) return [[wh.gx,wh.gy],[wh.gx+1,wh.gy]];
+  const spots=[[wh.gx,wh.gy+1],[5,1],[6,1],[5,2]];
+  if(!targets.length) return [[wh.gx,wh.gy+1]];
   const t=targets[Math.floor(Math.random()*targets.length)];
-  // route along tile edges & courtyard doorway — never through HQ/warehouse walls
-  return [[wh.gx,wh.gy+1],[5,6],[t.gx,t.gy+1]];
+  // BFS around walls & the courtyard fountain at (5,6) — never through buildings!
+  for(const s of spots){
+    const p=findCompoundPath(s[0],s[1],t.gx,t.gy+1);
+    if(p) return p;
+  }
+  return [[wh.gx,wh.gy+1]];
 }
 function updateWorkers(dt){
   for(const w of S.workers){
-    if(!w.path){ w.path=workerPath(); w.pi=0; w.t=0; }
+    if(!w.path){
+      if(w.wait>0){ w.wait-=dt*S.speed; continue; }
+      w.path=workerPath(); w.pi=0; w.t=0;
+      if(!w.path || w.path.length<2){ w.path=null; w.wait=1+Math.random()*2; continue; }
+    }
     const [a,b]= [w.path[w.pi], w.path[w.pi+1]];
-    if(!b){ w.path=null; continue; }
-    w.t+=dt*0.5*S.speed;
-    if(w.t>=1){ w.pi++; w.t=0; if(w.pi>=w.path.length-1){ w.path=null; } }
+    if(!b){ w.path=null; w.wait=0.8+Math.random()*2; continue; }
+    // constant world speed: 1.8 tiles/sec
+    w.t+=dt*1.8*S.speed;
+    if(w.t>=1){ w.pi++; w.t=0; if(w.pi>=w.path.length-1){ w.path=null; w.wait=0.8+Math.random()*2; } }
   }
 }
 function workerPos(w){
@@ -3766,45 +3852,102 @@ function workerPos(w){
   return { x:isoX(x,y), y:isoY(x,y)+TH/2 };
 }
 
-/* ---------- PASS 5: LIVING METROPOLIS SIM (peds, multi-avenue traffic) ---------- */
+/* ---------- PASS 12a: LIVING METROPOLIS SIM — BFS peds + intersection-turning right-hand traffic ---------- */
 const CHAI_SPOT=[5,-2], GATE_SPOT=[5.5,-0.5], SQ_SPOT=[5.5,1.2];
-const DOOR_SPOTS = WORLD_BUILDINGS.map(b=>b.door);
-// avenue centerlines (between tile pairs) — PASS 6: extended across the 56x56 megacity
-const AVENUE_GY = [-19,-13,-7,-1,GRID-1,18,24,26]; // top-row index of each 2-tile gx-avenue (PASS 7B: NO lanes over open water!)
-const AVENUE_GX = [-19,-13,-7,-1,14,20,26,32];     // left-col index of each 2-tile gy-avenue
-// PASS 7B: every lane bound is verified against isWorldRoad() — cars & peds NEVER touch
-// non-bridge water (isWorldWater(gx,gy) && !isBridge(gx,gy)) at any point of their run.
-function laneBoundsX(gy){
-  // gy=18..19 south-bank avenue: west of the Tigris it is REAL asphalt (gx=-20..18),
-  // crosses the stone bridge at gx=19..20, then east-bank asphalt resumes (gx=21..33).
-  if(gy>=18 && gy<=19) return [-20.5, 32.2];
-  // gy=24..25 east-bank avenue: asphalt only on the east bank (gx=8..33) — west of gx=8 is desert sand!
-  if(gy>=24) return [8.2, 32.2];
-  return [-20.5, 32.2];              // full cross-city avenue (north of the river)
+// ---- PASS 12a: cached pedestrian occupancy (buildings + solid props; flat pier/reed/bpara* excluded) ----
+const PED_BLOCKED = new Set();
+for(const wb of WORLD_BUILDINGS) PED_BLOCKED.add(wb.gx+','+wb.gy);
+for(const wp of WORLD_PROPS){
+  if(wp.t==='pier'||wp.t==='reed'||wp.t.indexOf('bpara')===0||wp.t==='blamp') continue;
+  PED_BLOCKED.add(wp.gx+','+wp.gy);
 }
-function laneBoundsY(gx){
-  if(gx>=26) return [-20.5, 23.2];   // east-bank avenue (gx=26..27): real asphalt gy=-20..24
-  if(gx>=14) return [-20.5, 9.2];    // inner east street (gx=13..14): asphalt only gy<=9, stops at the north bank
-  return [-20.5, 32.2];              // full cross-city avenue (west of the river)
+function isPedWalkable(gx,gy){
+  if(gx<CITY_MIN||gy<CITY_MIN||gx>CITY_MAX||gy>CITY_MAX) return false;
+  if(isWorldWater(gx,gy) && !isBridge(gx,gy)) return false;
+  if(PED_BLOCKED.has(gx+','+gy)) return false;
+  // compound 0..11 x 0..11 is off-limits EXCEPT the Arched Gate entrance
+  if(gx>=0&&gy>=0&&gx<GRID&&gy<GRID && !((gx===5||gx===6)&&(gy===0||gy===1))) return false;
+  return true;
 }
-function pickRoute(){
-  const r=Math.random();
-  const start=DOOR_SPOTS[Math.floor(Math.random()*DOOR_SPOTS.length)];
-  const sx=start[0], sy=start[1];
-  if(r<0.3){ // stroll to the chai-khana then home
-    return [start, [sx,-1.2], CHAI_SPOT, [sx,-1.2], start];
-  } else if(r<0.6){ // visit through the arched compound gate to the souq
-    return [start, [sx,-1.2], [5.5,-1.2], GATE_SPOT, SQ_SPOT, GATE_SPOT, [sx,-1.2], start];
-  } else if(r<0.8){ // promenade along the front boulevard
-    return [start, [sx,-1.2], [-5.5,-1.2], [-6.5,GRID-1.3], [2.5,GRID-1.3], [sx,-1.2], start];
-  } else { // cross-town walk down the west avenue
-    return [start, [sx,-1.2], [-1.5,-1.2], [-1.5,6], [-1.5,-1.2], start];
+// ---- PASS 12b: DOOR_SPOTS strictly filtered to genuinely walkable tiles (fallback: first
+// adjacent walkable tile; excluded entirely if none) so peds NEVER start on a blocked tile ----
+const DOOR_SPOTS = [];
+for(const b of WORLD_BUILDINGS){
+  const d=b.door;
+  if(isPedWalkable(d[0],d[1])){ DOOR_SPOTS.push([d[0],d[1]]); continue; }
+  for(const [ox,oy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]]){
+    if(isPedWalkable(b.gx+ox,b.gy+oy)){ DOOR_SPOTS.push([b.gx+ox,b.gy+oy]); break; }
   }
+}
+// PASS 12a: weighted BFS / Dijkstra (bounded 220 nodes) — sidewalks/plazas/bridge cost 1, asphalt cost 4
+function findCityPath(sx,sy,tx,ty){
+  if(!isPedWalkable(sx,sy)||!isPedWalkable(tx,ty)) return null;
+  if(sx===tx&&sy===ty) return [[sx,sy]];
+  const cost=(x,y)=>isWorldRoad(x,y)?4:1;
+  const key=(x,y)=>x+','+y;
+  const dist=new Map([[key(sx,sy),0]]);
+  const prev=new Map([[key(sx,sy),null]]);
+  // simple bucket queue (weights are 1 or 4)
+  const buckets=[[],[],[],[],[]];
+  buckets[0].push([sx,sy]);
+  let visited=0;
+  for(let c=0;c<=4;c++){
+    const bucket=buckets[c];
+    while(bucket.length){
+      const [x,y]=bucket.pop();
+      const k=key(x,y);
+      if(dist.get(k)<c) continue;
+      if(++visited>220) break;
+      if(x===tx&&y===ty){
+        const path=[]; let kk=k;
+        while(kk){ const [px,py]=kk.split(',').map(Number); path.unshift([px,py]); kk=prev.get(kk); }
+        return path;
+      }
+      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+        const nx=x+dx, ny=y+dy, nk=key(nx,ny);
+        if(!isPedWalkable(nx,ny)) continue;
+        const nd=c+cost(nx,ny);
+        if(nd>4||dist.has(nk)&&dist.get(nk)<=nd) continue;
+        dist.set(nk,nd); prev.set(nk,k);
+        buckets[nd].push([nx,ny]);
+      }
+    }
+  }
+  return null;
+}
+// ---- PASS 12b: pedestrian route destinations — ALWAYS valid walkable tiles, preferring the
+// lively central Baghdad area (-14..24 x -14..22) + Chai-Khana + Arched Gate + Tigris Bridge ----
+const PED_DESTS = [[5,1],[5,2],[15,9],[18,9],[21,9],[19,10],[20,13],[20,16],[19,17],[20,18],[-9,10],[-3,6],[12,4],[15,5]];
+function pickRoute(){
+  if(!DOOR_SPOTS.length) return null;
+  const start=DOOR_SPOTS[Math.floor(Math.random()*DOOR_SPOTS.length)];
+  const r=Math.random();
+  let dest;
+  if(r<0.3) dest=[CHAI_SPOT[0],CHAI_SPOT[1]-1];
+  else if(r<0.55) dest=[5,1]; // arched compound gate
+  else if(r<0.8) dest=PED_DESTS[Math.floor(Math.random()*PED_DESTS.length)];
+  else dest=[-9,10]; // west avenue stroll
+  if(!isPedWalkable(dest[0],dest[1])) dest=[15,9];
+  if(!isPedWalkable(dest[0],dest[1])) dest=[5,2];
+  const path=findCityPath(start[0],start[1],dest[0],dest[1]);
+  if(path&&path.length>1) return path;
+  // fallback: any reachable walkable neighbor with >= 2 valid tiles
+  const cand=[[start[0]+1,start[1]],[start[0]-1,start[1]],[start[0],start[1]+1],[start[0],start[1]-1]];
+  for(const [cx,cy] of cand){
+    if(!isPedWalkable(cx,cy)) continue;
+    const alt=findCityPath(start[0],start[1],cx,cy);
+    if(alt&&alt.length>1) return alt;
+  }
+  return null; // never return a 1-tile "route" — spawnPeds retries instead
 }
 function spawnPeds(){
   S.peds=[];
   for(let i=0;i<28;i++){
-    const p={ kind:i%4, path:pickRoute(), pi:0, t:0, pause:Math.random()*3, x:0, y:0 };
+    // PASS 12b: guarantee every ped spawns on a valid walkable tile with a >= 2-tile path
+    let path=null;
+    for(let tries=0;tries<40&&!path;tries++) path=pickRoute();
+    if(!path||path.length<2||!isPedWalkable(path[0][0],path[0][1])) continue;
+    const p={ kind:i%4, path, pi:0, t:0, pause:Math.random()*3, x:0, y:0 };
     const a=p.path[0]; p.x=a[0]; p.y=a[1];
     S.peds.push(p);
   }
@@ -3813,39 +3956,110 @@ function updatePeds(dt){
   for(const p of S.peds){
     if(p.pause>0){ p.pause-=dt; continue; }
     const a=p.path[p.pi], b=p.path[p.pi+1];
-    if(!b){ // route done — rest a moment at a door, then pick a new route
-      p.pause=1.5+Math.random()*3; p.path=pickRoute(); p.pi=0; p.t=0;
-      p.x=p.path[0][0]; p.y=p.path[0][1]; continue;
+    if(!b){ // route done — rest a moment, then pick a new BFS route (PASS 12b: always >= 2 valid tiles)
+      p.pause=1.5+Math.random()*3;
+      let np=null;
+      for(let tries=0;tries<40&&!np;tries++) np=pickRoute();
+      if(np&&np.length>1&&isPedWalkable(np[0][0],np[0][1])){ p.path=np; p.pi=0; p.t=0; p.x=np[0][0]; p.y=np[0][1]; }
+      continue;
     }
-    p.t+=dt*0.45*S.speed;
+    // constant world speed: 1.5 tiles/sec
+    p.t+=dt*1.5*S.speed;
     if(p.t>=1){ p.pi++; p.t=0; if(p.pi>=p.path.length-1) p.pause=0.5; continue; }
     p.x=a[0]+(b[0]-a[0])*p.t; p.y=a[1]+(b[1]-a[1])*p.t;
   }
 }
 function pedPos(p){ return { x:isoX(p.x,p.y), y:isoY(p.x,p.y)+TH/2 }; }
+// ---- PASS 12a: REAL TILE-BY-TILE RIGHT-HAND TRAFFIC with intersection turns & car-following ----
+const CAR_DIRV = [[1,0],[-1,0],[0,1],[0,-1]]; // dir: 0=+gx(SE) 1=-gx(NW) 2=+gy(SW) 3=-gy(NE)
+function rightLaneFor(dir,gx,gy){
+  // right-hand lane tiles: dir0/+gx bot, dir1/-gx top, dir2/+gy left, dir3/-gy right
+  if(dir===0) return gy===-13||gy===-7||gy===-1||gy===12||gy===19||gy===25;
+  if(dir===1) return gy===-14||gy===-8||gy===-2||gy===11||gy===18||gy===24;
+  if(dir===2) return gx===-14||gx===-8||gx===-2||gx===13||gx===19||gx===26||gx===32;
+  return gx===-13||gx===-7||gx===-1||gx===14||gx===20||gx===27||gx===33;
+}
+function carNextTile(c){
+  // called after arrival at (c.gx,c.gy) — choose the next adjacent drivable tile
+  const opts=[];
+  const [dx,dy]=CAR_DIRV[c.dir];
+  // straight along (dx,dy) if drivable & matching right-hand lane
+  if(isDrivable(c.gx+dx,c.gy+dy) && rightLaneFor(c.dir,c.gx+dx,c.gy+dy)) opts.push({dir:c.dir,gx:c.gx+dx,gy:c.gy+dy,w:65});
+  // valid right/left turn at intersections into the intersecting avenue's right-hand lane (~35%)
+  if(Math.random()<0.35){
+    for(const turn of [1,-1]){ // +1 = right turn, -1 = left turn
+      const nd=(c.dir+turn)&3;
+      const [tx2,ty2]=CAR_DIRV[nd];
+      const px=c.gx+tx2, py=c.gy+ty2;
+      if(isDrivable(px,py) && rightLaneFor(nd,px,py)) opts.push({dir:nd,gx:px,gy:py,w:turn===1?20:15});
+    }
+  }
+  // clean U-turn at dead-end endpoints (West Corniche gx=6, Inner East gy=9, city edges)
+  if(!opts.length){
+    const ud=c.dir^1;
+    const [ux,uy]=CAR_DIRV[ud];
+    if(isDrivable(c.gx+ux,c.gy+uy) && rightLaneFor(ud,c.gx+ux,c.gy+uy)) opts.push({dir:ud,gx:c.gx+ux,gy:c.gy+uy,w:1});
+    else opts.push({dir:ud,gx:c.gx,gy:c.gy,w:1,uturn:true}); // reverse in place, never leave asphalt
+  }
+  let tot=opts.reduce((a,o)=>a+o.w,0), r=Math.random()*tot;
+  for(const o of opts){ r-=o.w; if(r<=0) return o; }
+  return opts[0];
+}
+function carAhead(c){
+  // car-following: another car within 1.25 tiles ahead along the same heading, or occupying the next tile
+  const [dx,dy]=CAR_DIRV[c.dir];
+  const cx=c.gx+(c.nx-c.gx)*c.t, cy=c.gy+(c.ny-c.gy)*c.t;
+  for(const o of S.cars){
+    if(o===c) continue;
+    const ox=o.gx+(o.nx-o.gx)*o.t, oy=o.gy+(o.ny-o.gy)*o.t;
+    const ddx=ox-cx, ddy=oy-cy;
+    const fwd=ddx*dx+ddy*dy;
+    const lat=dx!==0?Math.abs(ddy):Math.abs(ddx);
+    if(fwd>0 && fwd<1.25 && lat<0.6) return true;
+    if(o.nx===c.nx && o.ny===c.ny && o.t>0.15) return true;
+  }
+  return false;
+}
 function spawnCars(){
   S.cars=[];
-  const kinds=[0,1,2,3,0,2,1,0,3,2,1,0,2,3,0,1,2,0,3,1,2,3,0,1];
-  for(let i=0;i<24;i++){
-    const axisX = i%2===0;
-    const dir = (i%4<2)?1:-1;
-    const base = axisX ? AVENUE_GY[(i>>1)%AVENUE_GY.length] : AVENUE_GX[(i>>1)%AVENUE_GX.length];
-    // Right-hand driving: dir>0 takes lane base+1, dir<0 takes lane base (exact integer road tile!)
-    const lane = dir>0 ? base+1 : base;
-    const [mn,mx] = axisX ? laneBoundsX(lane) : laneBoundsY(lane);
-    S.cars.push({ kind:kinds[i], axisX, base, lane, dir, v:1.1+Math.random()*0.75, x:mn+Math.random()*(mx-mn) });
+  const kinds=[0,1,2,3,0,2,1,0,3,2,1,0,2,3,0,1,2,0,3,1,2,3,0,1,2,3,0,1];
+  // seed spawns: right-hand lane tiles on the connected grid (incl. 4+ on Tigris Bridge Avenue gx=19..20)
+  const seeds=[];
+  for(const gy of [-13,-7,-1,12,19,25]) for(let gx=-20;gx<=33;gx+=7) if(isDrivable(gx,gy)) seeds.push({dir:0,gx,gy});
+  for(const gx of [-14,-8,-2,13,19,26,32]) for(let gy=-20;gy<=25;gy+=7) if(isDrivable(gx,gy)) seeds.push({dir:2,gx,gy});
+  for(const gx of [-13,-7,-1,14,20,27,33]) for(let gy=-18;gy<=25;gy+=9) if(isDrivable(gx,gy)) seeds.push({dir:3,gx,gy});
+  for(const gy of [-14,-8,-2,11,18,24]) for(let gx=-18;gx<=33;gx+=7) if(isDrivable(gx,gy)) seeds.push({dir:1,gx,gy});
+  // guarantee 4 cars on the Tigris Bridge Avenue (gx=19 & gx=20)
+  const bridgeSeeds=[];
+  for(const gx of [19,20]) for(let gy=-20;gy<=25;gy++) if(isDrivable(gx,gy)) bridgeSeeds.push({dir:gx===19?2:3,gx,gy});
+  for(let i=0;i<4;i++){ const s=bridgeSeeds[(i*5+2)%bridgeSeeds.length]; if(s) seeds.push(s); }
+  for(let i=0;i<28;i++){
+    const s=seeds[(i*3+1)%seeds.length];
+    const [dx,dy]=CAR_DIRV[s.dir];
+    const c={ kind:kinds[i], gx:s.gx, gy:s.gy, nx:s.gx+dx, ny:s.gy+dy, t:Math.random()*0.4, dir:s.dir, v:1.4+Math.random()*0.9 };
+    if(!isDrivable(c.nx,c.ny)){ c.nx=s.gx; c.ny=s.gy; c.t=0; }
+    S.cars.push(c);
   }
 }
 function updateCars(dt){
   for(const c of S.cars){
-    c.x+=dt*c.v*c.dir*S.speed;
-    const [mn,mx]=c.axisX ? laneBoundsX(c.lane) : laneBoundsY(c.lane);
-    if(c.x>mx){ c.x=mx; c.dir=-1; c.lane=c.base; }
-    if(c.x<mn){ c.x=mn; c.dir=1;  c.lane=c.base+1; }
-    // ---- PASS 8 HARD GUARD: no car may ever rest on non-bridge water ----
-    const cgx=c.axisX?c.x:c.lane, cgy=c.axisX?c.lane:c.x;
+    // car-following spacing — pause politely instead of ghost-phasing
+    if(carAhead(c)) continue;
+    c.t+=dt*c.v*S.speed;
+    let guard=0;
+    while(c.t>=1 && guard++<4){
+      // arrive at (c.nx,c.ny): it becomes the current tile, then pick the next move
+      c.gx=c.nx; c.gy=c.ny; c.t=0;
+      const o=carNextTile(c);
+      c.dir=o.dir;
+      if(o.uturn){ c.nx=c.gx; c.ny=c.gy; break; } // reverse cleanly in place at dead ends
+      c.nx=o.gx; c.ny=o.gy;
+      if(!isDrivable(c.nx,c.ny)){ c.nx=c.gx; c.ny=c.gy; break; } // never leave asphalt/bridge
+    }
+    // HARD GUARD: never rest on non-bridge water — snap back to last tile
+    const cgx=c.gx+(c.nx-c.gx)*c.t, cgy=c.gy+(c.ny-c.gy)*c.t;
     if(isWorldWater(Math.round(cgx),Math.round(cgy)) && !isBridge(Math.round(cgx),Math.round(cgy))){
-      c.x=mn; c.dir=1; c.lane=c.base+1;
+      c.nx=c.gx; c.ny=c.gy; c.t=0;
     }
   }
 }
@@ -3908,7 +4122,7 @@ function draw(time){
   for(let gy=vbY0;gy<=vbY1;gy++) for(let gx=vbX0;gx<=vbX1;gx++){
     const wx=isoX(gx,gy)-TW/2, wy=isoY(gx,gy);
     let spr;
-    if(isBridge(gx,gy)) spr=SPR.bridgeDeck; // PASS 8: scenic sandstone Tigris bridge deck
+    if(isBridge(gx,gy)) spr=SPR.bridgeDeck; // PASS 12a: pure sandstone Tigris bridge deck (no asphalt over it)
     else if(isWorldWater(gx,gy)){
       // ---- PASS 10b: stratified Tigris — royal-teal mid-channel, turquoise banks ----
       const depth=Math.min(gy-10,16-gy); // 0 at banks, 3 mid-channel
@@ -3916,7 +4130,6 @@ function draw(time){
           : SPR.waterDeep[((gx*7+gy*13)%3+3)%3];
     }
     else if(isDriveway(gx,gy)) spr=SPR.paver;
-    else if(((gx===5||gx===6)&&gy===-2) || ((gx===-3||gx===0)&&gy===-1) || ((gx===-1||gx===-2)&&gy===GRID-1)) spr=SPR.crosswalk;
     else if(isWorldRoad(gx,gy)) spr=SPR.asphaltB;
     else if(gx>=0&&gy>=0&&gx<GRID&&gy<GRID){
       if(isPaver(gx,gy)) spr=SPR.paver;
@@ -3936,11 +4149,11 @@ function draw(time){
     // centerline strictly on the true seam between the two parallel lanes of each
     // straight 2-lane road (NEVER intersections), plus whisper-subtle dark-sandstone
     // curb shadows on the outer sidewalk edges. ZERO white ladder rungs, ZERO teeth! ----
-    if(isWorldRoad(gx,gy)&&!isWorldWater(gx,gy)){
-      const rNW=isWorldRoad(gx,gy-1)&&!isWorldWater(gx,gy-1);
-      const rSW=isWorldRoad(gx-1,gy)&&!isWorldWater(gx-1,gy);
-      const rNE=isWorldRoad(gx,gy+1)&&!isWorldWater(gx,gy+1);
-      const rSE=isWorldRoad(gx+1,gy)&&!isWorldWater(gx+1,gy);
+    if(isDrivable(gx,gy)&&!isBridge(gx,gy)){
+      const rNW=isDrivable(gx,gy-1)&&!isBridge(gx,gy-1);
+      const rSW=isDrivable(gx-1,gy)&&!isBridge(gx-1,gy);
+      const rNE=isDrivable(gx,gy+1)&&!isBridge(gx,gy+1);
+      const rSE=isDrivable(gx+1,gy)&&!isBridge(gx+1,gy);
       // NW lane of a straight +gx avenue (road runs along gx): dash on the SW-edge seam
       if(rNE&&!rNW&&rSW&&rSE){
         ctx.strokeStyle='#ecd06c'; ctx.lineWidth=2; ctx.lineCap='round';
@@ -4092,7 +4305,6 @@ function draw(time){
     if(d.t==='crate') isoShadow(tx,ty,12,12,6,0.22);
     else if(d.t==='fountain') isoShadow(tx,ty,14,11,7,0.20);
     else if(d.t==='spools') isoShadow(tx,ty,11,8,5,0.20);
-    else if(d.t==='chai') isoShadow(tx,ty,18,9,4,0.12);
     else if(d.t==='palm'){ // PASS 10b: soft dappled oval shade beneath the palm canopy
       ctx.fillStyle='rgba(30,16,6,0.22)'; ctx.beginPath();
       ctx.ellipse(tx+4,ty+2,15,6,0,0,7); ctx.fill();
@@ -4110,8 +4322,7 @@ function draw(time){
     if(vis(tx,ty)) isoShadow(tx,ty,spr.ba||26,spr.bb||26,11,0.22); }
   for(const wp of WORLD_PROPS){ const tx=isoX(wp.gx,wp.gy), ty=isoY(wp.gx,wp.gy)+TH/2;
     if(!vis(tx,ty)) continue;
-    if(wp.t==='pier') isoShadow(tx,ty,28,10,6,0.20);
-    else if(wp.t==='boat') isoShadow(tx,ty+2,22,9,5,0.18);
+    if(wp.t==='boat') isoShadow(tx,ty+2,22,9,5,0.18);
     else if(wp.t==='blamp'){ ctx.fillStyle='rgba(30,16,6,.22)'; ctx.beginPath(); ctx.ellipse(tx,ty+1,5,2.5,0,0,7); ctx.fill(); }
     else if(wp.t==='hut') isoShadow(tx,ty,24,22,9,0.22);
     else if(wp.t==='palm'){ // PASS 10b: soft dappled oval shade beneath the canopy
@@ -4130,49 +4341,99 @@ function draw(time){
     const tx=isoX(gx,gy), ty=isoY(gx,gy)+TH/2;
     if(!vis(tx,ty)) continue;
     dfList.push({gx,gy,f});
-    const rx=f==='rockMesa'?22:f==='oasis'?20:f==='ruin'?17:f==='acacia'?11:f==='rockSmall'?13:9;
-    const ry=f==='rockMesa'?9:f==='oasis'?8:f==='ruin'?6:f==='acacia'?4.5:f==='rockSmall'?5:4;
+    if(f==='oasis') continue; // PASS 12b: oasis flat prop now drawn in Layer 1.5 (shadow included there? no — keep subtle ground tint only)
+    const rx=f==='rockMesa'?22:f==='ruin'?17:f==='acacia'?11:f==='rockSmall'?13:9;
+    const ry=f==='rockMesa'?9:f==='ruin'?6:f==='acacia'?4.5:f==='rockSmall'?5:4;
     ctx.beginPath(); ctx.ellipse(tx,ty+1,rx,ry,0,0,7); ctx.fill();
   }
   ctx.fillStyle='rgba(30,16,6,.22)';
   for(const p of S.peds){ const pp=pedPos(p);
     ctx.beginPath(); ctx.ellipse(pp.x, pp.y+2, 6, 2.8, 0, 0, 7); ctx.fill(); }
-  for(const c of S.cars){ const cgx=c.axisX?c.x:c.lane, cgy=c.axisX?c.lane:c.x;
+  for(const c of S.cars){ const cgx=c.gx+(c.nx-c.gx)*c.t, cgy=c.gy+(c.ny-c.gy)*c.t;
     const tx=isoX(cgx,cgy), ty=isoY(cgx,cgy)+TH/2;
-    if(vis(tx,ty)) isoShadow(tx,ty+1,c.axisX?20:11,c.axisX?11:20,6,0.22); }
-  for(const t of S.trucks){ const tx=isoX(t.x,GRID-1), ty=isoY(t.x,GRID-1)+TH/2;
+    const ax=c.dir===0||c.dir===1;
+    if(vis(tx,ty)) isoShadow(tx,ty+1,ax?20:11,ax?11:20,6,0.22); }
+  for(const t of S.trucks){ const tx=isoX(t.x,-1), ty=isoY(t.x,-1)+TH/2;
     if(vis(tx,ty)) isoShadow(tx,ty+1,25,12,7,0.22); }
   if(S.barge){ const gx=GRID-4+S.barge.x*3, tx=isoX(gx,GRID+1), ty=isoY(gx,GRID+1)+TH/2;
     if(vis(tx,ty)) isoShadow(tx,ty+2,28,15,6,0.18); }
+  // ---- PASS 12b: LAYER 1.5 — FLAT GROUND PROPS (piers, chai rugs, oases, embankments)
+  // drawn AFTER water/shoreline/bridge-piers but BEFORE Layer-2 shadows & Layer-3 vertical
+  // entities, so characters, boats & shadows NEVER clip underneath flat rugs/piers/walls ----
+  for(const wp of WORLD_PROPS){
+    if(wp.t!=='pier') continue;
+    // PASS 12b: piers hug the shoreline — anchor the jetty deck to the WATER-side tile edge
+    // (gy=10 piers extend from the north-bank edge; gy=16 piers from the south-bank edge)
+    let x1,y1,x2,y2;
+    if(wp.gy<=10){ x1=isoX(wp.gx,wp.gy); y1=isoY(wp.gx,wp.gy)+TH; x2=isoX(wp.gx+1,wp.gy+1); y2=isoY(wp.gx+1,wp.gy+1); }
+    else { x1=isoX(wp.gx,wp.gy); y1=isoY(wp.gx,wp.gy); x2=isoX(wp.gx+1,wp.gy+1); y2=isoY(wp.gx+1,wp.gy+1); }
+    const mx=(x1+x2)/2, my=(y1+y2)/2;
+    ctx.drawImage(SPR.pier, Math.round(mx-SPR.pier.ax), Math.round(my-SPR.pier.ay));
+  }
+  if(S.decor) for(const d of S.decor){
+    if(d.t!=='chai') continue;
+    const tx=isoX(d.gx,d.gy), ty=isoY(d.gx,d.gy)+TH/2;
+    if(vis(tx,ty)) ctx.drawImage(SPR.chaiRug, Math.round(tx-SPR.chaiRug.ax), Math.round(ty-SPR.chaiRug.ay));
+  }
+  for(const df of dfList){
+    if(df.f!=='oasis') continue;
+    const tx=isoX(df.gx,df.gy), ty=isoY(df.gx,df.gy)+TH/2;
+    if(vis(tx,ty)) ctx.drawImage(SPR.oasis, Math.round(tx-26), Math.round(ty-14));
+  }
+  for(const em of WORLD_EMBANK){
+    const x=isoX(em.gx,em.gy), y=isoY(em.gx,em.gy);
+    let x1,y1,x2,y2;
+    if(em.side==='N'){ x1=x-TW/2; y1=y+TH/2; x2=x; y2=y+TH; }        // SW edge of (gx,9), water at gy=10
+    else if(em.side==='S'){ x1=x; y1=y; x2=x+TW/2; y2=y+TH/2; }      // NE edge of (gx,17), water at gy=16
+    else { x1=x+TW/2; y1=y+TH/2; x2=x; y2=y+TH; }                    // SE edge of (6,gy), water at gx=7
+    ctx.fillStyle='#9a825a';
+    ctx.beginPath(); ctx.moveTo(x1,y1-3); ctx.lineTo(x2,y2-3); ctx.lineTo(x2,y2+5); ctx.lineTo(x1,y1+5); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle='#dfd0aa'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(x1,y1-3); ctx.lineTo(x2,y2-3); ctx.stroke();
+  }
   if(hover.gx>=0 && !S.selBuilding && S.selBuild){
     const ok=tileFree(hover.gx,hover.gy)&&S.cash>=BTYPES[S.selBuild].cost;
     ctx.strokeStyle=ok?'#8df08d':'#ff6a5a'; ctx.lineWidth=2; isoOutline(hover.gx,hover.gy);
   }
 
-  /* ===== LAYER 3: DEPTH-SORTED VERTICAL ENTITIES (exact tile-grid aligned!) ===== */
+  /* ===== LAYER 3: DEPTH-SORTED VERTICAL ENTITIES (PASS 12b: exact isometric depths!) ===== */
   const B_ROOF = { hq:42, wh:34, pf:34, ex:30, sq:26, pw:28, tb:30 };
   const ents=[];
+  // ---- PASS 12b: priority tiers for the deterministic secondary tie-breaker:
+  // 0 back-parapet/wall, 1 boats/barge, 2 decor/props/trees, 3 buildings, 4 workers/peds/cars/trucks, 5 front-parapet ----
   // Back perimeter walls strictly along tile edges: NE edge of gy=0 (skip gate 5..6), NW edge of gx=0 (0..GRID-2)
-  for(let gx=0;gx<GRID;gx++){ if(gx===5||gx===6) continue; if(!isWater(gx,0)) ents.push({d:gx-0.35,k:'wne',gx,gy:0}); }
-  for(let gy=0;gy<GRID-1;gy++){ if(!isWater(0,gy)) ents.push({d:gy-0.35,k:'wnw',gx:0,gy}); }
-  ents.push({ d:5.5-0.30, k:'gate' });
-  for(const b of S.buildings) ents.push({ d:b.gx+b.gy, k:'b', o:b });
-  if(S.decor) for(const d of S.decor) ents.push({ d:d.gx+d.gy, k:'d', o:d });
+  // d = gx-0.48 / gy-0.48: strictly IN FRONT of road traffic at gy/gx <= -1, strictly BEHIND compound entities at >= 0
+  for(let gx=0;gx<GRID;gx++){ if(gx===5||gx===6) continue; if(!isWater(gx,0)) ents.push({d:gx-0.48,p:0,k:'wne',gx,gy:0}); }
+  for(let gy=0;gy<GRID-1;gy++){ if(!isWater(0,gy)) ents.push({d:gy-0.48,p:0,k:'wnw',gx:0,gy}); }
+  ents.push({ d:5.5-0.48, p:0, k:'gate' });
+  for(const b of S.buildings) ents.push({ d:b.gx+b.gy, p:3, k:'b', o:b });
+  if(S.decor) for(const d of S.decor){ if(d.t==='chai') continue; ents.push({ d:d.gx+d.gy, p:2, k:'d', o:d }); }
   for(const w of S.workers){ const p=workerPos(w); if(p){
     const gx=(p.x/(TW/2)+(p.y-TH/2)/(TH/2))/2, gy=((p.y-TH/2)/(TH/2)-p.x/(TW/2))/2;
-    ents.push({ d:gx+gy+0.15, k:'w', o:w, p }); } }
+    ents.push({ d:gx+gy, p:4, k:'w', o:w, p2:p }); } }
   for(const wb of WORLD_BUILDINGS){ const tx=isoX(wb.gx,wb.gy), ty=isoY(wb.gx,wb.gy)+TH/2;
-    if(vis(tx,ty)) ents.push({ d:wb.gx+wb.gy, k:'wb', o:wb }); }
-  for(const wp of WORLD_PROPS){ const tx=isoX(wp.gx,wp.gy), ty=isoY(wp.gx,wp.gy)+TH/2;
-    if(vis(tx,ty)) ents.push({ d:wp.gx+wp.gy, k:'wp', o:wp }); }
-  for(const em of WORLD_EMBANK) ents.push({ d:em.gx+em.gy+0.08, k:'emb', o:em });
-  for(const df of dfList) ents.push({ d:df.gx+df.gy+0.06, k:'df', o:df });
+    if(vis(tx,ty)) ents.push({ d:wb.gx+wb.gy, p:3, k:'wb', o:wb }); }
+  for(const wp of WORLD_PROPS){
+    if(wp.t==='pier') continue; // PASS 12b: flat piers now drawn in Layer 1.5
+    const tx=isoX(wp.gx,wp.gy), ty=isoY(wp.gx,wp.gy)+TH/2;
+    if(!vis(tx,ty)) continue;
+    if(wp.t==='bparaNW') ents.push({ d:19+wp.gy-0.46, p:0, k:'wp', o:wp });       // back balustrade: BEHIND bridge traffic
+    else if(wp.t==='bparaSE') ents.push({ d:20+wp.gy+0.46, p:5, k:'wp', o:wp });  // front balustrade: IN FRONT of bridge traffic
+    else if(wp.t==='boat') ents.push({ d:wp.gx+wp.gy, p:1, k:'wp', o:wp });
+    else ents.push({ d:wp.gx+wp.gy, p:2, k:'wp', o:wp });
+  }
+  for(const df of dfList){ if(df.f==='oasis') continue; ents.push({ d:df.gx+df.gy, p:2, k:'df', o:df }); }
   for(const p of S.peds){ const pp=pedPos(p);
-    ents.push({ d:p.x+p.y+0.16, k:'ped', o:p, p:pp }); }
-  for(const c of S.cars){ const cgx=c.axisX?c.x:c.lane, cgy=c.axisX?c.lane:c.x;
+    ents.push({ d:p.x+p.y, p:4, k:'ped', o:p, p2:pp }); }
+  for(const c of S.cars){ const cgx=c.gx+(c.nx-c.gx)*c.t, cgy=c.gy+(c.ny-c.gy)*c.t;
     const tx=isoX(cgx,cgy), ty=isoY(cgx,cgy)+TH/2;
-    if(vis(tx,ty)) ents.push({ d:cgx+cgy+0.17, k:'car', o:c }); }
-  ents.sort((a,b)=>a.d-b.d);
+    if(vis(tx,ty)) ents.push({ d:cgx+cgy, p:4, k:'car', o:c }); }
+  // ---- PASS 12b: delivery trucks & cargo barge depth-sorted INSIDE Layer 3 (never on top of buildings!) ----
+  const tf3=Math.floor(time*6)%2;
+  for(const t of S.trucks) ents.push({ d:t.x+(t.gy!==undefined?t.gy:-1), p:4, k:'truck', o:t, f:tf3 });
+  if(S.barge){ const bgx=GRID-4+S.barge.x*3;
+    ents.push({ d:bgx+(GRID+1), p:1, k:'barge', o:S.barge, f:Math.floor(time*3)%2 }); }
+  ents.sort((a,b)=>(Math.abs(a.d-b.d)>0.001)?(a.d-b.d):((a.p||0)-(b.p||0)));
   for(const e of ents){
     if(e.k==='wne'){ ctx.drawImage(SPR.wallNE, Math.round(isoX(e.gx,0)), Math.round(isoY(e.gx,0)-42)); }
     else if(e.k==='wnw'){ ctx.drawImage(SPR.wallNW, Math.round(isoX(0,e.gy)-32), Math.round(isoY(0,e.gy)-42)); }
@@ -4236,7 +4497,7 @@ function draw(time){
       else if(d.t==='planterC') ctx.drawImage(SPR.planterCyp, Math.round(tx-SPR.planterCyp.ax), Math.round(ty-SPR.planterCyp.ay));
       else ctx.drawImage(SPR.crate, Math.round(tx-SPR.crate.ax), Math.round(ty-SPR.crate.ay));
     } else if(e.k==='w'){
-      const w=e.o, p=e.p; const f=Math.floor(time*8)%2;
+      const w=e.o, p=e.p2; const f=Math.floor(time*8)%2;
       ctx.drawImage(SPR.worker[w.kind*2+f], Math.round(p.x-10), Math.round(p.y-24));
     } else if(e.k==='wb'){
       const wb=e.o, spr=SPR[wb.spr];
@@ -4272,7 +4533,6 @@ function draw(time){
       else if(wp.t==='signpost') ctx.drawImage(SPR.signpost, Math.round(tx-13), Math.round(ty-36));
       else if(wp.t==='bench') ctx.drawImage(SPR.bench, Math.round(tx-SPR.bench.ax), Math.round(ty-SPR.bench.ay));
       else if(wp.t==='potpalm') ctx.drawImage(SPR.potpalm, Math.round(tx-18), Math.round(ty-40));
-      else if(wp.t==='pier') ctx.drawImage(SPR.pier, Math.round(tx-SPR.pier.ax), Math.round(ty-SPR.pier.ay));
       else if(wp.t==='reed') ctx.drawImage(SPR.reed, Math.round(tx-13), Math.round(ty-18));
       else if(wp.t==='bparaNW') ctx.drawImage(SPR.bpara, Math.round(isoX(19,wp.gy)-32), Math.round(isoY(19,wp.gy)-16)); // NW outer edge: top-corner anchor
       else if(wp.t==='bparaSE') ctx.drawImage(SPR.bpara, Math.round(isoX(20,wp.gy)-32), Math.round(isoY(20,wp.gy)));   // SE outer edge: left-corner anchor
@@ -4293,26 +4553,22 @@ function draw(time){
       else if(f==='dscrub') ctx.drawImage(SPR.dscrub, Math.round(tx-13), Math.round(ty-15));
       else if(f==='acacia') ctx.drawImage(SPR.acacia, Math.round(tx-22), Math.round(ty-43));
       else if(f==='ruin') ctx.drawImage(SPR.ruin, Math.round(tx-24), Math.round(ty-37));
-      else if(f==='oasis') ctx.drawImage(SPR.oasis, Math.round(tx-26), Math.round(ty-14));
-    } else if(e.k==='emb'){
-      const em=e.o, x=isoX(em.gx,em.gy), y=isoY(em.gx,em.gy);
-      const isSW = em.side==='S';
-      const x1=isSW?x-TW/2:x, y1=isSW?y+TH/2:y+TH;
-      const x2=isSW?x:x+TW/2, y2=isSW?y+TH:y+TH/2;
-      ctx.fillStyle='#9a825a';
-      ctx.beginPath(); ctx.moveTo(x1,y1-3); ctx.lineTo(x2,y2-3); ctx.lineTo(x2,y2+5); ctx.lineTo(x1,y1+5); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle='#dfd0aa'; ctx.lineWidth=2;
-      ctx.beginPath(); ctx.moveTo(x1,y1-3); ctx.lineTo(x2,y2-3); ctx.stroke();
     } else if(e.k==='ped'){
-      const p=e.o, pp=e.p; const f=Math.floor(time*7+p.kind)%2;
+      const p=e.o, pp=e.p2; const f=Math.floor(time*7+p.kind)%2;
       ctx.drawImage(SPR.ped[p.kind][f], Math.round(pp.x-8), Math.round(pp.y-24));
     } else if(e.k==='car'){
       const c=e.o; const f=Math.floor(time*8)%2;
-      const cgx=c.axisX?c.x:c.lane, cgy=c.axisX?c.lane:c.x;
+      const cgx=c.gx+(c.nx-c.gx)*c.t, cgy=c.gy+(c.ny-c.gy)*c.t;
       const tx=isoX(cgx,cgy), ty=isoY(cgx,cgy)+TH/2;
-      const dir = c.axisX ? (c.dir>0?0:1) : (c.dir>0?2:3);
-      const spr=SPR.isoCars[c.kind*8+dir*2+f];
+      const spr=SPR.isoCars[c.kind*8+c.dir*2+f];
       ctx.drawImage(spr, Math.round(tx-spr.ax), Math.round(ty-spr.ay));
+    } else if(e.k==='truck'){
+      const t=e.o, tx=isoX(t.x,-1), ty=isoY(t.x,-1)+TH/2;
+      ctx.drawImage(SPR.truck[e.f], Math.round(tx-SPR.truck[e.f].ax), Math.round(ty-SPR.truck[e.f].ay));
+    } else if(e.k==='barge'){
+      const bf2=e.f;
+      const gx=GRID-4+e.o.x*3, tx=isoX(gx,GRID+1), ty=isoY(gx,GRID+1)+TH/2;
+      ctx.drawImage(SPR.barge[bf2], Math.round(tx-SPR.barge[bf2].ax), Math.round(ty-SPR.barge[bf2].ay+Math.sin(time*2)*2));
     }
   }
   // ---- placement ghost (exact same spr.ax/spr.ay anchor as real placed buildings!) ----
@@ -4323,17 +4579,7 @@ function draw(time){
     ctx.globalAlpha=0.55; ctx.drawImage(spr, Math.round(tx-spr.ax), Math.round(ty-spr.ay)); ctx.globalAlpha=1;
   }
 
-  /* ===== LAYER 4: VEHICLES, COLLECTIBLES, BUILDING OVERLAYS, BIRDS ===== */
-  const tf=Math.floor(time*6)%2;
-  for(const t of S.trucks){
-    const tx=isoX(t.x,GRID-1), ty=isoY(t.x,GRID-1)+TH/2;
-    ctx.drawImage(SPR.truck[tf], Math.round(tx-SPR.truck[tf].ax), Math.round(ty-SPR.truck[tf].ay));
-  }
-  if(S.barge){
-    const bf2=Math.floor(time*3)%2;
-    const gx=GRID-4+S.barge.x*3, tx=isoX(gx,GRID+1), ty=isoY(gx,GRID+1)+TH/2;
-    ctx.drawImage(SPR.barge[bf2], Math.round(tx-SPR.barge[bf2].ax), Math.round(ty-SPR.barge[bf2].ay+Math.sin(time*2)*2));
-  }
+  /* ===== LAYER 4: COLLECTIBLES, BUILDING OVERLAYS, BIRDS (PASS 12b: trucks & barge now depth-sorted in Layer 3!) ===== */
   for(const c of S.collectibles){
     const bob=Math.sin(time*4+c.x)*3;
     const spr=c.kind==='mirage'?SPR.mirage : c.kind==='coin'?SPR.coin : SPR.minicrate;
@@ -4961,6 +5207,53 @@ window.__TYCOON__.advanceDays = n => {
       }
     }
   }
+};
+// ---- PASS 12b: temp visual-verification hook (parked truck on gy=-1 + active barge; removed before ship) ----
+window.__TYCOON__.demo = () => {
+  S.trucks.push({ x:3.2, v:0, phase:'unload', wait:9999 });
+  S.barge = { x:0.45 };
+};
+// ---- PASS 12b: headless simulation-audit hook (cars/peds/workers counters; temp, removed before ship) ----
+window.__TYCOON__.audit = (steps, dt) => {
+  const out = { bBad:0, cOff:0, cWater:0, cOverlap:0, pBad:0, wBad:0, cBridge:0, cTurns:0, peds:S.peds.length };
+  const prevDir = S.cars.map(c=>c.dir);
+  for(let i=0;i<(steps||120);i++){
+    updateCars(dt||0.25); updatePeds(dt||0.25); updateWorkers(dt||0.25);
+    for(let ci=0;ci<S.cars.length;ci++) if(S.cars[ci].dir!==prevDir[ci]){ out.cTurns++; prevDir[ci]=S.cars[ci].dir; }
+    for(const c of S.cars){
+      const cgx=c.gx+(c.nx-c.gx)*c.t, cgy=c.gy+(c.ny-c.gy)*c.t;
+      const rgx=Math.round(cgx), rgy=Math.round(cgy);
+      if(!isDrivable(rgx,rgy)) out.cOff++;
+      if(isWorldWater(rgx,rgy) && !isBridge(rgx,rgy)) out.cWater++;
+      if(isBridge(rgx,rgy)) out.cBridge++;
+    }
+    for(let a=0;a<S.cars.length;a++) for(let b2=a+1;b2<S.cars.length;b2++){
+      const A=S.cars[a], B=S.cars[b2];
+      const ax=A.gx+(A.nx-A.gx)*A.t, ay=A.gy+(A.ny-A.gy)*A.t;
+      const bx=B.gx+(B.nx-B.gx)*B.t, by=B.gy+(B.ny-B.gy)*B.t;
+      if(Math.abs(ax-bx)<0.35 && Math.abs(ay-by)<0.35) out.cOverlap++;
+    }
+    for(const p of S.peds){
+      const a=p.path[p.pi], b=p.path[p.pi+1];
+      if(!a || !isPedWalkable(a[0],a[1])) { out.pBad++; continue; }
+      if(b && !isPedWalkable(b[0],b[1])) out.pBad++;
+      if(p.path.length<2) out.pBad++;
+    }
+    for(const w of S.workers){
+      if(!w.path) continue;
+      const a=w.path[w.pi], b=w.path[w.pi+1];
+      if(!a||!b) continue;
+      const x=a[0]+(b[0]-a[0])*w.t, y=a[1]+(b[1]-a[1])*w.t;
+      const rx=Math.round(x), ry=Math.round(y);
+      const solid = S.buildings.some(bb=>bb.gx===rx&&bb.gy===ry) || (S.decor||[]).some(d=>d.gx===rx&&d.gy===ry&&['fountain','crate','palm','potpalm','spools','planterM','planterC'].includes(d.t));
+      if(solid) out.wBad++;
+    }
+  }
+  for(const b of S.buildings){
+    if(isWorldRoad(b.gx,b.gy)||isBridge(b.gx,b.gy)||(isWorldWater(b.gx,b.gy)&&!isBridge(b.gx,b.gy))) out.bBad++;
+  }
+  out.errors = window.__TYCOON__.errors.slice();
+  return out;
 };
 window.__TYCOON__.getState = () => ({
   cash:S.cash, day:S.day,
