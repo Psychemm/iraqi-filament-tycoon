@@ -12,8 +12,8 @@
   #cv { position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; image-rendering:pixelated; }
   /* ---------- TOP HUD ---------- */
   #topbar { position:absolute; top:0; left:0; right:0; display:flex; align-items:center; gap:6px;
-    padding:5px 8px; background:linear-gradient(#3a2a1c,#2b1e16); border-bottom:2px solid #c9a24f;
-    color:#ffe9b8; font-size:12px; z-index:20; flex-wrap:nowrap; overflow:hidden; }
+    padding:7px 10px; background:linear-gradient(#3a2a1c,#2b1e16); border-bottom:2px solid #c9a24f;
+    color:#ffe9b8; font-size:13px; z-index:20; flex-wrap:nowrap; overflow:hidden; }
   .pill { display:inline-flex; align-items:center; gap:3px; background:#1d140d; border:1px solid #6b5335;
     border-radius:10px; padding:2px 7px; white-space:nowrap; }
   .pill b { color:#fff; }
@@ -28,11 +28,18 @@
   #botbar { position:absolute; bottom:0; left:0; right:0; display:flex; gap:6px; padding:6px 8px;
     background:linear-gradient(#2b1e16,#1d140d); border-top:2px solid #c9a24f; z-index:20; align-items:center; }
   .abtn { position:relative; background:linear-gradient(#7a5a34,#5a4024); color:#ffe9b8; border:1px solid #c9a24f;
-    border-radius:8px; padding:6px 10px; cursor:pointer; font-size:13px; white-space:nowrap; }
-  .abtn:hover { background:linear-gradient(#8f6b3e,#6b4e2c); }
+    border-radius:10px; padding:10px 15px; cursor:pointer; font-size:14px; font-weight:700; min-height:42px;
+    white-space:nowrap; transition:transform .12s, box-shadow .12s; }
+  .abtn:hover { background:linear-gradient(#8f6b3e,#6b4e2c); transform:translateY(-2px); box-shadow:0 3px 8px rgba(0,0,0,.4); }
+  .abtn.meds { border-color:#39d3f0; background:linear-gradient(#1e5a6a,#143c4a); color:#c8f4ff; }
+  .abtn.meds:hover { background:linear-gradient(#2a7488,#1c5266); }
+  .abtn.meds.alert { animation:medspulse .7s infinite; border-color:#ff4ad8; }
+  @keyframes medspulse { 0%,100%{ box-shadow:0 0 0 0 rgba(255,74,216,.7);} 50%{ box-shadow:0 0 12px 4px rgba(255,74,216,.55);} }
+  .abtn.nasa { border-color:#6a9ae8; background:linear-gradient(#2a4a8a,#1c3260); color:#d8e8ff; }
+  .abtn.nasa:hover { background:linear-gradient(#3a5ea8,#26427a); }
   .abtn .bdg { position:absolute; top:-7px; right:-7px; background:#d33; color:#fff; border-radius:9px;
     font-size:10px; padding:1px 5px; border:1px solid #fff; font-weight:bold; }
-  #tickerWrap { position:absolute; bottom:44px; left:8px; width:min(430px, 60%); z-index:19; }
+  #tickerWrap { position:absolute; bottom:62px; left:8px; width:min(430px, 60%); z-index:19; }
   #tickerLog { max-height:110px; overflow-y:auto; background:rgba(20,13,8,.88); border:1px solid #6b5335;
     border-radius:8px; padding:5px 8px; color:#e8d5ae; font-size:11px; display:none; }
   #tickerLog.open { display:block; }
@@ -111,18 +118,57 @@
   .craftgrid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
   .craftcell { background:#241a10; border:1px solid #4a3524; border-radius:8px; padding:7px; font-size:11px; }
   .craftcell b { color:#ffd76e; }
-  #toasts { position:absolute; top:44px; right:8px; z-index:35; display:flex; flex-direction:column; gap:5px; }
+  #toasts { position:absolute; top:212px; right:8px; z-index:35; display:flex; flex-direction:column; gap:5px; }
   .toast { background:rgba(28,19,11,.92); border:1px solid #c9a24f; border-radius:8px; padding:6px 10px;
     color:#ffe9b8; font-size:12px; animation:tin .3s; max-width:280px; }
   @keyframes tin { from { transform:translateX(30px); opacity:0; } to { transform:none; opacity:1; } }
-  #hint { position:absolute; bottom:48px; right:8px; color:#5a4024; font-size:10px; z-index:15;
+  #hint { position:absolute; bottom:62px; right:8px; color:#5a4024; font-size:10px; z-index:15;
     background:rgba(255,233,184,.55); border-radius:6px; padding:2px 6px; }
+  /* ---------- GRIP / THREAT PILLS ---------- */
+  #gripPill b.gOK{color:#8df08d} #gripPill b.gWarn{color:#ffd76e} #gripPill b.gBad{color:#ff4ad8; animation:gflash .5s infinite}
+  @keyframes gflash{ 0%,100%{opacity:1} 50%{opacity:.35} }
+  #gripPill.shake{ animation:pshake .3s infinite; }
+  @keyframes pshake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-1.5px)} 75%{transform:translateX(1.5px)} }
+  #thrPill b.tOK{color:#8df08d} #thrPill b.tWarn{color:#ffd76e} #thrPill b.tBad{color:#ff6a5a} #thrPill b.tCloak{color:#7ab8ff}
+  /* ---------- QUEST TRACKER ---------- */
+  #questBox { position:absolute; top:46px; right:8px; width:245px; background:rgba(28,19,11,.93);
+    border:2px solid #c9a24f; border-radius:10px; padding:7px 9px; color:#ffe9b8; z-index:24; font-size:11px; }
+  #questBox .qh { display:flex; align-items:center; font-weight:bold; color:#ffd76e; font-size:12px; }
+  #questBox .qh span { flex:1; }
+  #qMin { background:#4a3524; border:1px solid #c9a24f; color:#ffe9b8; border-radius:5px; cursor:pointer;
+    font-size:11px; padding:0 7px; font-weight:bold; }
+  #questBox .qrow { padding:2px 0; border-bottom:1px dashed #3a2c1e; color:#d8c49a; }
+  #questBox .qrow.done { color:#8df08d; }
+  #questBox.min .qrow, #questBox.min .qfoot { display:none; }
+  #questBox .qfoot { font-size:10px; color:#c9a24f; margin-top:3px; }
+  /* ---------- GUIDE MODAL ---------- */
+  .ggrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0; }
+  .gcard { background:#241a10; border:1px solid #4a3524; border-radius:10px; padding:9px 10px; font-size:11px; color:#d8c49a; }
+  .gcard b { color:#ffd76e; font-size:12.5px; display:block; margin-bottom:3px; }
+  .gstart { display:block; width:100%; margin-top:4px; padding:12px; font-size:16px; font-weight:800; border-radius:10px;
+    border:2px solid #8df08d; background:linear-gradient(#3a8a34,#2a5e24); color:#e8ffe0; cursor:pointer; }
+  .gstart:hover { background:linear-gradient(#4aa044,#347030); }
+  /* ---------- NASA MODAL ---------- */
+  .nasarow { display:flex; gap:10px; align-items:center; background:#241a10; border:1px solid #4a3524;
+    border-radius:10px; padding:9px; margin-bottom:8px; }
+  .nasarow canvas { image-rendering:pixelated; width:84px; height:84px; flex:none; border:1px solid #6b5335; border-radius:8px; }
+  .nbtn { display:block; width:100%; margin:6px 0; padding:9px 12px; border-radius:9px; border:1px solid #6a9ae8;
+    background:linear-gradient(#2a4a8a,#1c3260); color:#d8e8ff; cursor:pointer; font-size:13px; text-align:left; }
+  .nbtn:hover { background:linear-gradient(#3a5ea8,#26427a); }
+  .nbtn:disabled { opacity:.45; cursor:not-allowed; }
+  .threatbar { height:12px; background:#000; border:1px solid #6b5335; border-radius:6px; overflow:hidden; margin:4px 0 8px; }
+  .threatbar > div { height:100%; background:linear-gradient(90deg,#8df08d,#ffd76e,#ff5a4a); transition:width .3s; }
+  @media (max-width:980px){ #iqdPill, #rankPill{ display:none; } }
   @media (max-width:860px){
-    #topbar{ gap:4px; padding:5px 6px; font-size:11px; }
+    #topbar{ gap:3px; padding:5px 6px; font-size:11px; }
     .pill{ padding:2px 5px; gap:2px; }
-    #iqdPill{ display:none; }
     .spd{ padding:2px 5px; font-size:11px; }
-    .abtn{ padding:5px 8px; font-size:12px; }
+    #guideBtn{ padding:2px 6px; }
+    .abtn{ padding:6px 9px; font-size:12px; min-height:34px; font-weight:600; }
+    #questBox{ width:205px; font-size:10px; }
+    .ggrid{ grid-template-columns:1fr; gap:5px; }
+    .gcard{ padding:6px 8px; font-size:10px; }
+    .gstart{ padding:9px; font-size:14px; }
   }
 </style>
 </head>
@@ -137,6 +183,8 @@
     <span class="pill"><span class="dot" style="background:#c050e0"></span>CF <b id="cfaV">0</b></span>
     <span class="pill">📦 <b id="prodV">0</b></span>
     <span class="pill">⚡ <b id="pwrV">0/0</b></span>
+    <span class="pill" id="gripPill" title="Reality Grip — take 💊 Meds before it fractures!">🧠 Grip <b id="gripV" class="gOK">82%</b></span>
+    <span class="pill" id="thrPill" title="Lockheed Martin airstrike threat">✈️ <b id="thrV" class="tOK">18%</b></span>
     <span class="pill" id="rankPill">🏆 <span id="rankV">Street Importer</span></span>
     <span class="spacer"></span>
     <span class="pill">📅 Day <b id="dayV">1</b></span>
@@ -144,6 +192,16 @@
     <button class="spd on" data-spd="1">1×</button>
     <button class="spd" data-spd="2">2×</button>
     <button class="spd" id="sndBtn" title="Sound (muted by default)">🔇</button>
+    <button class="spd" id="guideBtn" title="How to play">❓ Guide</button>
+  </div>
+  <div id="questBox">
+    <div class="qh"><span>🎯 Tycoon Objectives</span><button id="qMin">−</button></div>
+    <div class="qrow" id="q0">☐ Order a filament shipment from China</div>
+    <div class="qrow" id="q1">☐ Take a dose of Meds</div>
+    <div class="qrow" id="q2">☐ Close a deal with an Iraqi buyer</div>
+    <div class="qrow" id="q3">☐ Visit your NASA Father-in-Law</div>
+    <div class="qrow" id="q4">☐ Build a facility or upgrade HQ</div>
+    <div class="qfoot" id="qFoot">Complete all 5 → $500 Graduation Bonus!</div>
   </div>
   <div id="tickerWrap">
     <div id="tickerNow">☀️ Baghdad, Day 1 — Welcome to your filament compound!</div>
@@ -154,8 +212,11 @@
     <button class="abtn" id="btnChina">🇨🇳 Import <span class="bdg" id="bdgShip" style="display:none">0</span></button>
     <button class="abtn" id="btnIraq">🇮🇶 Deals <span class="bdg" id="bdgBuy">0</span></button>
     <button class="abtn" id="btnCraft">🏭 Craft/Stock</button>
+    <button class="abtn meds" id="btnMeds" title="Reality Grip — take meds before reality fractures!">💊 Meds <span class="bdg" id="bdgPills" style="background:#1e8aa0">×3</span></button>
+    <button class="abtn nasa" id="btnNasa" title="Visit your NASA father-in-law to lower Lockheed threat">🚀 NASA</button>
     <button class="abtn" id="btnLog">📜 Log</button>
     <span class="spacer"></span>
+    <span class="pill" id="shipPill" style="display:none;font-size:11px">🚢 <b id="shipV"></b></span>
     <span style="color:#8a7050;font-size:10px" id="spotV"></span>
   </div>
   <div id="buildmenu"></div>
@@ -163,6 +224,8 @@
   <div class="modal" id="modal-china"><div class="mbox" id="chinaBox"></div></div>
   <div class="modal" id="modal-iraq"><div class="mbox" id="iraqBox"></div></div>
   <div class="modal" id="modal-craft"><div class="mbox" id="craftBox"></div></div>
+  <div class="modal" id="modal-guide"><div class="mbox" id="guideBox"></div></div>
+  <div class="modal" id="modal-nasa"><div class="mbox" id="nasaBox"></div></div>
   <div id="toasts"></div>
   <div id="hint">drag: pan · wheel: zoom · WASD/arrows</div>
 </div>
@@ -281,7 +344,6 @@ function solarCell(g,x,y,w){ P(g,x,y,w,7,'#2a4a7a'); P(g,x,y,w,2,'#4a7ab0'); for
 
 function bakeHQ(lv){
   const [c,g]=bCanvas(128,136);
-  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(60,126,48,10,0,0,7); g.fill();
   // plinth
   P(g,6,110,100,10,PAL.stone2); P(g,6,110,100,2,PAL.stone); P(g,106,106,10,10,'#8a744e');
   // main sandstone body: sunlit front + shaded right iso face
@@ -315,7 +377,6 @@ function bakeHQ(lv){
 }
 function bakeWarehouse(lv){
   const [c,g]=bCanvas(128,110);
-  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(60,100,50,9,0,0,7); g.fill();
   // corrugated shed: sunlit front + shaded right iso face
   const d=isoBox(g,8,52,88,48,'#b8a888','#8a7c60');
   for(let x=10;x<96;x+=5) P(g,x,53,1,45,'#a09070');       // corrugation ribs
@@ -342,7 +403,6 @@ function bakeWarehouse(lv){
 }
 function bakePrintFarm(lv){
   const [c,g]=bCanvas(124,110);
-  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(58,100,48,9,0,0,7); g.fill();
   // workshop body: sunlit front + shaded right iso face
   const d=isoBox(g,8,54,84,46,'#d8c8a8','#a89878');
   plasterDither(g,8,54,84,46,'#ecdfc2');
@@ -367,7 +427,6 @@ function bakePrintFarm(lv){
 }
 function bakeExtruder(lv){
   const [c,g]=bCanvas(112,110);
-  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(52,100,44,9,0,0,7); g.fill();
   // brick kiln: sunlit front + shaded right iso face
   const d=isoBox(g,10,56,72,44,'#a85a3a','#7a3c24');
   for(let y=58;y<100;y+=6){ P(g,10,y,72,1,'#8a4a30'); for(let x=13+((y/6)%2)*6;x<80;x+=12) P(g,x,y-6,1,6,'#8a4a30'); }
@@ -390,7 +449,6 @@ function bakeExtruder(lv){
 }
 function bakeSouq(lv){
   const [c,g]=bCanvas(120,104);
-  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(56,96,46,9,0,0,7); g.fill();
   // stall posts + counter (front + iso right side)
   P(g,10,34,5,38,PAL.woodD); P(g,96,34,5,38,PAL.woodD); P(g,102,32,4,36,'#5a4024');
   P(g,8,60,92,14,PAL.wood); P(g,8,60,92,3,'#a07848'); P(g,8,71,92,4,'#5a4024');
@@ -414,7 +472,6 @@ function bakeSouq(lv){
 }
 function bakePower(lv){
   const [c,g]=bCanvas(112,116);
-  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(52,106,44,9,0,0,7); g.fill();
   if(lv>=3){ // solar farm: angled iso panels on posts
     for(let r=0;r<2;r++) for(let i=0;i<3;i++){ const x=8+i*32, y=42+r*28;
       P(g,x+12,y+16,4,16,PAL.metalD); P(g,x+20,y+18,3,14,'#4a5660');
@@ -440,7 +497,6 @@ function bakePower(lv){
 }
 function bakeTruckBay(lv){
   const [c,g]=bCanvas(128,104);
-  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(60,96,52,9,0,0,7); g.fill();
   // canopy: iso slab roof on posts
   P(g,10,56,4,40,PAL.woodD); P(g,110,56,4,40,PAL.woodD); P(g,116,53,4,38,'#5a4024');
   isoRoof(g,8,52,104,'#7a6a52','#5a4a38');
@@ -462,10 +518,7 @@ function bakeTruckBay(lv){
 /* ---------- DECOR SPRITES ---------- */
 function bakePalm(frame){
   const [c,g]=bCanvas(72,110);
-  // shadow sits at the trunk foot (y=102); trunk base must land inside it
-  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(36,101,15,5,0,0,7); g.fill();
-  P(g,30,99,13,3,'rgba(43,30,22,.22)'); // darker contact patch right under trunk
-  // trunk with segments — bottom row lands at y=101 (inside the shadow oval)
+  // trunk with segments — bottom lands at y=101; ground shadow drawn in shadow pass
   for(let y=0;y<76;y++){ const x=32+Math.round(Math.sin(y/76*Math.PI)*3); P(g,x,97-y,7,1,y%6<3?PAL.trunk:PAL.trunkD); }
   P(g,32,97,7,4,PAL.trunkD); P(g,31,99,9,2,'#4a3520'); // root flare in shadow
   // fronds (2 frames sway)
@@ -479,7 +532,7 @@ function bakePalm(frame){
   return c;
 }
 function bakeCrate(){ const [c,g]=bCanvas(40,36);
-  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(20,32,14,4,0,0,7); g.fill();
+
   P(g,4,8,32,24,'#8a6238'); P(g,4,8,32,3,'#a07848'); P(g,4,29,32,3,'#6b4a28');
   P(g,8,12,24,16,'#a07848'); P(g,10,14,8,12,'#8a6238'); P(g,22,14,8,12,'#8a6238');
   P(g,16,18,8,4,'#c9a24f'); return c; }
@@ -524,7 +577,7 @@ function bakeCoin(){ const [c,g]=bCanvas(20,20);
   P(g,4,2,12,16,'#c9a24f'); P(g,2,4,16,12,'#c9a24f'); P(g,4,3,12,14,'#ffd76e'); P(g,6,5,8,10,'#ffe9a0');
   P(g,9,7,2,6,'#c9a24f'); P(g,7,9,6,2,'#c9a24f'); return c; }
 function bakeLamp(){ const [c,g]=bCanvas(20,56);
-  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(10,52,7,3,0,0,7); g.fill();
+
   P(g,8,14,4,38,PAL.metalD); P(g,8,14,1,38,'#7a8a98');
   P(g,6,50,8,3,'#4a5660');
   P(g,5,6,10,10,'#3a2c1e'); P(g,6,7,8,8,'#ffd76e'); P(g,7,8,4,4,'#fff0b8'); // lantern glow
@@ -532,7 +585,7 @@ function bakeLamp(){ const [c,g]=bCanvas(20,56);
   g.fillStyle='rgba(255,215,110,.25)'; g.beginPath(); g.arc(10,11,9,0,7); g.fill();
   return c; }
 function bakePotPalm(){ const [c,g]=bCanvas(36,44);
-  g.fillStyle=PAL.shadow; g.beginPath(); g.ellipse(18,40,12,4,0,0,7); g.fill();
+
   // terracotta pot
   P(g,8,28,20,12,'#b06038'); P(g,8,28,20,3,'#c87848'); P(g,10,38,16,3,'#8a4828'); P(g,7,26,22,3,'#a05830');
   // small palm
@@ -543,6 +596,72 @@ function bakePotPalm(){ const [c,g]=bCanvas(36,44);
   return c; }
 function bakeMiniCrate(){ const [c,g]=bCanvas(20,20);
   P(g,2,4,16,14,'#8a6238'); P(g,2,4,16,3,'#a07848'); P(g,5,8,10,8,'#a07848'); P(g,8,10,4,4,'#c9a24f'); return c; }
+/* ---------- ISO PERIMETER WALLS (2.5D parallelogram segments) ---------- */
+function bakeWallSeg(dir){ // dir: 1 = NE (slopes down-right, gy===0 row), -1 = NW (slopes down-left, gx===0 row)
+  const [c,g]=bCanvas(32,58);
+  const x0 = dir===1?0:32, x1 = dir===1?32:0; // top edge endpoints
+  const yTop=20, slope=16;
+  // wall face
+  g.fillStyle=PAL.stone; g.beginPath();
+  g.moveTo(x0,yTop); g.lineTo(x1,yTop+slope); g.lineTo(x1,yTop+slope+22); g.lineTo(x0,yTop+22); g.closePath(); g.fill();
+  // shaded under-cap strip + ground contact
+  g.fillStyle='#00000028'; g.beginPath();
+  g.moveTo(x0,yTop+18); g.lineTo(x1,yTop+slope+18); g.lineTo(x1,yTop+slope+22); g.lineTo(x0,yTop+22); g.closePath(); g.fill();
+  // stone block courses following the slope
+  g.strokeStyle='#a08a64'; g.lineWidth=1;
+  for(let i=0;i<=4;i++){ const t=i/4;
+    g.beginPath(); g.moveTo(x0+(x1-x0)*t, yTop+(slope)*t); g.lineTo(x0+(x1-x0)*t, yTop+22+(slope)*t); g.stroke(); }
+  g.beginPath(); g.moveTo(x0,yTop+11); g.lineTo(x1,yTop+slope+11); g.stroke();
+  // cap slab (parallelogram on top)
+  g.fillStyle='#d8c49a'; g.beginPath();
+  g.moveTo(x0,yTop-4); g.lineTo(x1,yTop+slope-4); g.lineTo(x1,yTop+slope); g.lineTo(x0,yTop); g.closePath(); g.fill();
+  g.fillStyle='#00000022'; g.beginPath();
+  g.moveTo(x0,yTop); g.lineTo(x1,yTop+slope); g.lineTo(x1,yTop+slope+2); g.lineTo(x0,yTop+2); g.closePath(); g.fill();
+  // plaster dither
+  for(let i=0;i<26;i++){ const t=(i*37%32)/32; P(g, x0+(x1-x0)*t|0, yTop+3+((i*53)%16), 1,1,'#e0cca4'); }
+  return c;
+}
+/* ---------- LOCKHEED F-35 PIXEL JET (56x24, nose pointing right-down) ---------- */
+function bakeJet(){ const [c,g]=bCanvas(56,24);
+  // delta wing silhouette (dark grey stealth)
+  g.fillStyle='#3a4048'; g.beginPath();
+  g.moveTo(2,10); g.lineTo(30,4); g.lineTo(52,8); g.lineTo(54,11); g.lineTo(34,14); g.lineTo(26,20); g.lineTo(20,20); g.lineTo(24,14); g.lineTo(4,13); g.closePath(); g.fill();
+  g.fillStyle='#4a525c'; g.beginPath(); // top facet highlight
+  g.moveTo(6,10); g.lineTo(30,5); g.lineTo(50,9); g.lineTo(32,12); g.closePath(); g.fill();
+  P(g,36,7,10,2,'#5a6470');            // spine highlight
+  P(g,40,6,8,3,'#7ab8d8'); P(g,41,6,5,1,'#b8e0f0'); // canopy
+  P(g,10,9,4,2,'#c04a3a'); P(g,14,9,2,2,'#f5ecd8'); // red/white markings
+  P(g,22,15,4,4,'#2b3038');            // tail fin
+  // afterburner flame (left = exhaust)
+  P(g,0,10,4,3,'#f0a030'); P(g,0,11,2,1,'#ffe080'); P(g,0,10,2,1,'#ff6a2a');
+  return c; }
+/* ---------- HALLUCINATION SPRITES ---------- */
+function bakeEyeball(){ const [c,g]=bCanvas(16,16);
+  g.fillStyle='#f5ecd8'; g.beginPath(); g.arc(8,8,7,0,7); g.fill();
+  g.fillStyle='#c04a3a'; P(g,1,7,3,1,'#c04a3a'); P(g,12,9,3,1,'#c04a3a'); P(g,2,10,2,1,'#c04a3a'); // veins
+  g.fillStyle='#4a7ab0'; g.beginPath(); g.arc(8,8,4,0,7); g.fill();
+  g.fillStyle='#1a1a22'; g.beginPath(); g.arc(8,8,2,0,7); g.fill();
+  P(g,6,5,2,2,'#ffffff'); // glint
+  g.strokeStyle='#2b1e16'; g.lineWidth=1; g.beginPath(); g.arc(8,8,7,0,7); g.stroke();
+  return c; }
+function bakeGhostSpool(){ const [c,g]=bCanvas(30,30);
+  g.globalAlpha=0.75;
+  P(g,3,3,24,24,'#c050e0'); P(g,5,5,20,20,'#d878f0'); P(g,11,11,8,8,'#8a2aa0'); P(g,13,13,4,4,'#2b1e16');
+  P(g,6,6,6,3,'#ffffff88'); P(g,3,3,24,2,'#e8a0ff'); P(g,3,25,24,2,'#a038c0');
+  g.globalAlpha=1;
+  g.strokeStyle='#ff8aff'; g.strokeRect(2,2,26,26);
+  return c; }
+function bakeCrater(){ const [c,g]=bCanvas(52,26);
+  g.fillStyle='rgba(30,20,12,.55)'; g.beginPath(); g.ellipse(26,13,25,11,0,0,7); g.fill();
+  g.fillStyle='rgba(15,10,6,.7)'; g.beginPath(); g.ellipse(26,13,16,7,0,0,7); g.fill();
+  g.fillStyle='rgba(60,35,18,.6)'; g.beginPath(); g.ellipse(26,12,9,4,0,0,7); g.fill();
+  for(let i=0;i<8;i++){ const a=i/8*6.28; P(g, 26+Math.cos(a)*20|0, 13+Math.sin(a)*9|0, 3,2,'rgba(20,12,8,.5)'); }
+  return c; }
+function bakeMirageCoin(){ const [c,g]=bCanvas(20,20);
+  P(g,4,2,12,16,'#8a2aa0'); P(g,2,4,16,12,'#8a2aa0'); P(g,4,3,12,14,'#c050e0'); P(g,6,5,8,10,'#e088f8');
+  P(g,9,7,2,6,'#8a2aa0'); P(g,7,9,6,2,'#8a2aa0');
+  P(g,3,6,2,2,'#ff8aff'); P(g,15,12,2,2,'#ff8aff'); // glitch pixels
+  return c; }
 /* ---------- PORTRAITS (28x28) ---------- */
 // mood: 0 happy, 1 neutral, 2 annoyed. Returns a canvas — ALWAYS cache the
 // result and blit into a persistent canvas so live canvases are never blanked.
@@ -614,6 +733,9 @@ function bakeAll(){
   SPR.worker=[bakeWorker(PAL.cyan,0),bakeWorker(PAL.cyan,1),bakeWorker(PAL.orange,0),bakeWorker(PAL.orange,1),
               bakeWorker(PAL.mag,0),bakeWorker(PAL.mag,1)];
   SPR.coin=bakeCoin(); SPR.minicrate=bakeMiniCrate();
+  SPR.wallNE=bakeWallSeg(1); SPR.wallNW=bakeWallSeg(-1);
+  SPR.jet=bakeJet(); SPR.eyeball=bakeEyeball(); SPR.ghostspool=bakeGhostSpool();
+  SPR.crater=bakeCrater(); SPR.mirage=bakeMirageCoin();
 }
 const SUPPLIERS = [
   { id:'wei', name:'Wei Lin', fac:'Shenzhen SunSpool', spec:'PLA', trust:1, pat:55,
@@ -692,20 +814,39 @@ const S = {
   hag:{ sup:null, fil:'PLA', qty:50, freight:'sea', price:0, ask:0, patience:55, trust:1, offers:0, log:'', closed:false },
   iHag:{ buyer:null, offer:0, patience:50, chai:false, log:'' },
   totalEarned:0,
+  // ---- Pass 3: Reality Grip & Meds ----
+  grip:82, pills:3, drowsy:0, medsFlash:0, whisperT:0, whisper:'',
+  // ---- Pass 3: Lockheed threat & NASA father-in-law ----
+  threat:18, cloakDays:0, favor:1, teaDay:-9,
+  airstrike:null, craters:[],
+  // ---- Pass 3: objectives ----
+  quests:{ ship:false, meds:false, deal:false, nasa:false, build:false, bonus:false },
 };
 function maxBuildings(){ const hq=S.buildings.find(b=>b.t==='hq'); return 5 + (hq?hq.lv:1)*2; }
 function rawCap(){ const wh=S.buildings.filter(b=>b.t==='wh').reduce((a,b)=>a+b.lv,0); return 200 + wh*250; }
 function prodCap(){ return 60 + S.buildings.filter(b=>b.t==='wh').reduce((a,b)=>a+b.lv,0)*40; }
 function rank(){ let r=RANKS[0][1]; for(const [t,n] of RANKS) if(S.totalEarned>=t) r=n; return r; }
 
-function addB(t,gx,gy,lv,recipe){ const b={ id:S.nextId++, t, gx, gy, lv:lv||1, recipe:recipe||null, prog:0, cool:0 };
+function addB(t,gx,gy,lv,recipe){ const b={ id:S.nextId++, t, gx, gy, lv:lv||1, recipe:recipe||null, prog:0, cool:0, damaged:false };
   S.buildings.push(b); return b; }
+function questDone(k){ if(S.quests[k]) return; S.quests[k]=true; refreshQuests();
+  if(!S.quests.bonus && S.quests.ship&&S.quests.meds&&S.quests.deal&&S.quests.nasa&&S.quests.build){
+    S.quests.bonus=true; S.cash+=500; S.totalEarned+=500;
+    toast('🎓 TYCOON GRADUATION! +$500 bonus!'); log('🎓 All objectives complete — $500 Graduation Bonus!');
+    $('qFoot').textContent='🎓 GRADUATED! +$500 bonus earned!';
+  } }
+function refreshQuests(){
+  const map=[['ship','q0'],['meds','q1'],['deal','q2'],['nasa','q3'],['build','q4']];
+  for(const [k,id] of map){ const el=$(id); if(!el) continue;
+    el.classList.toggle('done',!!S.quests[k]);
+    el.textContent=(S.quests[k]?'✅ ':'☐ ')+el.textContent.replace(/^(✅ |☐ )/,''); }
+}
 function starterCompound(){
   addB('hq',5,4,1); addB('wh',8,3,1); addB('pf',3,7,1,'phone'); addB('pw',8,7,1);
-  // decor
-  S.decor=[ {t:'palm',gx:0,gy:0},{t:'palm',gx:10,gy:1},{t:'palm',gx:1,gy:9},{t:'palm',gx:9,gy:0},
-            {t:'crate',gx:7,gy:5},{t:'crate',gx:7,gy:6},{t:'crate',gx:9,gy:5},
-            {t:'lamp',gx:4,gy:2},{t:'lamp',gx:7,gy:2},{t:'lamp',gx:2,gy:6},
+  // decor (spaced cleanly away from walls & roofs)
+  S.decor=[ {t:'palm',gx:10,gy:1},{t:'palm',gx:1,gy:9},{t:'palm',gx:9,gy:0},
+            {t:'crate',gx:7,gy:5},{t:'crate',gx:9,gy:5},
+            {t:'lamp',gx:4,gy:5},{t:'lamp',gx:8,gy:5},{t:'lamp',gx:1,gy:7},
             {t:'potpalm',gx:4,gy:6},{t:'potpalm',gx:9,gy:2},{t:'potpalm',gx:6,gy:8} ];
   genBuyers(); genBuyers();
 }
@@ -726,6 +867,7 @@ function placeBuilding(t,gx,gy){
   if(!tileFree(gx,gy)) return false;
   S.cash-=BTYPES[t].cost;
   const b=addB(t,gx,gy,1, t==='pf'?'phone':null);
+  questDone('build');
   popup(bx(gx,gy),by(gx,gy)-30,'-$'+BTYPES[t].cost,'#ff9a8a');
   log(`🏗 Built ${BTYPES[t].name} at (${gx},${gy})`);
   return b;
@@ -733,7 +875,8 @@ function placeBuilding(t,gx,gy){
 function upgradeB(b){ const c=BTYPES[b.t].up[b.lv]; if(b.lv>=3) return;
   if(S.cash<c){ toast('⚠️ Need $'+c+' to upgrade'); return; }
   S.cash-=c; b.lv++; popup(bx(b.gx,b.gy),by(b.gx,b.gy)-40,'★ LEVEL UP!','#ffd76e');
-  log(`★ ${BTYPES[b.t].name} upgraded to Lv${b.lv}!`); }
+  log(`★ ${BTYPES[b.t].name} upgraded to Lv${b.lv}!`);
+  if(b.t==='hq') questDone('build'); }
 function demolishB(b){ if(b.t==='hq'){ toast('⚠️ Cannot demolish your HQ!'); return; }
   S.cash+=Math.floor(BTYPES[b.t].cost*0.5); S.buildings=S.buildings.filter(x=>x!==b);
   log(`🧨 Demolished ${BTYPES[b.t].name} (+$${Math.floor(BTYPES[b.t].cost*0.5)} salvage)`); }
@@ -744,9 +887,27 @@ function tick(dt){
   if(S.speed===0) return;
   S.dayT += dt*S.speed;
   if(S.dayT>=DAY_LEN){ S.dayT=0; newDay(); }
+  // reality grip drift (paused while modals open or paused)
+  if(!S.activeModal){
+    let gRate=1.6;
+    if(S.evPower>1||S.evGrid<1) gRate*=1.4;
+    if(S.airstrike) gRate*=1.6;
+    S.grip=Math.max(0,S.grip-gRate*dt*S.speed);
+  }
+  if(S.drowsy>0) S.drowsy-=dt;
+  if(S.medsFlash>0) S.medsFlash-=dt;
+  // whisper tickers + mirage collectibles in tier 2
+  if(S.grip<70 && Math.random()<dt*0.06){
+    spawnCollectible(isoX(2+Math.random()*8), isoY(2+Math.random()*8)-20, 'mirage', 0); }
+  if(S.grip<70){ S.whisperT-=dt;
+    if(S.whisperT<=0){ S.whisperT=7+Math.random()*6;
+      S.whisper=['👁️ The spools in the warehouse are whispering...','🌀 Did the Tigris just flow uphill?',
+        '👁️ Your shadow has one more arm than you...','🌀 The sun is buffering at 99%...'][Math.floor(Math.random()*4)];
+      ticker(S.whisper); } }
   // production
-  const pEff = Math.min(1, (S.powerCap*S.evGrid) / Math.max(1,S.powerUsed));
+  const pEff = Math.min(1, (S.powerCap*S.evGrid) / Math.max(1,S.powerUsed)) * (S.drowsy>0?0.75:1);
   for(const b of S.buildings){
+    if(b.damaged) continue;
     if(b.t==='pf' && b.recipe){
       const r=RECIPES[b.recipe];
       const canIn=Object.entries(r.in).every(([k,v])=>S.raw[k]>=v);
@@ -804,6 +965,18 @@ function tick(dt){
   for(const t of S.trucks) t.x+=dt*t.v;
   S.trucks=S.trucks.filter(t=>t.x<1.2);
   if(S.barge){ S.barge.x+=dt*0.06; if(S.barge.x>1.3) S.barge=null; }
+  // airstrike timeline
+  if(S.airstrike){ const a=S.airstrike; a.t+=dt;
+    if(a.phase==='incoming' && a.t>=3.5){ a.phase='impact'; a.t=0; a.shake=0.5;
+      if(a.target){ S.craters.push({gx:a.target.gx,gy:a.target.gy});
+        if(S.craters.length>6) S.craters.shift();
+        const b=S.buildings.find(x=>x.gx===a.target.gx&&x.gy===a.target.gy);
+        if(b && b.t!=='hq'){ b.damaged=true; log('🔥 '+BTYPES[b.t].name+' damaged by Lockheed strike! Repair in inspector ($250).');
+          toast('🔥 Building damaged! Click it to repair.'); }
+        else log('🛡️ HQ Bunker held! The strike cratered the courtyard.');
+      } }
+    else if(a.phase==='impact' && a.t>=2.0){ S.airstrike=null; }
+  }
 }
 function newDay(){
   S.day++;
@@ -824,7 +997,77 @@ function newDay(){
   else if(S.day%3===1) S.event=null;
   // power dip flavor
   if(Math.random()<0.15){ popup(bx(5,4),by(5,4)-60,'⚡ GRID DIP!','#ffe080'); }
+  // ---- Lockheed threat buildup (thermal signature) ----
+  if(S.cloakDays>0){ S.cloakDays--;
+    if(S.cloakDays===0) log('🛰️ NASA satellite cloak expired — Lockheed can see you again!'); }
+  else { const pfN=S.buildings.filter(b=>b.t==='pf').length, pwN=S.buildings.filter(b=>b.t==='pw').length;
+    const climb=5+pfN*3+pwN*1.5+S.buildings.length*0.5;
+    S.threat=Math.min(100,S.threat+climb);
+    if(S.threat>=90){ startAirstrike('guaranteed'); }
+    else if(S.threat>=35){ const chance=Math.min(0.5,(S.threat-30)/100);
+      if(Math.random()<chance) startAirstrike(); } }
   refreshBadges();
+}
+/* ---------- MEDS & REALITY GRIP ---------- */
+function takeMeds(){
+  if(S.pills<=0){ S.cash-=45; S.pills+=3; toast('💊 Emergency pill pack purchased (-$45, +3 pills)'); }
+  S.pills--;
+  const over = S.grip>85;
+  S.grip=Math.min(100,S.grip+45);
+  S.medsFlash=0.8;
+  if(over){ S.drowsy=12; toast('😵 Too many meds! Feeling drowsy (print speed -25% for 12s)'); }
+  else toast('💊 Meds taken — Baghdad sharpens back into focus.');
+  log('💊 Meds taken — Baghdad sharpens back into focus.'+(over?' (a bit drowsy...)':''));
+  questDone('meds'); refreshBadges();
+}
+/* ---------- LOCKHEED AIRSTRIKE ---------- */
+function startAirstrike(reason){
+  if(S.airstrike || S.cloakDays>0) return;
+  const targets=S.buildings.filter(b=>b.t!=='hq');
+  let tgt;
+  if(targets.length) tgt=targets[Math.floor(Math.random()*targets.length)];
+  else tgt={gx:5,gy:6};
+  S.airstrike={ phase:'incoming', t:0, target:tgt, shake:0 };
+  toast('🚨 LOCKHEED MARTIN F-35 THERMAL LOCK — BRACE FOR IMPACT!');
+  log('🚨 Lockheed Martin F-35 inbound! Thermal lock on ('+tgt.gx+','+tgt.gy+').');
+  S.threat=Math.max(0,S.threat-15); // cooldown so strikes never chain
+  refreshBadges();
+}
+function repairB(b){ const c=250;
+  if(S.cash<c){ toast('⚠️ Need $'+c+' to repair'); return; }
+  S.cash-=c; b.damaged=false;
+  popup(bx(b.gx,b.gy),by(b.gx,b.gy)-40,'🔧 REPAIRED!','#8df08d');
+  log(`🔧 ${BTYPES[b.t].name} repaired (-$${c}).`);
+  if(S.selBuilding===b) openInspector(b); }
+/* ---------- NASA FATHER-IN-LAW ---------- */
+const FATHER = { bg:'#1c3260', bg2:'#16294e', skin:'#d8b088', skinD:'#b89068', hair:'#9a9aa2',
+  cloth:'#2a4a8a', collar:'#f5ecd8', mustache:true, glasses:true, beard:false };
+function nasaQuote(){
+  if(S.cloakDays>0) return `"Cloak is up, habibi! My JPL boys are blinding Lockheed's thermal feeds for ${S.cloakDays} more day(s). You're a weather station now!"`;
+  if(S.threat>=70) return `"ABADAH! Lockheed's satellites think your Print Farm is a missile silo AGAIN, habibi! Bring baklava!"`;
+  if(S.threat>=35) return `"The thermal signature is getting spicy... my colleagues at Lockheed keep flagging your compound. We should talk."`;
+  return `"All quiet in Babylon, habibi. Lockheed thinks you're just printing phone stands. Keep it that way — and pass the tea."`;
+}
+function nasaVisit(kind){
+  if(kind==='tea'){
+    if(S.day-S.teaDay<2){ toast('⏳ Dr. Samir is busy — tea again in '+(2-(S.day-S.teaDay))+' day(s)'); return; }
+    S.teaDay=S.day; S.favor=Math.min(5,S.favor+1);
+    S.threat=Math.max(0,S.threat-18); S.grip=Math.min(100,S.grip+12);
+    log('☕ Apollo stories with Dr. Samir. Threat -18%, Grip +12%, Favor +1★');
+  } else if(kind==='baklava'){
+    if(S.cash<120){ toast('⚠️ Baklava costs $120!'); return; }
+    S.cash-=120; S.favor=Math.min(5,S.favor+0.5);
+    S.threat=Math.max(0,S.threat-38);
+    log('🍰 Pistachio baklava delivered! Dr. Samir reclassified your compound as a "NASA Desert Weather Calibration Station" (-38% threat)');
+    toast('🍰 "NASA Desert Weather Calibration Station" — Lockheed backs off!');
+  } else if(kind==='spoof'){
+    if(S.favor<2){ toast('⚠️ Dr. Samir needs 2★+ Favor first — start with tea!'); return; }
+    if(S.cash<260){ toast('⚠️ Spoof op costs $260!'); return; }
+    S.cash-=260; S.threat=0; S.cloakDays=3;
+    log('🛰️ NASA Thermal Spoof executed! 🛡️ 3-day No-Fly Cloak active — Lockheed is blind!');
+    toast('🛡️ NASA CLOAK ACTIVE — 3 days of airstrikes blocked!');
+  }
+  questDone('nasa'); renderNasa(); refreshBadges();
 }
 function genBuyers(){
   const pool=BUYER_DEFS.filter(d=>!S.buyers.some(b=>b.def.id===d.id));
@@ -894,6 +1137,7 @@ function commitDeal(){
   log(`🇨🇳 Deal closed: ${h.qty}kg ${h.fil} from ${h.sup.name} for $${cost} (${h.freight}, ${days+customs}d)`);
   toast(`🚢 Shipment ordered! ${h.qty}kg ${h.fil} → Umm Qasr`);
   h.closed=true; h.log=`✅ WIRED $${cost}! Shipment en route. Trust ${h.trust}★`;
+  questDone('ship');
   refreshBadges(); renderChina();
 }
 function arriveShipment(sh){
@@ -941,6 +1185,7 @@ function iTactic(kind){
     spawnCollectible(bx(5,4),by(5,4)-25,'coin',h.offer);
     log(`🤝 Sold ${d.type==='raw'?b.qty+'kg '+d.want:b.qty+'× '+d.want} to ${d.name} for $${h.offer} (${(h.offer*S.iqdRate).toLocaleString()} IQD)`);
     toast(`💵 +$${h.offer} from ${d.name}! Reputation up!`);
+    questDone('deal');
     h.buyer=null; h.log='';
     refreshBadges(); renderIraq(); return;
   }
@@ -991,7 +1236,8 @@ function workerPath(){
   const targets = farms.length?farms:sqs;
   if(!targets.length) return [[wh.gx,wh.gy],[wh.gx+1,wh.gy]];
   const t=targets[Math.floor(Math.random()*targets.length)];
-  return [[wh.gx,wh.gy],[5,5],[t.gx,t.gy]];
+  // route along tile edges & courtyard doorway — never through HQ/warehouse walls
+  return [[wh.gx,wh.gy+1],[5,6],[t.gx,t.gy+1]];
 }
 function updateWorkers(dt){
   for(const w of S.workers){
@@ -1021,10 +1267,19 @@ function draw(time){
   if(!W||!H) return;
   ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.imageSmoothingEnabled=false;
-  // sun-drenched sky gradient behind everything
+  // screen shake during airstrike impact
+  let shx=0, shy=0;
+  if(S.airstrike){ if(S.airstrike.phase==='impact') shx=(Math.random()-0.5)*7;
+    else shx=Math.sin(time*40)*1.2; shy=shx*0.5; }
+  ctx.translate(shx,shy);
+  /* ===== LAYER 1: SKY + PARALLAX DESERT + GROUND TILES ===== */
+  const tier = S.grip<40?2 : S.grip<70?1 : 0;
+  // sun-drenched sky gradient behind everything (tinted by reality tier)
   const sky=ctx.createLinearGradient(0,0,0,H);
-  sky.addColorStop(0,'#f5dfa8'); sky.addColorStop(0.5,'#e8c98a'); sky.addColorStop(1,'#d8b478');
-  ctx.fillStyle=sky; ctx.fillRect(0,0,W,H);
+  if(tier===2){ sky.addColorStop(0,'#3a1050'); sky.addColorStop(0.5,'#6a1a70'); sky.addColorStop(1,'#4a1660'); }
+  else if(tier===1){ sky.addColorStop(0,'#f0d2b0'); sky.addColorStop(0.5,'#e8c0a8'); sky.addColorStop(1,'#d8b490'); }
+  else { sky.addColorStop(0,'#f5dfa8'); sky.addColorStop(0.5,'#e8c98a'); sky.addColorStop(1,'#d8b478'); }
+  ctx.fillStyle=sky; ctx.fillRect(-10,-10,W+20,H+20);
   // distant dunes
   ctx.fillStyle='#d0a860';
   ctx.beginPath(); ctx.moveTo(0,H*0.30);
@@ -1046,7 +1301,7 @@ function draw(time){
   ctx.translate(W/2,H/2); ctx.scale(cam.z,cam.z); ctx.translate(-cam.x,-cam.y);
 
   const wf=Math.floor(time*3)%4;
-  // ---- ground pass ----
+  // ---- LAYER 1: ground tiles ----
   for(let gy=0;gy<GRID;gy++) for(let gx=0;gx<GRID;gx++){
     const x=isoX(gx,gy)-TW/2, y=isoY(gx,gy);
     let spr;
@@ -1055,55 +1310,70 @@ function draw(time){
     else if(isPaver(gx,gy)) spr=SPR.paver;
     else spr=SPR.ground[(gx*7+gy*13)%3];
     ctx.drawImage(spr,x,y);
-    // compound border walls on top row & right edge (non-water)
-    if(gy===0){ P2(gx,gy); }
   }
-  // continuous compound walls: top edge + right edge (with gate gap on top)
-  for(let gx=0;gx<GRID;gx++){ if(gx===5||gx===6) continue; // gate gap
-    const x=isoX(gx,0)-TW/2, y=isoY(gx,0);
-    ctx.drawImage(SPR.wall, x+16, y-14);
+  // ---- LAYER 2: ground overlays + ALL ground shadows (before any vertical object) ----
+  if(S.selBuilding){ ctx.strokeStyle='#ffd76e'; ctx.lineWidth=2; isoOutline(S.selBuilding.gx,S.selBuilding.gy); }
+  if(hover.gx>=0 && hover.gy>=0 && hover.gx<GRID && hover.gy<GRID){
+    ctx.strokeStyle='rgba(255,215,110,.7)'; ctx.lineWidth=2; isoOutline(hover.gx,hover.gy);
   }
-  for(let gy=1;gy<GRID;gy++){
-    const x=isoX(GRID-1,gy)-TW/2, y=isoY(GRID-1,gy);
-    ctx.drawImage(SPR.wall, x+16, y-14);
-  }
-  // gate arch at gap
-  { const gx=5, x=isoX(gx,0)-TW/2+TW/2, y=isoY(gx,0);
-    ctx.drawImage(SPR.gate, x-TW/2+8, y-38); }
-
-  // ---- hover highlight / ghost ----
+  // scorch craters (flat decals on ground)
+  for(const cr of S.craters) ctx.drawImage(SPR.crater, isoX(cr.gx,cr.gy)-26, isoY(cr.gx,cr.gy)+TH/2-13);
+  // building shadows (tightly grounded directly under each building wall base)
+  ctx.fillStyle='rgba(43,30,22,.30)';
+  for(const b of S.buildings){ ctx.beginPath();
+    ctx.ellipse(isoX(b.gx,b.gy)-4, isoY(b.gx,b.gy)+TH/2+2, 44, 10, 0, 0, 7); ctx.fill(); }
+  // decor shadows
+  if(S.decor) for(const d of S.decor){
+    const rx=d.t==='palm'?14 : d.t==='crate'?14 : d.t==='potpalm'?12 : 8;
+    const ry=d.t==='lamp'?3 : 5;
+    ctx.beginPath(); ctx.ellipse(isoX(d.gx,d.gy), isoY(d.gx,d.gy)+TH/2, rx, ry, 0, 0, 7); ctx.fill(); }
+  // worker shadows
+  ctx.fillStyle='rgba(43,30,22,.25)';
+  for(const w of S.workers){ const p=workerPos(w); if(!p) continue;
+    ctx.beginPath(); ctx.ellipse(p.x, p.y+2, 8, 3, 0, 0, 7); ctx.fill(); }
+  // truck / barge shadows
+  for(const t of S.trucks){ const gx=t.x*(GRID-5);
+    ctx.beginPath(); ctx.ellipse(isoX(gx,GRID-1), isoY(gx,GRID-1)+TH/2, 30, 8, 0, 0, 7); ctx.fill(); }
+  if(S.barge){ const gx=GRID-4+S.barge.x*3;
+    ctx.beginPath(); ctx.ellipse(isoX(gx,GRID-1), isoY(gx,GRID-1)+TH/2+4, 40, 9, 0, 0, 7); ctx.fill(); }
+  // placement ghost outline
   if(hover.gx>=0 && !S.selBuilding && S.selBuild){
     const ok=tileFree(hover.gx,hover.gy)&&S.cash>=BTYPES[S.selBuild].cost;
-    ctx.globalAlpha=0.45;
-    ctx.drawImage(ok?SPR[BTYPES[S.selBuild].spr][1]:SPR.ground[0], isoX(hover.gx,hover.gy)-TW/2, isoY(hover.gx,hover.gy)-(ok?0:0));
-    ctx.globalAlpha=1;
-    ctx.strokeStyle=ok?'#8df08d':'#ff6a5a'; ctx.lineWidth=2;
-    isoOutline(hover.gx,hover.gy);
-  } else if(hover.gx>=0 && hover.gy>=0 && hover.gy<GRID && hover.gx<GRID){
-    ctx.strokeStyle='rgba(255,215,110,.7)'; ctx.lineWidth=2;
-    isoOutline(hover.gx,hover.gy);
+    ctx.strokeStyle=ok?'#8df08d':'#ff6a5a'; ctx.lineWidth=2; isoOutline(hover.gx,hover.gy);
   }
 
-  // ---- depth-sorted entity pass (painter's order gx+gy) ----
+  /* ===== LAYER 3: DEPTH-SORTED VERTICAL ENTITIES (gx+gy) ===== */
+  const B_OFF = { hq:16, wh:10, pf:10, ex:10, sq:20, pw:16, tb:8 };
+  const B_ROOF = { hq:16, wh:32, pf:28, ex:14, sq:10, pw:20, tb:30 };
   const ents=[];
+  // back perimeter walls (NE row gy=0 with gate gap, NW column gx=0) — never on water
+  for(let gx=0;gx<GRID;gx++){ if(!isWater(gx,0)) ents.push({d:gx+0.02,k:'wne',gx,gy:0}); }
+  for(let gy=1;gy<GRID;gy++){ if(!isWater(0,gy)) ents.push({d:0+gy+0.02,k:'wnw',gx:0,gy}); }
+  ents.push({ d:5.5+0.05, k:'gate' });
   for(const b of S.buildings) ents.push({ d:b.gx+b.gy, k:'b', o:b });
   if(S.decor) for(const d of S.decor) ents.push({ d:d.gx+d.gy, k:'d', o:d });
-  for(const w of S.workers){ const p=workerPos(w); if(p) ents.push({ d:(p.x/(TW/2)+p.y/(TH/2))/2+(p.y/(TH/2)-p.x/(TW/2))/2+0.5, k:'w', o:w, p }); }
+  for(const w of S.workers){ const p=workerPos(w); if(p){
+    const gx=(p.x/(TW/2)+p.y/(TH/2))/2, gy=(p.y/(TH/2)-p.x/(TW/2))/2;
+    ents.push({ d:gx+gy+0.15, k:'w', o:w, p }); } }
   ents.sort((a,b)=>a.d-b.d);
   for(const e of ents){
-    if(e.k==='b'){
+    if(e.k==='wne'){ ctx.drawImage(SPR.wallNE, isoX(e.gx,e.gy)-TW/2, isoY(e.gx,e.gy)-20); }
+    else if(e.k==='wnw'){ ctx.drawImage(SPR.wallNW, isoX(e.gx,e.gy), isoY(e.gx,e.gy)-20); }
+    else if(e.k==='gate'){ const x=(isoX(5,0)+isoX(6,0))/2, y=(isoY(5,0)+isoY(6,0))/2+TH/2;
+      ctx.drawImage(SPR.gate, x-24, y-46); }
+    else if(e.k==='b'){
       const b=e.o, spr=SPR[BTYPES[b.t].spr][b.lv];
       const x=isoX(b.gx,b.gy), y=isoY(b.gx,b.gy)+TH/2;
-      ctx.drawImage(spr, x-spr.width/2, y-spr.height+6);
+      const topY=y-spr.height+(B_OFF[b.t]||10)+2;
+      ctx.drawImage(spr, x-spr.width/2, topY);
       // blinking printer LEDs on print farms
-      if(b.t==='pf'&&Math.sin(time*6+b.id)>0){ ctx.fillStyle='#8df08d'; ctx.fillRect(x-14,y-52,3,3); }
-      // recipe progress bar
-      if(b.t==='pf'&&b.recipe){ const r=RECIPES[b.recipe];
-        ctx.fillStyle='#1a120c'; ctx.fillRect(x-16,y-58,32,5);
-        ctx.fillStyle='#39d3f0'; ctx.fillRect(x-15,y-57,30*Math.min(1,b.prog/r.ticks),3); }
-      if(b.t==='ex'){ ctx.fillStyle='#1a120c'; ctx.fillRect(x-16,y-58,32,5);
-        ctx.fillStyle='#f0a030'; ctx.fillRect(x-15,y-57,30*Math.min(1,b.prog/10),3); }
-      if(S.selBuilding===b){ ctx.strokeStyle='#ffd76e'; ctx.lineWidth=2; isoOutline(b.gx,b.gy); }
+      if(b.t==='pf'&&Math.sin(time*6+b.id)>0){ ctx.fillStyle='#8df08d'; ctx.fillRect(x-14,topY+56,3,3); }
+      // flickering fire + smoke on damaged buildings
+      if(b.damaged){ const f=Math.floor(time*10)%2;
+        const fy=topY+(B_ROOF[b.t]||16);
+        ctx.fillStyle=f?'#f0a030':'#ff6a2a'; ctx.fillRect(x-4,fy,8,6);
+        ctx.fillStyle=f?'#ffd76e':'#f0a030'; ctx.fillRect(x-2,fy-4,4,5);
+        ctx.fillStyle='rgba(60,50,45,.6)'; ctx.fillRect(x+2,fy-10-(f?3:0),5,5); }
     } else if(e.k==='d'){
       const d=e.o; const x=isoX(d.gx,d.gy), y=isoY(d.gx,d.gy)+TH/2;
       if(d.t==='palm'){ const f=Math.floor(time*1.5+d.gx)%2; ctx.drawImage(SPR.palm[f], x-36, y-101); }
@@ -1115,27 +1385,60 @@ function draw(time){
       ctx.drawImage(SPR.worker[w.kind*2+f], p.x-10, p.y-24);
     }
   }
-  // ---- trucks on road ----
+  // ---- placement ghost (anchored EXACTLY like a real placed building) ----
+  if(hover.gx>=0 && hover.gy>=0 && hover.gx<GRID && hover.gy<GRID && !S.selBuilding && S.selBuild){
+    const ok=tileFree(hover.gx,hover.gy)&&S.cash>=BTYPES[S.selBuild].cost;
+    const spr=SPR[BTYPES[S.selBuild].spr][1];
+    const x=isoX(hover.gx,hover.gy), y=isoY(hover.gx,hover.gy)+TH/2;
+    ctx.globalAlpha=0.5; ctx.drawImage(spr, x-spr.width/2, y-spr.height+(B_OFF[S.selBuild]||10)+2); ctx.globalAlpha=1;
+  }
+
+  /* ===== LAYER 4: VEHICLES, COLLECTIBLES, BUILDING OVERLAYS ===== */
   const tf=Math.floor(time*6)%2;
   for(const t of S.trucks){
     const gx=t.x*(GRID-5), x=isoX(gx,GRID-1), y=isoY(gx,GRID-1)+TH/2;
     ctx.drawImage(SPR.truck[tf], x-32, y-34);
   }
-  // ---- barge on canal ----
   if(S.barge){
     const bf=Math.floor(time*3)%2;
     const gx=GRID-4+S.barge.x*3, x=isoX(gx,GRID-1), y=isoY(gx,GRID-1)+TH/2;
     ctx.drawImage(SPR.barge[bf], x-44, y-30+Math.sin(time*2)*2);
   }
-  // ---- collectibles ----
+  // collectibles (incl. tier-2 mirage coins)
   for(const c of S.collectibles){
     const bob=Math.sin(time*4+c.x)*3;
-    const spr=c.kind==='coin'?SPR.coin:SPR.minicrate;
+    const spr=c.kind==='mirage'?SPR.mirage : c.kind==='coin'?SPR.coin : SPR.minicrate;
     ctx.drawImage(spr, c.x-10, c.y-10+bob);
     ctx.globalAlpha=0.5+Math.sin(time*6)*0.3;
-    ctx.strokeStyle='#ffd76e'; ctx.strokeRect(c.x-12,c.y-12+bob,24,24); ctx.globalAlpha=1;
+    ctx.strokeStyle=c.kind==='mirage'?'#ff8aff':'#ffd76e';
+    ctx.strokeRect(c.x-12,c.y-12+bob,24,24); ctx.globalAlpha=1;
   }
-  // ---- popups ----
+  // building progress bars + status pills ABOVE rooflines (foreground pass)
+  ctx.textAlign='center';
+  for(const b of S.buildings){
+    const x=isoX(b.gx,b.gy), spr=SPR[BTYPES[b.t].spr][b.lv];
+    const roofY=isoY(b.gx,b.gy)+TH/2-spr.height+(B_OFF[b.t]||10)+2+(B_ROOF[b.t]||16);
+    let pill=null, bar=null;
+    if(b.damaged) pill={txt:'🔥 DAMAGED — CLICK TO REPAIR',col:'#ff6a5a'};
+    else if(b.t==='pf'&&b.recipe){ const r=RECIPES[b.recipe];
+      const canIn=Object.entries(r.in).every(([k,v])=>S.raw[k]>=v);
+      if(!canIn) pill={txt:'NO '+Object.keys(r.in)[0],col:'#ffd76e'};
+      else bar={p:Math.min(1,b.prog/r.ticks),col:'#39d3f0'}; }
+    else if(b.t==='ex'){
+      if(S.scrap<=0) pill={txt:'NO SCRAP',col:'#ffd76e'};
+      else bar={p:Math.min(1,b.prog/10),col:'#f0a030'}; }
+    if(!pill && S.powerUsed>S.powerCap*S.evGrid && (b.t==='pf'||b.t==='ex'||b.t==='tb'))
+      pill={txt:'⚡ LOW PWR',col:'#ffd76e'};
+    if(bar){ ctx.fillStyle='#1a120c'; ctx.fillRect(x-17,roofY-8,34,6);
+      ctx.fillStyle=bar.col; ctx.fillRect(x-16,roofY-7,32*bar.p,4); }
+    if(pill){ ctx.font='bold 10px "Segoe UI",Arial';
+      const w=ctx.measureText(pill.txt).width+10;
+      ctx.fillStyle='rgba(20,13,8,.85)'; ctx.fillRect(x-w/2,roofY-(bar?22:14),w,13);
+      ctx.strokeStyle=pill.col; ctx.lineWidth=1; ctx.strokeRect(x-w/2,roofY-(bar?22:14),w,13);
+      ctx.fillStyle=pill.col; ctx.fillText(pill.txt,x,roofY-(bar?12:4)); }
+  }
+
+  /* ===== LAYER 5: POPUPS, AIRSTRIKE FX, HALLUCINATIONS ===== */
   ctx.textAlign='center'; ctx.font='bold 13px "Segoe UI",Arial';
   for(const p of S.popups){
     const a=1-p.t/1.6;
@@ -1144,10 +1447,82 @@ function draw(time){
     ctx.fillStyle=p.col; ctx.fillText(p.txt, p.x, p.y-p.t*24);
     ctx.globalAlpha=1;
   }
-  ctx.restore();
-  // heat shimmer vignette
-  ctx.fillStyle='rgba(255,200,80,'+(0.04+Math.sin(time)*0.015)+')';
+  // ---- airstrike jet + reticle ----
+  if(S.airstrike){ const a=S.airstrike;
+    if(a.target){ const tx=isoX(a.target.gx,a.target.gy), ty=isoY(a.target.gx,a.target.gy)+TH/2;
+      if(a.phase==='incoming'){
+        const pulse=1+Math.sin(time*8)*0.2;
+        ctx.strokeStyle='#ff4a3a'; ctx.lineWidth=2;
+        ctx.beginPath(); ctx.ellipse(tx,ty,30*pulse,14*pulse,0,0,7); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(tx-38*pulse,ty); ctx.lineTo(tx+38*pulse,ty);
+        ctx.moveTo(tx,ty-18*pulse); ctx.lineTo(tx,ty+18*pulse); ctx.stroke();
+        // jet screams diagonally across the sky (clearly visible across the compound)
+        const jt=Math.min(1, a.t/3.5);
+        const jx=tx-260+jt*520, jy=ty-175+jt*190;
+        // jet ground shadow first
+        ctx.fillStyle='rgba(20,12,8,.28)'; ctx.beginPath();
+        ctx.ellipse(jx+24,jy+92,34,9,0.28,0,7); ctx.fill();
+        // contrail + F-35 stealth jet sprite (scaled 1.5x for crisp silhouette)
+        ctx.strokeStyle='rgba(255,245,220,.45)'; ctx.lineWidth=3;
+        ctx.beginPath(); ctx.moveTo(jx-65,jy-24); ctx.lineTo(jx-18,jy-6); ctx.stroke();
+        ctx.save(); ctx.translate(jx,jy); ctx.rotate(0.35);
+        ctx.drawImage(SPR.jet,-42,-18,84,36); ctx.restore();
+      } else {
+        // multi-frame pixel explosion
+        const it=a.t/2.0, r=10+it*46;
+        ctx.fillStyle='#ff6a2a'; ctx.beginPath(); ctx.ellipse(tx,ty-6,r,r*0.7,0,0,7); ctx.fill();
+        ctx.fillStyle='#f0a030'; ctx.beginPath(); ctx.ellipse(tx,ty-10,r*0.7,r*0.5,0,0,7); ctx.fill();
+        ctx.fillStyle='#ffe080'; ctx.beginPath(); ctx.ellipse(tx,ty-12,r*0.4,r*0.3,0,0,7); ctx.fill();
+        ctx.fillStyle='rgba(70,60,55,.55)';
+        for(let i=0;i<5;i++) ctx.fillRect(tx-30+i*14, ty-40-it*60-(i%2)*10, 12, 12);
+      } } }
+  ctx.restore(); // world transform
+  /* ===== SCREEN-SPACE OVERLAYS ===== */
+  // heat shimmer vignette (softer in fracture tier)
+  ctx.fillStyle='rgba(255,200,80,'+(tier===2?0.01:0.04+Math.sin(time)*0.015)+')';
   ctx.fillRect(0,0,W,H);
+  // tier 2: faint pastel-magenta CRT scanlines
+  if(tier>=1){ ctx.fillStyle=tier===2?'rgba(255,80,220,.10)':'rgba(255,120,200,.05)';
+    for(let y=0;y<H;y+=4) ctx.fillRect(0,y,W,1); }
+  // tier 3: glitch bars + floating eyeballs + ghost spools + glitch text
+  if(tier===2){
+    for(let i=0;i<3;i++){ const gy2=((time*90+i*260)%(H+40))-20;
+      ctx.fillStyle='rgba(255,80,220,.12)'; ctx.fillRect(0,gy2,W,6);
+      ctx.fillStyle='rgba(120,255,240,.08)'; ctx.fillRect(0,gy2+7,W,2); }
+    for(let i=0;i<5;i++){ const ex=((time*22+i*270)%(W+60))-30, ey=90+((i*137)%(H-200))+Math.sin(time*2+i)*14;
+      ctx.globalAlpha=0.75; ctx.drawImage(SPR.eyeball,ex,ey); ctx.globalAlpha=1; }
+    for(let i=0;i<2;i++){ const sx=W-((time*16+i*420)%(W+120))+ -60, sy=140+i*160+Math.sin(time*1.5+i*2)*20;
+      ctx.globalAlpha=0.6; ctx.drawImage(SPR.ghostspool,sx,sy,60,60); ctx.globalAlpha=1; }
+    ctx.font='bold 15px "Segoe UI",Arial'; ctx.textAlign='center';
+    const words=['TAKE YOUR MEDS','THE PRINTERS KNOW','1000kg FREE PLA??'];
+    for(let i=0;i<3;i++){ const wx=(W*(0.2+i*0.3))+Math.sin(time*1.2+i*2)*30, wy=120+((i*173)%(H-220));
+      ctx.globalAlpha=0.35+Math.sin(time*5+i)*0.25;
+      ctx.fillStyle='#ff4ad8'; ctx.fillText(words[i],wx,wy); ctx.globalAlpha=1; }
+    // phantom shadow-doppelganger worker flicker
+    if(Math.sin(time*3)>0.4){ ctx.globalAlpha=0.3; ctx.fillStyle='#1a0a20';
+      ctx.fillRect(W*0.62,H*0.55,14,26); ctx.globalAlpha=1; }
+  }
+  // phantom hallucinated buyer card (tier 3)
+  if(tier===2 && Math.sin(time*0.9)>-0.2){
+    const px=W*0.66, py=H*0.34;
+    ctx.fillStyle='rgba(30,8,40,.88)'; ctx.fillRect(px,py,190,44);
+    ctx.strokeStyle='#ff4ad8'; ctx.lineWidth=2; ctx.strokeRect(px,py,190,44);
+    ctx.fillStyle='#ff8aff'; ctx.font='bold 12px "Segoe UI",Arial'; ctx.textAlign='center';
+    ctx.fillText('??? THE SHADOW SPOOLS ???',px+95,py+18);
+    ctx.fillStyle='#ffd76e'; ctx.fillText('$999,999 — click!',px+95,py+34);
+    S._phantom={x:px,y:py,w:190,h:44};
+  } else S._phantom=null;
+  // meds cyan flash
+  if(S.medsFlash>0){ ctx.fillStyle='rgba(57,211,240,'+(S.medsFlash*0.45)+')'; ctx.fillRect(0,0,W,H); }
+  // airstrike radar banner
+  if(S.airstrike && S.airstrike.phase==='incoming'){
+    const flash=Math.sin(time*10)>0;
+    ctx.fillStyle=flash?'rgba(160,20,10,.9)':'rgba(90,10,6,.9)';
+    ctx.fillRect(W/2-260,52,520,30);
+    ctx.strokeStyle='#ff6a5a'; ctx.lineWidth=2; ctx.strokeRect(W/2-260,52,520,30);
+    ctx.fillStyle='#ffe9e0'; ctx.font='bold 14px "Segoe UI",Arial'; ctx.textAlign='center';
+    ctx.fillText('🚨 LOCKHEED MARTIN F-35 THERMAL LOCK — BRACE FOR IMPACT! 🚨',W/2,72);
+  }
 }
 function isoOutline(gx,gy){
   const x=isoX(gx,gy), y=isoY(gx,gy);
@@ -1213,11 +1588,19 @@ function clampCam(){
   cam.y=Math.max(-80,Math.min(m+120,cam.y));
 }
 function handleClick(){
+  // phantom hallucination buyer card (tier 3) — glitches away
+  const ph=S._phantom;
+  if(ph && mouse.x>=ph.x && mouse.x<=ph.x+ph.w && mouse.y>=ph.y && mouse.y<=ph.y+ph.h){
+    popup(bx(5,5),by(5,5)-40,'NOT REAL! Take your meds!','#ff4ad8');
+    toast('👁️ The Shadow Spools dissolve... 💊 TAKE YOUR MEDS!');
+    S._phantom=null; return;
+  }
   // collectibles first
   for(const c of S.collectibles){
     const sx=(c.x-cam.x)*cam.z+W/2, sy=(c.y-cam.y)*cam.z+H/2;
     if(Math.abs(mouse.x-sx)<22 && Math.abs(mouse.y-sy)<22){
-      if(c.kind==='coin'&&c.val){ S.cash+=c.val; S.totalEarned+=c.val; popup(c.x,c.y,'+$'+c.val+'!','#ffd76e'); }
+      if(c.kind==='mirage'){ popup(c.x,c.y,'NOT REAL!','#ff4ad8'); }
+      else if(c.kind==='coin'&&c.val){ S.cash+=c.val; S.totalEarned+=c.val; popup(c.x,c.y,'+$'+c.val+'!','#ffd76e'); }
       else { S.scrap+=3; popup(c.x,c.y,'+3 scrap','#39d3f0'); }
       c.t=99; return;
     }
@@ -1248,6 +1631,14 @@ function refreshBadges(){
   $('bdgBuy').textContent=S.buyers.length;
   const n=S.shipments.filter(s=>!s.done).length;
   $('bdgShip').style.display=n?'':'none'; $('bdgShip').textContent=n;
+  $('bdgPills').textContent='×'+S.pills;
+  // in-transit shipment status pill + banner
+  const sh=S.shipments.find(s=>!s.done);
+  const sp=$('shipPill');
+  if(sh){ sp.style.display=''; $('shipV').textContent=`${sh.qty}kg ${sh.fil} · ${Math.round(sh.prog*100)}%`; }
+  else sp.style.display='none';
+  // meds alert pulse in tier 3
+  $('btnMeds').classList.toggle('alert', S.grip<40);
 }
 function refreshHUD(){
   $('cashV').textContent='$'+S.cash.toLocaleString();
@@ -1262,6 +1653,23 @@ function refreshHUD(){
   $('rankV').textContent=rank();
   $('dayV').textContent=S.day;
   $('spotV').textContent=`Spot: PLA $${S.spot['PLA'].toFixed(1)} · PETG $${S.spot.PETG.toFixed(1)} · CF $${S.spot['CF-ABS'].toFixed(1)} | $1=${S.iqdRate} IQD`;
+  // grip pill
+  const g=Math.round(S.grip), gv=$('gripV');
+  gv.textContent=g+'%';
+  gv.className = g>70?'gOK' : g>=40?'gWarn' : 'gBad';
+  $('gripPill').classList.toggle('shake', g<40);
+  // threat pill
+  const tv=$('thrV');
+  if(S.cloakDays>0){ tv.textContent='🛡️ CLOAK '+S.cloakDays+'d'; tv.className='tCloak'; }
+  else { const t=Math.round(S.threat); tv.textContent=t+'%';
+    tv.className = t<35?'tOK' : t<70?'tWarn' : 'tBad'; }
+  // meds alert
+  $('btnMeds').classList.toggle('alert', S.grip<40);
+  $('bdgPills').textContent='×'+S.pills;
+  const sh=S.shipments.find(s=>!s.done);
+  const sp=$('shipPill');
+  if(sh){ sp.style.display=''; $('shipV').textContent=`${sh.qty}kg ${sh.fil} · ${Math.round(sh.prog*100)}%`; }
+  else sp.style.display='none';
 }
 setInterval(refreshHUD,200);
 
@@ -1271,6 +1679,11 @@ document.querySelectorAll('.spd[data-spd]').forEach(b=>{
     document.querySelectorAll('.spd[data-spd]').forEach(x=>x.classList.toggle('on',x===b)); });
 });
 $('sndBtn').addEventListener('click',()=>{ S.muted=!S.muted; $('sndBtn').textContent=S.muted?'🔇':'🔊'; });
+$('btnMeds').addEventListener('click',()=>takeMeds());
+$('btnNasa').addEventListener('click',()=>openModal('nasa'));
+$('guideBtn').addEventListener('click',()=>openModal('guide'));
+$('qMin').addEventListener('click',()=>{ const qb=$('questBox');
+  qb.classList.toggle('min'); $('qMin').textContent=qb.classList.contains('min')?'+':'−'; });
 
 /* ---------- build menu ---------- */
 function renderBuildMenu(){
@@ -1300,6 +1713,33 @@ function openInspector(b){
   const d=BTYPES[b.t];
   let html=`<h3>${d.name} <span style="color:#c9a24f">Lv${b.lv}</span></h3>
     <div class="idesc">${d.arabic} — ${d.desc}</div>`;
+  // live status line
+  let status='';
+  if(b.damaged) status=`<div style="color:#ff6a5a;font-weight:bold;font-size:12px;margin-bottom:4px">🔥 Damaged by Airstrike — Repair now!</div>`;
+  else if(b.t==='pf'||b.t==='ex'){
+    const cap=Math.round(S.powerCap*S.evGrid);
+    if(S.powerUsed>cap) status=`<div style="color:#ffd76e;font-size:12px;margin-bottom:4px">⚡ Slowed — Low Power! (${Math.round(S.powerUsed)}/${cap}kW)</div>`;
+    else if(b.t==='pf'&&b.recipe){ const r=RECIPES[b.recipe];
+      const canIn=Object.entries(r.in).every(([k,v])=>S.raw[k]>=v);
+      status = canIn?`<div style="color:#8df08d;font-size:12px;margin-bottom:4px">▶ Running 100% — ${r.name}</div>`
+        :`<div style="color:#ffd76e;font-size:12px;margin-bottom:4px">⏸ Paused — Needs ${Object.keys(r.in).join(', ')}!</div>`; }
+    else status=`<div style="color:#8df08d;font-size:12px;margin-bottom:4px">▶ Running 100%</div>`;
+  } else if(b.t==='pw') status=`<div style="color:#8df08d;font-size:12px;margin-bottom:4px">⚡ Supplying ${12*b.lv}kW to the grid</div>`;
+  else if(b.t==='wh') status=`<div style="color:#8df08d;font-size:12px;margin-bottom:4px">📦 +${250*b.lv}kg storage capacity</div>`;
+  else if(b.t==='sq') status=`<div style="color:#8df08d;font-size:12px;margin-bottom:4px">🛒 Selling goods passively</div>`;
+  else status=`<div style="color:#8df08d;font-size:12px;margin-bottom:4px">🏛️ Trading desk operational</div>`;
+  // profit-per-cycle info
+  let econ='';
+  if(b.t==='pf'&&b.recipe){ const r=RECIPES[b.recipe];
+    econ=`<div style="font-size:11px;color:#bfa87e;margin:4px 0">Cycle: ${Object.entries(r.in).map(([k,v])=>v+'kg '+k).join(' + ')} → 1× ${r.short} (~$${r.val}) · ${(RECIPES[b.recipe].ticks)}s @ 100%</div>`; }
+  else if(b.t==='ex') econ=`<div style="font-size:11px;color:#bfa87e;margin:4px 0">Melts 1 scrap → +${2+b.lv*2}kg PLA per 10s cycle</div>`;
+  else if(b.t==='pw') econ=`<div style="font-size:11px;color:#bfa87e;margin:4px 0">+${12*b.lv}kW grid capacity</div>`;
+  else if(b.t==='wh') econ=`<div style="font-size:11px;color:#bfa87e;margin:4px 0">Storage +${250*b.lv}kg · faster customs clearance</div>`;
+  else if(b.t==='sq') econ=`<div style="font-size:11px;color:#bfa87e;margin:4px 0">Sells up to ${1+b.lv} goods per ${12-b.lv*2}s at 80% retail</div>`;
+  else if(b.t==='tb') econ=`<div style="font-size:11px;color:#bfa87e;margin:4px 0">Sea freight -1 day · order cap ${100+b.lv*50}kg</div>`;
+  else econ=`<div style="font-size:11px;color:#bfa87e;margin:4px 0">Unlocks better filament tiers & building cap</div>`;
+  if(b.damaged) html+=`<button class="ibtn" id="iRep" style="border-color:#ff6a5a">🔧 Repair — $250</button>`;
+  html+=status+econ;
   if(b.t==='pf'){
     html+=`<div style="font-size:11px;color:#ffd76e">Recipe:</div><select class="rsel" id="rsel">`;
     for(const [k,r] of Object.entries(RECIPES)){
@@ -1314,6 +1754,7 @@ function openInspector(b){
   if(b.t!=='hq') html+=`<button class="ibtn danger" id="iDel">🧨 Demolish (+$${Math.floor(d.cost*0.5)})</button>`;
   html+=`<button class="ibtn" id="iClose">✖ Close</button>`;
   ins.innerHTML=html; ins.classList.add('open');
+  const rep=$('iRep'); if(rep) rep.addEventListener('click',()=>repairB(b));
   const up=$('iUp'); if(up) up.addEventListener('click',()=>{ upgradeB(b); openInspector(b); });
   const del=$('iDel'); if(del) del.addEventListener('click',()=>{ demolishB(b); S.selBuilding=null; closeInspector(); });
   $('iClose').addEventListener('click',()=>{ S.selBuilding=null; closeInspector(); });
@@ -1323,15 +1764,17 @@ function closeInspector(){ $('inspector').classList.remove('open'); }
 
 /* ---------- modals ---------- */
 function openModal(id){
-  ['china','iraq','craft'].forEach(m=>$('modal-'+m).classList.remove('open'));
+  ['china','iraq','craft','guide','nasa'].forEach(m=>$('modal-'+m).classList.remove('open'));
   S.activeModal=id;
   if(id==='china') renderChina();
   if(id==='iraq') renderIraq();
   if(id==='craft') renderCraft();
+  if(id==='guide') renderGuide();
+  if(id==='nasa') renderNasa();
   if(id) $('modal-'+id).classList.add('open');
 }
 function closeModal(){ S.activeModal=null;
-  ['china','iraq','craft'].forEach(m=>$('modal-'+m).classList.remove('open')); }
+  ['china','iraq','craft','guide','nasa'].forEach(m=>$('modal-'+m).classList.remove('open')); }
 document.querySelectorAll('.modal').forEach(m=>{
   m.addEventListener('pointerdown',e=>{ if(e.target===m) closeModal(); });
 });
@@ -1492,17 +1935,66 @@ function renderCraft(){
   box.innerHTML=html;
 }
 
+/* ---------- Guide modal (first-run onboarding) ---------- */
+function renderGuide(){
+  const box=$('guideBox');
+  box.innerHTML=`<div class="mhead"><h2>🏜 Welcome to Iraqi Filament Tycoon!</h2><button class="mx" onclick="closeModal()">✖</button></div>
+  <div style="font-size:12px;color:#d8c49a">Build a 3D-printing filament empire in Baghdad — in 10 seconds flat:</div>
+  <div class="ggrid">
+    <div class="gcard"><b>🇨🇳 Import from China</b>Buy bulk PLA / PETG / CF-ABS from Shenzhen, Yiwu or Ningbo. Haggle prices down with chai & competitor quotes, then pick cheap Sea freight (Umm Qasr) or fast Air freight.</div>
+    <div class="gcard"><b>🏭 Print & Sell in Iraq</b>Print Farms turn raw filament into Phone Stands, Car Trim, Arch Models & Oilfield Parts — or resell raw spools to Iraqi buyers (🇮🇶 Deals). Chai & dates boost offers!</div>
+    <div class="gcard"><b>💊 Stay Grounded (Meds)</b>Running a Baghdad filament empire is stressful! Watch your 🧠 Grip meter — take 💊 Meds regularly or reality unravels into surreal hallucinations!</div>
+    <div class="gcard"><b>🚀 Lockheed Martin & NASA</b>Big power-hungry factories attract Lockheed Martin thermal airstrikes! Click 🚀 NASA to visit your father-in-law Dr. Samir — tea & baklava make his satellites "accidentally" look away.</div>
+  </div>
+  <button class="gstart" id="gStart">🚀 Start My Baghdad Empire!</button>`;
+  $('gStart').addEventListener('click',()=>{ closeModal();
+    toast('🎯 Check your Objectives (top-right) — start with a China import!'); });
+}
+
+/* ---------- NASA father-in-law modal ---------- */
+function renderNasa(){
+  const box=$('nasaBox');
+  const fav='★'.repeat(Math.floor(S.favor))+(S.favor%1>=0.5?'⯪':'')+'☆'.repeat(Math.max(0,5-Math.ceil(S.favor)));
+  const teaReady = S.day-S.teaDay>=2;
+  box.innerHTML=`<div class="mhead"><h2>🚀 Visit Dr. Samir — NASA JPL (Your Father-in-Law)</h2><button class="mx" onclick="closeModal()">✖</button></div>
+  <div class="nasarow">
+    <canvas width="28" height="28" id="nasaCv"></canvas>
+    <div style="flex:1">
+      <b style="color:#ffd76e;font-size:14px">Dr. Samir</b> <span class="citybadge">NASA · Jet Propulsion Lab · Telemetry</span>
+      <div style="font-size:11px;color:#d8c49a;margin-top:4px">Family Favor: <span class="stars" style="font-size:14px">${fav}</span></div>
+      <div style="font-size:11px;color:#bfa87e;margin-top:2px">Lockheed Threat: <b style="color:${S.threat>=70?'#ff6a5a':S.threat>=35?'#ffd76e':'#8df08d'}">${Math.round(S.threat)}%</b>
+        ${S.cloakDays>0?` · 🛡️ NASA Cloak: <b style="color:#7ab8d8">${S.cloakDays} day(s)</b>`:''}</div>
+      <div class="threatbar"><div style="width:${S.cloakDays>0?0:Math.round(S.threat)}%"></div></div>
+      <div style="font-size:11px;color:#e8d5ae;font-style:italic">"${nasaQuote()}"</div>
+    </div>
+  </div>
+  <button class="nbtn" data-n="tea" ${teaReady?'':'disabled'}>☕ Drink Tea & Listen to Apollo Stories — <b>Free</b> · +1★ Favor, -18% Threat, +12% Grip ${teaReady?'':'(once per 2 days)'}</button>
+  <button class="nbtn" data-n="baklava" ${S.cash<120?'disabled':''}>🍰 Bring Pistachio Baklava — <b>$120</b> · He calls his Lockheed roommate → -38% Threat, +0.5★</button>
+  <button class="nbtn" data-n="spoof" ${(S.favor<2||S.cash<260)?'disabled':''}>🛰️ Request Satellite Thermal Spoof — <b>$260</b> · -60% Threat + 🛡️ 3-Day No-Fly Cloak ${S.favor<2?'(needs 2★+ Favor)':''}</button>
+  <div style="font-size:10px;color:#8a7050;margin-top:4px">💡 Threat grows daily with your Print Farms & Muwallidas. The cloak freezes growth AND blocks strikes entirely.</div>`;
+  paintPortrait($('nasaCv'), FATHER, S.threat>=70?2:0);
+  box.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>nasaVisit(b.dataset.n)));
+}
+
 /* ---------- boot ---------- */
 bakeAll(); bakeDecor(); starterCompound(); spawnWorkers();
 cam.x=isoX(5.5,5.5); cam.y=isoY(5.5,5.5)+64; cam.z=1.18;
 log('🏜 Welcome to Baghdad! Your filament compound awaits.');
 ticker('☀️ Baghdad, Day 1 — Import filament from China, print products, sell to Iraqi buyers!');
-refreshBadges(); refreshHUD();
+refreshBadges(); refreshHUD(); refreshQuests();
+if(W<=780){ $('questBox').classList.add('min'); $('qMin').textContent='+'; }
+openModal('guide'); // first-run onboarding
 requestAnimationFrame(frame);
 
 /* ---------- __TYCOON__ API ---------- */
 window.__TYCOON__.openModal = openModal;
 window.__TYCOON__.closeModal = closeModal;
+window.__TYCOON__.openGuide = ()=>openModal('guide');
+window.__TYCOON__.closeGuide = ()=>closeModal();
+window.__TYCOON__.setGrip = v => { S.grip=Math.max(0,Math.min(100,v)); refreshBadges(); };
+window.__TYCOON__.takeMeds = ()=>takeMeds();
+window.__TYCOON__.triggerAirstrike = ()=>startAirstrike('test');
+window.__TYCOON__.setThreat = v => { S.threat=Math.max(0,Math.min(100,v)); refreshBadges(); };
 window.__TYCOON__.selectBuild = t => { S.selBuild=t; $('buildmenu').classList.add('open'); renderBuildMenu(); };
 window.__TYCOON__.placeBuilding = (t,gx,gy) => placeBuilding(t,gx,gy);
 window.__TYCOON__.advanceDays = n => {
