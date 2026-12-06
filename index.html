@@ -563,14 +563,31 @@ function bakeGround(){
   { let sd=3131;
     for(let i=0;i<14;i++){ sd=(sd*9301+49297)%233280; const x=9+(sd%46), y=5+(sd%21);
       P(cg,x,y,2,1,i%2?'#635848':'#4a4238'); } }
-  // PASS 11b: proper zebra — 5 bright bars PARALLEL to the road axis (gx direction),
-  // evenly spaced across the tile; no vertical smear, no chevron shapes.
-  for(let i=0;i<5;i++){
-    const bx2=12+i*9, by2=8+i*4.5; // stepped along the gx-axis seam direction
-    isoPoly(cg,[[bx2,by2],[bx2+5,by2+2.5],[bx2+5,by2+10.5],[bx2,by2+8]],'#efe4c8');
-    isoPoly(cg,[[bx2,by2],[bx2+5,by2+2.5],[bx2+5,by2+4],[bx2,by2+1.5]],'#fbf4de');
-  }
-  SPR.crosswalk=cw;
+  // PASS 13: TRUE 2:1 ISO ZEBRA CROSSINGS — two dedicated tiles.
+  // crosswalkX = crossing a +gx avenue: 4 crisp 2:1 parallelogram stripes running
+  // parallel to the road axis (+2,+1 slope), spaced evenly along the +gy width.
+  const mkCross=(axis)=>{
+    const cc=mkC(TW,TH), cg2=cc.getContext('2d');
+    isoDiamondSolid(cg2,'#584f46'); // seamless asphalt base under the zebra
+    let sd2=axis==='x'?7171:9191;
+    for(let i=0;i<12;i++){ sd2=(sd2*9301+49297)%233280; const x=9+(sd2%46), y=5+(sd2%21);
+      P(cg2,x,y,2,1,i%2?'#635848':'#4a4238'); }
+    if(axis==='x'){
+      for(let k=0;k<4;k++){ // stripe k: long axis (+2,+1), offset stepped along +gy
+        const t0=13+k*2.2, t1=23+k*2.2, o=12.5+k*4.4;
+        isoPoly(cg2,[[t0,o],[t1,o+(t1-t0)*0.5],[t1,o+(t1-t0)*0.5+3],[t0,o+3]],'#efe4c8');
+        isoPoly(cg2,[[t0,o],[t1,o+(t1-t0)*0.5],[t1,o+(t1-t0)*0.5+1],[t0,o+1]],'#fbf4de');
+      }
+    } else {
+      for(let k=0;k<4;k++){ // stripe k: long axis (-2,+1), offset stepped along +gx
+        const t0=41-k*2.2, t1=51-k*2.2, o=12.5+k*4.4;
+        isoPoly(cg2,[[t0,o],[t1,o+(t1-t0)*0.5],[t1,o+(t1-t0)*0.5+3],[t0,o+3]],'#efe4c8');
+        isoPoly(cg2,[[t0,o],[t1,o+(t1-t0)*0.5],[t1,o+(t1-t0)*0.5+1],[t0,o+1]],'#fbf4de');
+      }
+    }
+    return cc;
+  };
+  SPR.crosswalkX=mkCross('x'); SPR.crosswalkY=mkCross('y');
   // warm dusty plaza courtyard tile
   const pl=mkC(TW,TH), pg2=pl.getContext('2d');
   isoDiamond(pg2,'#d0a870','#c09858');
@@ -1164,28 +1181,32 @@ function bakeTruckBay(lv){
 
   // angled iso roof slab
   isoPoly(g,[[cx-a,cy-a*0.5-h],[cx,cy-h],[cx+b,cy-b*0.5-h],[cx-a+b,cy-(a+b)*0.5-h-6],[cx-a,cy-a*0.5-h-6]],'#8a7a5a');
-  isoRoofDiamond(g,cx,cy-h-6,a,b,'#9a8a6a');
-  isoRoofDiamond(g,cx,cy-h-5,a-3,b-3,h+5,'#7a6a52');
+  isoRoofDiamond(g,cx,cy-h-6,a,b,0,'#9a8a6a');
+  isoRoofDiamond(g,cx,cy-h-5,a-3,b-3,0,'#7a6a52');
   // cargo pallets under the canopy
   isoPrism(g,cx-14,cy-2,7,6,8,'#a07848','#8a6238','#6b4a28',PAL.out);
   isoQuadL(g,cx-14,cy-2,7,0.2,0.8,2,6,'#6b4a28');
   isoPrism(g,cx-2,cy+3,6,5,7,'#a07848','#8a6238','#6b4a28',null);
-  // crisp true-isometric parked delivery truck (SE-facing)
-  isoPrism(g,cx+8,cy+8,14,8,10,'#c04a3a','#c04a3a','#8a3226',PAL.out); // bed
+  // crisp true-isometric parked delivery truck — cab INLINE at the SE front end of the bed
+  isoPrism(g,cx+8,cy+8,14,8,10,'#c04a3a','#c04a3a','#8a3226',PAL.out); // bed (a runs NW↔SE)
   isoQuadL(g,cx+8,cy+8,14,0.05,0.95,8,10,'#d86a5a');
-  isoPrism(g,cx+20,cy+2,6,7,14,'#e8b830','#e8b830','#c09020',PAL.out); // cab
-  isoQuadL(g,cx+20,cy+2,6,0.15,0.85,7,12,PAL.glass);
-  isoQuadL(g,cx+20,cy+2,6,0.15,0.85,11,12,'#c8e8f0');
-  P(g,cx+25,cy-2,3,3,'#fff0a0'); // headlight
+  isoPrism(g,cx+18,cy+13,6,6,14,'#e8b830','#e8b830','#c09020',PAL.out); // cab at SE front (bed SE corner +2,-1)
+  isoQuadL(g,cx+18,cy+13,6,0.15,0.85,7,12,PAL.glass);
+  isoQuadL(g,cx+18,cy+13,6,0.15,0.85,11,12,'#c8e8f0');
+  P(g,cx+22,cy+9,3,3,'#fff0a0'); // headlight on the SE nose
   // spool cargo strapped on the bed
   isoQuadL(g,cx+8,cy+8,14,0.1,0.3,10,16,PAL.cyan);
   isoQuadL(g,cx+8,cy+8,14,0.4,0.6,10,16,PAL.orange);
   isoQuadL(g,cx+8,cy+8,14,0.7,0.9,10,15,PAL.mag);
-  for(const wx of [0,1]){ const wxp=cx+4+wx*16;
-    P(g,wxp,cy+2,7,7,'#1a1a22'); P(g,wxp+2,cy+4,3,3,'#4a4a52'); }
+  // flush isoQuadL wheel wells tucked under both iso faces (no flat 2D squares)
+  for(const wu of [0.18,0.72]){
+    isoQuadL(g,cx+8,cy+8,14,wu,wu+0.12,0,4,'#1a1a22');
+    isoQuadL(g,cx+8,cy+8,14,wu+0.03,wu+0.09,1,3,'#4a4a52'); }
+  isoQuadL(g,cx+18,cy+13,6,0.2,0.32,0,4,'#1a1a22');
+  isoQuadL(g,cx+18,cy+13,6,0.68,0.8,0,4,'#1a1a22');
   if(lv>=2){ isoPrism(g,cx+b+8,cy+4,6,5,9,'#a07848','#8a6238','#6b4a28',PAL.out);
     isoQuadL(g,cx+b+8,cy+4,6,0.2,0.8,2,7,'#6b4a28'); }
-  if(lv>=3){ isoRoofDiamond(g,cx,cy-h-5,a,b,h+5,PAL.gold); }
+  if(lv>=3){ isoRoofDiamond(g,cx,cy-h-5,a,b,0,PAL.gold); }
   return setIsoAnchor(c,cx,cy,a,b);
 }
 /* ---------- DECOR SPRITES ---------- */
@@ -1220,26 +1241,45 @@ function bakeWorker(color,frame){ const [c,g]=bCanvas(20,26);
 function bakeCoin(){ const [c,g]=bCanvas(20,20);
   P(g,4,2,12,16,'#c9a24f'); P(g,2,4,16,12,'#c9a24f'); P(g,4,3,12,14,'#ffd76e'); P(g,6,5,8,10,'#ffe9a0');
   P(g,9,7,2,6,'#c9a24f'); P(g,7,9,6,2,'#c9a24f'); return c; }
-function bakeLamp(){ const [c,g]=bCanvas(20,56);
-
-  P(g,8,14,4,38,PAL.metalD); P(g,8,14,1,38,'#7a8a98');
-  P(g,6,50,8,3,'#4a5660');
-  P(g,5,6,10,10,'#3a2c1e'); P(g,6,7,8,8,'#ffd76e'); P(g,7,8,4,4,'#fff0b8'); // lantern glow
-  P(g,4,4,12,3,PAL.metalD); P(g,9,1,2,3,PAL.metalD);
-  g.fillStyle='rgba(255,215,110,.25)'; g.beginPath(); g.arc(10,11,9,0,7); g.fill();
+function bakeLamp(){ // PASS 13: iso cast-iron base + 4-sided iso glass lantern
+  const [c,g]=bCanvas(20,56);
+  // miniature 2:1 isoPrism cast-iron base (a=4,b=4,h=4)
+  isoPrism(g,10,52,4,4,4,'#5a6670','#4a5660','#38424c',PAL.out);
+  // slender post
+  P(g,9,16,2,34,PAL.metalD); P(g,9,16,1,34,'#7a8a98');
+  // 4-sided isometric isoPrism glowing glass lantern (a=4,b=4,h=8)
+  isoPrism(g,10,20,4,4,8,'#3a2c1e','#ffd76e','#e8b840',PAL.out);
+  isoQuadL(g,10,20,4,0.2,0.8,1.5,6.5,'#fff0b8'); // sunlit glass core
+  isoQuadR(g,10,20,4,0.2,0.8,1.5,6.5,'rgba(255,240,184,0.55)');
+  // isometric pyramid cap roof (4 faces meeting at the apex)
+  isoPoly(g,[[6,12],[10,14],[10,6]],'#2b2016'); isoPoly(g,[[10,14],[14,12],[10,6]],'#3a2c1e');
+  isoPoly(g,[[6,12],[10,14],[10,15],[5.5,12.6]],'#1f160e'); // eave shadow
+  P(g,9,3,2,3,PAL.metalD); // finial spike
+  g.fillStyle='rgba(255,215,110,.25)'; g.beginPath(); g.arc(10,16,9,0,7); g.fill();
   return c; }
 function bakePotPalm(){ const [c,g]=bCanvas(36,44);
-
-  // terracotta pot
-  P(g,8,28,20,12,'#b06038'); P(g,8,28,20,3,'#c87848'); P(g,10,38,16,3,'#8a4828'); P(g,7,26,22,3,'#a05830');
-  // small palm
-  for(let y=0;y<14;y++) P(g,17,14-y,3,1,y%5<3?PAL.trunk:PAL.trunkD);
-  const fr=(dx,dy,col)=>{ for(let i=0;i<5;i++) P(g,18+dx*i,6+dy*i+((i*i)/4|0),4,2,col); };
+  // PASS 13: crisp tapered 2:1 isoPrism terracotta planter (rim prism + body prism)
+  isoPrism(g,18,38,10,9,3,'#d08858','#c87848','#a05830',PAL.out);   // rim slab
+  isoPrism(g,18,35,8,7,7,'#b06038','#a85838','#8a4828',PAL.out);     // tapered body
+  isoQuadL(g,18,35,8,0.1,0.9,1,2.5,'#8a4828');                       // shadow course
+  // dark soil diamond inset in the rim top
+  isoRoofDiamond(g,18,32,6,5,0,'#3a2a18');
+  isoRoofDiamond(g,18,32,4,3.4,0,'#2b1e10');
+  // PASS 13c: trunk grows SOLIDLY out of the dark soil diamond center (18,28)
+  // straight up to the frond origin at (18,13) — ZERO floating air gap!
+  for(let y=0;y<16;y++) P(g,17,28-y,3,1,y%5<3?PAL.trunk:PAL.trunkD);
+  const fr=(dx,dy,col)=>{ for(let i=0;i<5;i++) P(g,18+dx*i,13+dy*i+((i*i)/4|0),4,2,col); };
   fr(2,-1,PAL.green); fr(-2,-1,PAL.greenD); fr(2,0,PAL.greenD); fr(-2,0,PAL.green); fr(1,-2,PAL.green); fr(-1,-2,PAL.greenD);
-  P(g,17,8,3,2,'#c06a20');
-  return c; }
-function bakeMiniCrate(){ const [c,g]=bCanvas(20,20);
-  P(g,2,4,16,14,'#8a6238'); P(g,2,4,16,3,'#a07848'); P(g,5,8,10,8,'#a07848'); P(g,8,10,4,4,'#c9a24f'); return c; }
+  P(g,17,11,3,2,'#c06a20');
+  return setIsoAnchor(c,18,38,10,9); }
+function bakeMiniCrate(){ const [c,g]=bCanvas(22,22);
+  // crisp miniature 2:1 isoPrism wooden crate (a=7,b=7,h=8)
+  isoPrism(g,11,18,7,7,8,'#a07848','#8a6238','#6b4a28',PAL.out);
+  isoQuadL(g,11,18,7,0.15,0.85,2,6,'#6b4a28');   // slat shadow
+  isoQuadL(g,11,18,7,0.42,0.58,1,7,'#8a6238');   // center batten
+  isoQuadR(g,11,18,7,0.2,0.8,2,5,'#5a4024');
+  isoRoofDiamond(g,11,10,4,4,0,'#c9a24f');       // gold seal on the lid
+  return setIsoAnchor(c,11,18,7,7); }
 /* ---------- ISO PERIMETER WALLS (2.5D parallelogram segments) ---------- */
 function bakeWallSeg(dir){ // dir: 1 = NE (slopes down-right, gy===0 row), -1 = NW (slopes down-left, gx===0 row)
   const [c,g]=bCanvas(32,58);
@@ -1557,9 +1597,10 @@ function bakeMosque(){ // grand mosque & minaret (a=34,b=34,h=44, minaret h=96)
   // arched windows on both faces — PASS 11b: warm golden glowing interiors
   isoArchWinL(g,cx,cy,a,0.16,9,10,14); isoArchWinL(g,cx,cy,a,0.84,9,10,14);
   isoArchWinR(g,cx,cy,b,0.25,9,10,14); isoArchWinR(g,cx,cy,b,0.75,9,10,14);
-  for(const [wc,wb2,wh2] of [[a,0.16,10],[a,0.84,10],[b,0.25,9],[b,0.75,9]]){
-    const hw=wc===a?isoQuadL:isoQuadR; // warm amber glow core inside each arch
-    hw(g,cx,cy,wc,wh2-3,wh2+3,12,20,'#e8a840'); hw(g,cx,cy,wc,wh2-2,wh2+2,13,18,'#ffd76e'); }
+  for(const [wc,wb2] of [[a,0.16],[a,0.84],[b,0.25],[b,0.75]]){
+    const hw=wc===a?isoQuadL:isoQuadR; // warm amber glow core INSIDE each arch (wb2±0.04)
+    hw(g,cx,cy,wc,wb2-0.04,wb2+0.04,12,20,'#e8a840');
+    hw(g,cx,cy,wc,wb2-0.025,wb2+0.025,13,18,'#ffd76e'); }
   // ribbed turquoise dome centered on the roof diamond + crescent
   isoRoofDiamond(g,cx,cy-h,a-2,b-2,h,'#c8b080');
   isoDome(g,cx,cy-h+2,30,26,PAL.teal,PAL.tealL,PAL.tealD);
@@ -1595,43 +1636,79 @@ function bakeClockTower(){ // Baghdad Palm Fountain / Clock Tower landmark (a=22
   isoQuadR(g,cx,cy,b,0.5,0.7,64,65.5,'#2b1e16');
   // cornice + teal finial dome
   isoPrism(g,cx,cy-h+2,a+2,b+2,3,'#e8d8b0','#d8c49a','#b09a6e',null);
-  isoRoofDiamond(g,cx,cy-h+5,a,b-5,'#b09a6e');
+  isoRoofDiamond(g,cx,cy-h+5,a,b,0,'#b09a6e');
   isoDome(g,cx,cy-h+4,16,12,PAL.teal,PAL.tealL,PAL.tealD);
   return setIsoAnchor(c,cx,cy,a,b); }
 function bakeBush(){ const [c,g]=bCanvas(28,20);
   P(g,4,8,20,10,PAL.greenD); P(g,6,4,16,8,PAL.green); P(g,2,10,8,7,PAL.green); P(g,18,10,8,7,PAL.green);
   P(g,8,5,6,3,'#6aaa58'); P(g,16,7,4,2,'#6aaa58'); P(g,10,14,8,3,'#2a5a22');
   return c; }
-function bakeStreetlight(){ const [c,g]=bCanvas(18,64);
-  P(g,7,16,4,44,'#4a5660'); P(g,7,16,1,44,'#6a7a88'); P(g,5,58,8,3,'#3a4650');
-  P(g,4,4,10,12,'#2b3038'); P(g,5,5,8,10,'#ffd76e'); P(g,6,6,4,4,'#fff0b8');
-  P(g,3,2,12,3,'#3a4650'); P(g,8,0,2,3,'#3a4650');
-  g.fillStyle='rgba(255,215,110,.22)'; g.beginPath(); g.arc(9,10,9,0,7); g.fill();
+function bakeStreetlight(){ // PASS 13: iso stone base + 4-sided iso glass lantern
+  const [c,g]=bCanvas(18,64);
+  // miniature 2:1 isoPrism stone base (a=4,b=4,h=4)
+  isoPrism(g,9,60,4,4,4,'#4a5660','#3a4650','#2b343e',PAL.out);
+  // slender post
+  P(g,8,18,2,40,'#4a5660'); P(g,8,18,1,40,'#6a7a88');
+  // 4-sided isometric isoPrism glowing glass lantern (a=4,b=4,h=8)
+  isoPrism(g,9,24,4,4,8,'#2b3038','#ffd76e','#e0b040',PAL.out);
+  isoQuadL(g,9,24,4,0.2,0.8,1.5,6.5,'#fff0b8'); // sunlit glass core
+  isoQuadR(g,9,24,4,0.2,0.8,1.5,6.5,'rgba(255,240,184,0.55)');
+  // isometric pyramid cap roof
+  isoPoly(g,[[5,16],[9,18],[9,10]],'#232830'); isoPoly(g,[[9,18],[13,16],[9,10]],'#2b3038');
+  isoPoly(g,[[5,16],[9,18],[9,19],[4.5,16.6]],'#181c22'); // eave shadow
+  P(g,8,8,2,3,'#3a4650'); // finial spike
+  g.fillStyle='rgba(255,215,110,.22)'; g.beginPath(); g.arc(9,20,9,0,7); g.fill();
   return c; }
-function bakeSignpost(){ const [c,g]=bCanvas(26,40);
-  P(g,11,10,3,28,'#6b4a28'); P(g,11,10,1,28,'#8a6238');
-  P(g,2,4,20,7,PAL.tealD); P(g,2,4,20,2,'#2fb8a8'); P(g,5,6,12,3,PAL.gold);
-  P(g,6,14,16,6,'#8a6238'); P(g,8,16,10,2,'#d8c49a');
-  return c; }
+function bakeSignpost(){ // PASS 13: iso stone plinth + post + two true 2:1 angled sign boards
+  const [c,g]=bCanvas(28,42);
+  // small isoPrism stone base plinth
+  isoPrism(g,13,38,4,4,3,'#c9b28a','#b89e74','#8a744e',PAL.out);
+  // vertical wooden post rising from the plinth top
+  P(g,12,10,3,26,'#6b4a28'); P(g,12,10,1,26,'#8a6238');
+  // upper teal-and-gold sign angled along (+2,+1) — SE street-name board
+  isoPoly(g,[[14,10],[26,16],[26,22],[14,16]],PAL.tealD);
+  isoPoly(g,[[14,10],[26,16],[26,17.5],[14,11.5]],'#2fb8a8');
+  isoPoly(g,[[16.5,13.5],[24,17.2],[24,19.2],[16.5,15.5]],PAL.gold);
+  isoPoly(g,[[26,16],[27.5,15.2],[27.5,21.2],[26,22]],'#1f6a60'); // board end cap
+  // lower wooden sign angled along (-2,+1) — SW direction board
+  isoPoly(g,[[14,20],[4,25],[4,30],[14,25]],'#8a6238');
+  isoPoly(g,[[14,20],[4,25],[4,26.5],[14,21.5]],'#a07848');
+  isoPoly(g,[[11.5,23.5],[6,26.2],[6,27.7],[11.5,25]],'#d8c49a');
+  isoPoly(g,[[4,25],[2.5,24.2],[2.5,29.2],[4,30]],'#6b4a28'); // board end cap
+  return setIsoAnchor(c,13,38,4,4); }
 function bakeHut(){ // PASS 6: mud-brick outskirt hut (a=24,b=22,h=26) + domed roof
   const [c,g]=bCanvas(56,58); const cx=28, cy=40, a=24, b=22, h=24;
   isoPrism(g,cx,cy,a,b,h,'#c8a468','#b08c50','#96743c',null);
-  isoRoofDiamond(g,cx,cy-h+3,a,b,'#d8b478');
-  // arched doorway + tiny window
-  P(g,cx-4,cy-h+10,7,10,'#3a2a18'); P(g,cx-4,cy-h+9,7,2,'#241a10');
-  P(g,cx+7,cy-h+12,4,4,'#241a10'); P(g,cx+8,cy-h+13,2,2,'#5a8aa0');
-  // roof parapet + reed matting stripes
-  P(g,cx-a+2,cy-h+4,a*2-4,2,'#a8854e');
-  for(let i=0;i<4;i++) P(g,cx-10+i*6,cy-h+6,3,1,'#b8945a');
+  isoCoursesL(g,cx,cy,a,h,6,'#a8854e'); isoDitherL(g,cx,cy,a,h,10,'#d8bc80');
+  // PASS 13: true-iso arched doorway on the LEFT-front face + iso window on the RIGHT face
+  isoArchL(g,cx,cy,a,0.5,9,14,'#241a10','#3a2a18');
+  isoQuadR(g,cx,cy,b,0.35,0.65,9,15,'#241a10');       // dark window frame
+  isoQuadR(g,cx,cy,b,0.39,0.61,10,14,'#5a8aa0');      // glass pane
+  isoQuadR(g,cx,cy,b,0.39,0.61,12.5,14,'#7ab0c4');    // sky glint
+  isoQuadR(g,cx,cy,b,0.49,0.51,10,14,'#241a10');      // mullion
+  // proper isoRoofDiamond + isometric parapet trim (h-2..h) on BOTH faces
+  isoRoofDiamond(g,cx,cy-h,a,b,'#d8b478');
+  isoQuadL(g,cx,cy,a,0,1,h-2,h,'#a8854e');
+  isoQuadR(g,cx,cy,b,0,1,h-2,h,'#8a6a3e');
+  // reed-matting stripes following the 2:1 roof diamond
+  for(let i=0;i<4;i++) isoQuadL(g,cx,cy-h,a,0.2+i*0.16,0.26+i*0.16,0,1,'#b8945a');
   return setIsoAnchor(c,cx,cy,a,b); }
 function bakeScrub(){ const [c,g]=bCanvas(24,16);
   P(g,4,8,16,6,'#7a8a4a'); P(g,6,5,12,5,'#8a9a58'); P(g,2,10,6,4,'#6a7a3e'); P(g,16,10,6,4,'#6a7a3e');
   P(g,8,6,4,2,'#a0b068'); P(g,13,8,3,1,'#a0b068'); P(g,10,12,4,2,'#556432');
   return c; }
-function bakeRock(){ const [c,g]=bCanvas(26,18);
-  P(g,4,8,18,8,'#9a8a72'); P(g,6,4,14,6,'#b0a088'); P(g,3,11,6,5,'#8a7a62'); P(g,17,10,7,6,'#8a7a62');
-  P(g,8,5,6,2,'#c8b89a'); P(g,14,7,3,1,'#c8b89a'); P(g,6,13,5,2,'#6e604c'); P(g,16,13,5,2,'#6e604c');
-  return c; }
+function bakeRock(){ // PASS 13: faceted 2:1 isoPrism sandstone boulder cluster
+  const [c,g]=bCanvas(26,20);
+  // main boulder — sunlit top diamond + shaded SE facet
+  isoPrism(g,12,16,7,6,7,'#c8b89a','#b0a088','#8a7a62',PAL.out);
+  isoQuadL(g,12,16,7,0.15,0.85,2,4,'#9a8a72');       // weathering facet
+  isoQuadR(g,12,16,6,0.2,0.8,1,5,'#6e604c');         // deep shaded side
+  // small companion boulder along the 2:1 axis
+  isoPrism(g,19,17,4,3,4,'#b8a888','#a09078','#7a6a52',PAL.out);
+  isoQuadL(g,19,17,4,0.2,0.8,1,2.5,'#8a7a62');
+  // pebble chip
+  isoPrism(g,6,17,2,2,2,'#a89878','#988868','#786850',null);
+  return setIsoAnchor(c,13,17,7,6); }
 /* ---------- PASS 7: POLISHED ROCKY DESERT PROPS ---------- */
 function bakeRockSmall(){ // cluster of 2-3 faceted terracotta/sandstone boulders
   const [c,g]=bCanvas(34,24);
@@ -1651,14 +1728,18 @@ function bakeRockMesa(){ // stepped sandstone outcrop with desert strata (~54x44
   const [c,g]=bCanvas(58,50); const cx=29, cy=44;
   // base tier (a=24,b=18,h=12)
   isoPrism(g,cx,cy,24,18,12,'#d8a860','#b8854a','#9a6c38',null);
-  for(let i=0;i<3;i++){ P(g,cx-24,cy-3-i*4,24,2,i%2?'#c89450':'#e0b468'); P(g,cx,cy-3-i*4,18,2,i%2?'#a87840':'#c09050'); }
+  // PASS 13: true 2:1 angled strata bands hugging BOTH cliff faces (isoQuadL/R)
+  for(let i=0;i<3;i++){
+    isoQuadL(g,cx,cy,24,0,1,2+i*3.5,3.5+i*3.5,i%2?'#c89450':'#e0b468');
+    isoQuadR(g,cx,cy,18,0,1,2+i*3.5,3.5+i*3.5,i%2?'#a87840':'#c09050');
+  }
   // middle tier (a=16,b=12,h=10) offset up-left
   isoPrism(g,cx-4,cy-12,16,12,10,'#dcb068','#bc8a4e','#9e7038',null);
-  P(g,cx-20,cy-15,16,2,'#e8bc70'); P(g,cx-4,cy-15,12,2,'#c89858');
-  P(g,cx-14,cy-19,10,2,'#e8c078'); // sunlit top ridge
+  isoQuadL(g,cx-4,cy-12,16,0,1,3,5,'#e8bc70'); isoQuadR(g,cx-4,cy-12,12,0,1,3,5,'#c89858');
+  isoQuadL(g,cx-4,cy-12,16,0.1,0.9,7,8.5,'#e8c078'); // sunlit strata ridge
   // small cap rock
   isoPrism(g,cx+10,cy-14,7,6,7,'#d0a058','#b07c42','#946430',null);
-  P(g,cx+5,cy-22,9,2,'#e4b868');
+  isoQuadL(g,cx+10,cy-14,7,0.1,0.9,3,4.5,'#e4b868');
   // crevices & drift sand at base
   P(g,cx-10,cy-8,2,8,'#8a5c2c'); P(g,cx+6,cy-6,2,6,'#8a5c2c');
   P(g,cx-26,cy-2,10,3,'#e2be7c'); P(g,cx+16,cy-1,8,3,'#e2be7c');
@@ -1686,22 +1767,26 @@ function bakeAcacia(){ // gnarled sun-bleached acacia, sparse dusty-olive canopy
   // twig gaps
   P(g,18,16,2,2,'rgba(0,0,0,0)'); P(g,27,12,2,1,'#5e6e40');
   return c; }
-function bakeRuin(){ // weathered mud-brick arch half-buried in sand
-  const [c,g]=bCanvas(48,40);
-  // left pillar
-  P(g,8,14,8,22,'#c0a068'); P(g,8,14,8,2,'#d4b878'); P(g,13,16,3,20,'#a8854e');
-  // right pillar (broken top)
-  P(g,32,20,8,16,'#c0a068'); P(g,32,20,8,2,'#d4b878'); P(g,37,22,3,14,'#a8854e');
-  // arch span (stepped bricks)
-  P(g,12,10,20,5,'#c8a870'); P(g,14,8,16,3,'#d4b878'); P(g,16,12,12,3,'#b8955c');
-  P(g,10,13,4,4,'#c0a068'); P(g,30,14,4,5,'#c0a068');
-  // brick courses + missing chunks
-  P(g,9,19,6,1,'#a8854e'); P(g,9,25,6,1,'#a8854e'); P(g,33,26,6,1,'#a8854e');
-  P(g,18,9,3,2,'#8a6a3e'); P(g,26,11,2,2,'#8a6a3e'); P(g,33,20,3,2,'#8a6a3e');
-  // drift sand mounds at base
-  P(g,4,32,16,4,'#e2be7c'); P(g,28,32,16,4,'#e2be7c'); P(g,16,34,16,3,'#d8b26e');
-  P(g,6,30,4,2,'#e8c884'); P(g,36,30,4,2,'#e8c884');
-  return c; }
+function bakeRuin(){ // PASS 13: TRUE 2:1 ISO weathered mud-brick arch half-buried in sand
+  const [c,g]=bCanvas(48,44);
+  // 2:1 drifted sand mounds at the base (iso diamonds)
+  isoRoofDiamond(g,12,36,9,6,0,'#e2be7c'); isoRoofDiamond(g,36,40,8,5,0,'#d8b26e');
+  isoRoofDiamond(g,24,38,10,6,0,'#e2be7c'); isoRoofDiamond(g,20,36,5,3,0,'#e8c884');
+  // left column (tall, intact) at (16,34)
+  isoPrism(g,16,34,5,4,20,'#c0a068','#c0a068','#a8854e',PAL.out);
+  isoCoursesL(g,16,34,5,20,5,'#a8854e'); isoCoursesR(g,16,34,4,20,5,'#8a6a3e');
+  isoQuadL(g,16,34,5,0.2,0.5,12,14,'#8a6a3e'); // missing-chunk recess
+  // right column (broken short top) at (34,43)
+  isoPrism(g,34,43,5,4,13,'#c0a068','#c0a068','#a8854e',PAL.out);
+  isoCoursesL(g,34,43,5,13,5,'#a8854e'); isoCoursesR(g,34,43,4,13,5,'#8a6a3e');
+  isoQuadR(g,34,43,4,0.3,0.7,8,10,'#8a6a3e'); // broken chunk recess
+  // true 2:1 broken lintel spanning NW-column-top → SE-column-top along (+2,+1)
+  isoPoly(g,[[14,22],[32,31],[32,36],[14,27]],'#c8a870');   // lintel SW face (down-right slope)
+  isoPoly(g,[[14,22],[18,20],[36,29],[32,31]],'#d4b878');   // lintel top diamond slab
+  isoPoly(g,[[32,31],[36,29],[36,34],[32,36]],'#a8854e');   // lintel end cap (SE, shaded)
+  isoPoly(g,[[22,27.5],[25,29],[25,32],[22,30.5]],'#8a6a3e'); // broken gap notch in the span
+  isoPoly(g,[[14,25],[32,34],[32,35],[14,26]],'rgba(0,0,0,0.18)'); // under-lintel shadow
+  return setIsoAnchor(c,26,38,16,12); }
 function bakeOasis(){ // turquoise spring + lush grass ring + reeds
   const [c,g]=bCanvas(52,30);
   // grass ring
@@ -1880,11 +1965,14 @@ function bakeIsoBarge(frame){
   isoQuadL(g,cx+2,cy+4,9,0.1,0.9,2,7,'#4fc4b5');
   isoPrism(g,cx+16,cy+10,7,6,8,'#e8b830','#e8b830','#c09020',PAL.out);
   isoQuadL(g,cx+16,cy+10,7,0.15,0.85,2,6,PAL.glass);
-  // ---- PASS 11a: warm woven reed shade canopy over the midship cargo ----
-  P(g,cx-8,cy-16,2,12,'#4a3320'); P(g,cx+8,cy-8,2,12,'#4a3320');
-  isoPoly(g,[[cx-12,cy-14],[cx+6,cy-5],[cx+12,cy-8],[cx-6,cy-17]],'#c8a058');
-  for(let i=0;i<6;i++) isoPoly(g,[[cx-11+i*3,cy-14.4+i*1.5],[cx-10.2+i*3,cy-14.7+i*1.5],[cx-4.2+i*3,cy-8.7+i*1.5],[cx-5+i*3,cy-8.4+i*1.5]],'#a87f40');
-  isoPoly(g,[[cx-12,cy-14],[cx+6,cy-5],[cx+6,cy-4],[cx-12,cy-13]],'#8a6a34');
+  // ---- PASS 11a: warm woven reed shade canopy — reed mat EXACTLY on the hull's NW↔SE (+2,+1) axis ----
+  // posts planted on the hull deck line (deck top runs NW (cx-22,cy-15) → SE (cx+22,cy+11))
+  isoPrism(g,cx-10,cy-10,1.5,1.5,12,'#4a3320','#5a4028','#3a2814',null);
+  isoPrism(g,cx+8,cy-1,1.5,1.5,12,'#4a3320','#5a4028','#3a2814',null);
+  // reed mat parallelogram along (+2,+1): NW end (cx-14,cy-17) → SE end (cx+12,cy-4)
+  isoPoly(g,[[cx-14,cy-17],[cx+12,cy-4],[cx+14,cy-5],[cx-12,cy-18]],'#c8a058');
+  for(let i=0;i<7;i++) isoPoly(g,[[cx-13+i*4,cy-17.5+i*2],[cx-12.2+i*4,cy-17.9+i*2],[cx-10.2+i*4,cy-16.9+i*2],[cx-11+i*4,cy-16.5+i*2]],'#a87f40');
+  isoPoly(g,[[cx-14,cy-17],[cx+12,cy-4],[cx+12,cy-3],[cx-14,cy-16]],'#8a6a34'); // shaded eave lip
   // wheelhouse + mast
   isoPrism(g,cx-24,cy+2,7,6,14,'#f5ecd8','#f5ecd8','#d8ccb0',PAL.out);
   isoQuadL(g,cx-24,cy+2,7,0.1,0.9,7,12,PAL.glassD);
@@ -1892,50 +1980,54 @@ function bakeIsoBarge(frame){
   // tiny warm glowing bow lantern
   P(g,cx+26,cy-6,2,6,'#4a3320'); P(g,cx+27,cy-8,4,4,'#2a1c0e');
   P(g,cx+28,cy-7,2,2,'#ffd050');
-  // gentle animated white V-wake ripples
+  // gentle animated white V-wake ripples — 2:1 angled bars trailing along the NW↔SE hull axis
   const fx=frame?0:2;
-  P(g,4,44,10+fx,2,'rgba(207,232,240,0.9)'); P(g,10,47,14-fx,1,'rgba(184,216,232,0.7)');
-  P(g,92,44,10-fx,2,'rgba(207,232,240,0.9)'); P(g,94,47,8+fx,1,'rgba(184,216,232,0.7)');
+  isoPoly(g,[[cx-34-fx,cy-4],[cx-22-fx,cy+2],[cx-22-fx,cy+3.5],[cx-34-fx,cy-2.5]],'rgba(207,232,240,0.9)');
+  isoPoly(g,[[cx-42-fx,cy+1],[cx-28-fx,cy+8],[cx-28-fx,cy+9],[cx-42-fx,cy+2]],'rgba(184,216,232,0.7)');
+  isoPoly(g,[[cx+34+fx,cy+17],[cx+46+fx,cy+23],[cx+46+fx,cy+24.5],[cx+34+fx,cy+18.5]],'rgba(207,232,240,0.9)');
+  isoPoly(g,[[cx+42+fx,cy+24],[cx+52+fx,cy+29],[cx+52+fx,cy+30],[cx+42+fx,cy+25]],'rgba(184,216,232,0.7)');
   return setIsoAnchor(c,cx,cy,30,16);
 }
 /* ---------- PASS 5: TRUE-ISO MASHOOF BOAT ---------- */
 function bakeIsoBoat(frame){
-  const [c,g]=bCanvas(72,34);
-  const cx=34, cy=26;
-  // ---- PASS 11b: graceful curved dark-cedar Mashoof hull — long low reed-black boat
-  // with upswept pointed prows at BOTH ends and a crisp white waterline stripe ----
+  const [c,g]=bCanvas(72,40);
+  const cx=34, cy=26; // hull: NW end = (cx-a, cy-a*0.5) = (17,17.5); SE end = (cx,cy) = (34,26)
+  // ---- PASS 13b: graceful dark-cedar Mashoof hull EXACTLY on the NW↔SE (+2,+1) Tigris axis ----
   isoPrism(g,cx,cy,17,8,5,'#5a3c22','#6b4a2c','#463018',PAL.out);
   isoQuadL(g,cx,cy,17,0.05,0.95,3,5,'#7a5636');           // sunlit cedar sheer stripe
   isoQuadL(g,cx,cy,17,0.05,0.95,1.6,2.4,'#3a2814');       // waterline tar band
   isoQuadL(g,cx,cy,17,0.06,0.94,2.4,3,'#e8e2d2');         // crisp pale waterline stripe
-  // gracefully upswept pointed prow tips (SW & NE ends) rising above the sheer
-  P(g,cx-14,cy+1,5,5,'#4a3320'); P(g,cx-13,cy-2,4,4,'#5a3f26'); P(g,cx-12,cy-4,3,3,'#6b4a2c');
-  P(g,cx+9,cy-4,5,5,'#4a3320'); P(g,cx+10,cy-7,4,4,'#5a3f26'); P(g,cx+11,cy-9,3,3,'#6b4a2c');
-  // PASS 11b: woven reed (mashoof) shade canopy — arched barrel roof over the midship,
-  // every boat gets one; crisp woven-reed ribbing + deep shadow underneath.
-  { const c0=cx-8, c1=cx+6, cyTop=cy-16;
-    isoPoly(g,[[c0,cy-6],[c1,cy+1],[c1,cy+3],[c0,cy-4]],'#3a2814'); // canopy shadow lip under mat
-    P(g,c0+1,cy-6,2,8,'#4a3320'); P(g,c1-3,cy-1,2,8,'#4a3320');    // canopy posts
-    // arched reed mat: stepped barrel curve from SW post to NE post
-    isoPoly(g,[[c0,cy-8],[c0+3,cy-13],[c1-4,cy-8],[c1,cy-3],[c1,cy-1],[c1-4,cy-6],[c0+3,cy-11],[c0,cy-6]],'#c8a058');
+  // upswept pointed cedar prow tips rising EXACTLY at the NW end (17,17.5) and SE end (34,26)
+  isoPoly(g,[[cx-17,cy-8.5],[cx-13,cy-6.5],[cx-14,cy-4.5],[cx-17,cy-5.5]],'#4a3320');
+  isoPoly(g,[[cx-17,cy-8.5],[cx-13,cy-6.5],[cx-13.6,cy-6],[cx-17,cy-7.6]],'#6b4a2c');
+  isoPoly(g,[[cx,cy-8],[cx+4,cy-6],[cx+3,cy-4],[cx,cy-5]],'#4a3320');
+  isoPoly(g,[[cx,cy-8],[cx+4,cy-6],[cx+3.4,cy-5.5],[cx,cy-7.1]],'#6b4a2c');
+  // PASS 13b: woven reed (mashoof) canopy — arched barrel roof ON the (+2,+1) hull length
+  { const c0=cx-13, c1=cx-1, y0=cy-6.5, y1=cy-0.5; // posts sit on the deck line
+    isoPoly(g,[[c0,y0],[c1,y1],[c1,y1+2],[c0,y0+2]],'#3a2814'); // canopy shadow lip under mat
+    isoPrism(g,c0+1,y0,1.2,1.2,7,'#4a3320','#5a4028','#3a2814',null);   // NW post
+    isoPrism(g,c1-1,y1,1.2,1.2,7,'#4a3320','#5a4028','#3a2814',null);   // SE post
+    // arched reed mat: stepped barrel curve rising above the NW↔SE chord
+    isoPoly(g,[[c0,y0-2],[c0+2,y0-6],[c1-2,y1-6],[c1,y1-2],[c1,y1],[c1-2,y1-4],[c0+2,y0-4],[c0,y0]],'#c8a058');
     for(let i=0;i<=6;i++){ // woven reed ribs along the arch
-      const t=i/6, rx=c0+t*(c1-c0), ry=cy-8-Math.sin(t*Math.PI)*5;
+      const t=i/6, rx=c0+t*(c1-c0), ry=y0-2-Math.sin(t*Math.PI)*4 + t*(y1-y0);
       P(g,rx,ry,2,3,i%2?'#a87f40':'#d8b068'); }
-    isoPoly(g,[[c0,cy-8],[c0+3,cy-13],[c1-4,cy-8],[c1,cy-3]],'rgba(255,240,200,0.25)'); // sunlit crown sheen
+    isoPoly(g,[[c0,y0-2],[c0+2,y0-6],[c1-2,y1-6],[c1,y1-2]],'rgba(255,240,200,0.25)'); // sunlit crown sheen
   }
   if(frame){
-    isoPrism(g,cx-2,cy-1,7,5,5,'#c8a868','#d8b878','#a8854e',null); // bundled cargo hold
-    isoQuadL(g,cx-2,cy-1,7,0.1,0.9,1,3,'#b89858');
-    P(g,cx-3,cy-2,9,1,'#8a6a34');
+    isoPrism(g,cx-7,cy-3.5,6,4,5,'#c8a868','#d8b878','#a8854e',null); // bundled cargo hold midship
+    isoQuadL(g,cx-7,cy-3.5,6,0.1,0.9,1,3,'#b89858');
+    isoPoly(g,[[cx-10,cy-8.5],[cx-4,cy-5.5],[cx-4,cy-4.5],[cx-10,cy-7.5]],'#8a6a34');
   }
-  // tiny warm glowing bow lantern on a bent staff
-  P(g,cx+10,cy-11,2,7,'#4a3320'); P(g,cx+11,cy-13,4,4,'#2a1c0e');
-  P(g,cx+12,cy-12,2,2,'#ffd050'); P(g,cx+12.5,cy-11.5,1,1,'#fff0b0');
-  // gentle animated white V-wake ripples trailing astern
+  // tiny warm glowing bow lantern on a bent staff at the SE prow
+  P(g,cx+1,cy-13,2,6,'#4a3320'); P(g,cx+2,cy-15,4,4,'#2a1c0e');
+  P(g,cx+3,cy-14,2,2,'#ffd050'); P(g,cx+3.5,cy-13.5,1,1,'#fff0b0');
+  // gentle animated white V-wake ripples trailing astern along (-2,-1)
   const fx=frame?0:2;
-  P(g,2,27,8+fx,2,'rgba(207,232,240,0.9)'); P(g,6,29,10-fx,1,'rgba(184,216,232,0.7)');
-  P(g,56,27,10-fx,2,'rgba(207,232,240,0.9)'); P(g,58,29,8+fx,1,'rgba(184,216,232,0.7)');
-  return setIsoAnchor(c,cx,cy,24,10);
+  isoPoly(g,[[cx-20-fx,cy-8],[cx-12-fx,cy-4],[cx-12-fx,cy-3],[cx-20-fx,cy-7]],'rgba(207,232,240,0.9)');
+  isoPoly(g,[[cx-25-fx,cy-4],[cx-15-fx,cy+1],[cx-15-fx,cy+2],[cx-25-fx,cy-3]],'rgba(184,216,232,0.7)');
+  isoPoly(g,[[cx+6+fx,cy+5],[cx+14+fx,cy+9],[cx+14+fx,cy+10],[cx+6+fx,cy+6]],'rgba(207,232,240,0.55)');
+  return setIsoAnchor(c,cx,cy,17,8);
 }
 /* ---------- PASS 5: TRUE-ISO WOODEN PIER ---------- */
 function bakeIsoPier(){
@@ -2007,11 +2099,18 @@ function bakeBridgeParapet(){ // 40x32 — PASS 8c: sandstone balustrade along t
 }
 function bakeBridgeLamp(){ // 18x58 — warm bridge lamppost
   const [c,g]=bCanvas(18,58);
-  P(g,7,10,4,44,'#3a3f46'); P(g,7,10,1,44,'#5a6068'); P(g,10,10,1,44,'#23262c');
-  P(g,5,52,8,4,'#23262c'); P(g,6,50,6,2,'#3a3f46');
-  P(g,4,8,10,3,'#3a3f46'); // lantern base
-  P(g,5,2,8,6,'#ffd76e'); P(g,6,3,6,4,'#ffec9e'); P(g,7,4,3,2,'#fff8d8');
-  P(g,4,0,10,2,'#23262c'); P(g,8,-0,2,2,'#5a6068');
+  // PASS 13: miniature 2:1 isoPrism cast-iron base (a=4,b=4,h=4)
+  isoPrism(g,9,54,4,4,4,'#3a3f46','#2b2f36','#1f2228',PAL.out);
+  // slender post
+  P(g,8,14,2,38,'#3a3f46'); P(g,8,14,1,38,'#5a6068'); P(g,9.5,14,0.5,38,'#23262c');
+  // 4-sided isometric isoPrism glowing glass lantern (a=4,b=4,h=8)
+  isoPrism(g,9,20,4,4,8,'#23262c','#ffd76e','#e8bc48',PAL.out);
+  isoQuadL(g,9,20,4,0.2,0.8,1.5,6.5,'#fff8d8'); // sunlit glass core
+  isoQuadR(g,9,20,4,0.2,0.8,1.5,6.5,'rgba(255,236,158,0.55)');
+  // isometric pyramid cap roof
+  isoPoly(g,[[5,12],[9,14],[9,6]],'#1a1d22'); isoPoly(g,[[9,14],[13,12],[9,6]],'#23262c');
+  isoPoly(g,[[5,12],[9,14],[9,15],[4.5,12.6]],'#14161a'); // eave shadow
+  P(g,8,4,2,3,'#5a6068'); // finial spike
   return c;
 }
 function bakeBird(frame){ const [c,g]=bCanvas(14,8);
@@ -2742,24 +2841,29 @@ function paintPortrait(cvEl, p, mood){
 }
 /* ---------- PASS 11a: LUSH COMPOUND COURTYARD PROPS (non-blocking decor) ---------- */
 function bakeFountain(frame){ // sparkling turquoise-tiled courtyard fountain
-  const [c,g]=bCanvas(56,52);
+  const [c,g]=bCanvas(56,58);
   const cx=28, cy=44;
   // octagonal turquoise-tiled basin (iso prism + inner water diamond)
   isoPrism(g,cx,cy,14,11,7,'#d8c49a','#e2d0a8','#b09a70',PAL.out);
   isoQuadL(g,cx,cy,14,0.05,0.95,1,3,'#2a9d8f'); // turquoise tile band
   for(let i=0;i<5;i++) isoQuadL(g,cx,cy,14,0.1+i*0.18,0.13+i*0.18,1,3,'#1f7268');
-  isoRoofDiamond(g,cx,cy-7+1,11,8,7,'#3ea4ba'); // water surface
-  isoRoofDiamond(g,cx,cy-7+1.6,8,6,7,'#4db6cc');
-  // central brass spout column + animated droplets
-  P(g,cx-2,cy-22,4,14,'#c9a24f'); P(g,cx-1,cy-22,1,14,'#ffe090');
-  P(g,cx-4,cy-24,8,3,'#c9a24f');
+  // PASS 13b: crisp 2:1 isometric rim highlight bands (no flat horizontal bars)
+  isoPoly(g,[[cx-13,cy-6],[cx,cy+0.5],[cx,cy+1.8],[cx-13,cy-4.7]],'rgba(255,244,210,0.55)');
+  isoPoly(g,[[cx,cy+0.5],[cx+10,cy-4.5],[cx+10,cy-3.2],[cx,cy+1.8]],'rgba(255,244,210,0.35)');
+  isoRoofDiamond(g,cx,cy-6,11,8,0,'#3ea4ba'); // water surface
+  isoRoofDiamond(g,cx,cy-6.6,8,6,0,'#4db6cc');
+  // PASS 13b: centered isoPrism brass pedestal column + miniature iso upper water bowl
+  isoPrism(g,cx,cy-6,3,3,9,'#c9a24f','#d8b060','#a8853c',PAL.out);
+  isoPrism(g,cx,cy-15,6,5,3,'#c9a24f','#e0b860','#a8853c',PAL.out); // upper bowl
+  isoRoofDiamond(g,cx,cy-18,4.5,3.5,0,'#3ea4ba');                    // bowl water
+  isoRoofDiamond(g,cx,cy-18.4,2.5,2,0,'#7fd0e0');
+  // shimmering arcing water droplets falling from the bowl into the basin
   const f=frame?0:1;
-  P(g,cx-7-f,cy-19+f*2,2,3,'rgba(160,230,245,0.9)'); P(g,cx+5+f,cy-18+f,2,3,'rgba(160,230,245,0.9)');
-  P(g,cx-9-f,cy-13+f*3,2,2,'rgba(200,244,250,0.8)'); P(g,cx+7+f,cy-12+f*2,2,2,'rgba(200,244,250,0.8)');
-  P(g,cx-1,cy-27+f,2,3,'#cfeef8'); // top jet sparkle
-  // rim highlight + water sparkle flecks
-  P(g,cx-10,cy-8,20,1,'rgba(255,244,210,0.5)');
-  P(g,cx-5+(f?2:0),cy-10,2,1,'rgba(255,255,255,0.85)'); P(g,cx+3-(f?2:0),cy-9,2,1,'rgba(255,255,255,0.7)');
+  P(g,cx-6-f,cy-14+f*2,2,3,'rgba(160,230,245,0.9)'); P(g,cx+4+f,cy-13+f,2,3,'rgba(160,230,245,0.9)');
+  P(g,cx-8-f,cy-9+f*3,2,2,'rgba(200,244,250,0.8)'); P(g,cx+6+f,cy-8+f*2,2,2,'rgba(200,244,250,0.8)');
+  P(g,cx-1,cy-24+f,2,3,'#cfeef8'); // top jet sparkle
+  // water sparkle flecks on the basin surface
+  P(g,cx-5+(f?2:0),cy-8,2,1,'rgba(255,255,255,0.85)'); P(g,cx+3-(f?2:0),cy-7,2,1,'rgba(255,255,255,0.7)');
   return setIsoAnchor(c,cx,cy,14,11);
 }
 function bakePlanter(mag){ // bougainvillea / cypress planter box
@@ -2789,11 +2893,20 @@ function bakeChaiRug(){ // cozy Iraqi chai rug + tiny brass tea table
   isoPoly(g,[[24,10],[37,16.5],[24,23],[11,16.5]],'#8a2828');
   for(let i=0;i<4;i++){ P(g,20+i*2,13+i,2,2,'#e8b830'); P(g,26-i*2,13+i,2,2,'#e8b830'); }
   P(g,23,15,3,3,'#f0d060');
-  // tiny brass tea table + steaming glass
-  P(g,30,8,2,8,'#8a6a34'); P(g,27,6,8,2,'#c9a24f'); P(g,28,5,6,1,'#ffe090');
-  P(g,30,1,3,4,'rgba(220,240,245,0.9)'); P(g,30,0,3,1,'#c06a20');
-  P(g,33,-2,1,3,'rgba(255,255,255,0.5)'); // steam wisp
-  return setIsoAnchor(c,24,16,20,10);
+  // PASS 13: crisp miniature 2:1 isoPrism low brass tea tray + iso teapot & glasses
+  isoPrism(g,30,14,6,6,4,'#c9a24f','#d8b060','#a8853c',PAL.out);      // brass tray (a=6,b=6,h=4)
+  isoRoofDiamond(g,30,10,4.5,4.5,0,'#ffe090');                        // sunlit tray top
+  // tiny isometric brass teapot on the tray
+  isoPrism(g,29,10,2,2,3,'#c9a24f','#e0b860','#a8853c',null);
+  isoRoofDiamond(g,29,7,2,2,0,'#ffe9a0');                             // pot lid
+  P(g,28,4,2,2,PAL.gold);                                            // lid knob
+  isoPoly(g,[[31,8],[33,9],[33,10],[31,9]],'#c9a24f');               // spout (2:1)
+  isoPoly(g,[[27.5,8],[26.5,9],[26.5,10],[27.5,9]],'#a8853c');       // handle
+  // two glowing tea glasses along the tray's 2:1 edge
+  isoPrism(g,33,12,1,1,2,'#e8a840','#ffd070','#c88830',null);
+  isoPrism(g,27,13,1,1,2,'#e8a840','#ffd070','#c88830',null);
+  P(g,29,0,1,4,'rgba(255,255,255,0.5)'); // steam wisp
+  return setIsoAnchor(c,24,26,20,10);
 }
 function bakeSpoolPallet(){ // stacked multicolored Bambu filament spool pallet
   const [c,g]=bCanvas(48,40);
@@ -2801,26 +2914,38 @@ function bakeSpoolPallet(){ // stacked multicolored Bambu filament spool pallet
   isoPrism(g,cx,cy,11,8,3,'#a07848','#b08858','#7a5a30',PAL.out); // wooden pallet
   for(let u=0.15;u<0.9;u+=0.25) isoQuadL(g,cx,cy,11,u,u+0.06,0.5,3,'#6b4a28');
   const SC=['#e8483c','#39d3f0','#f0a030','#8df04a','#c050e0','#ffd76e'];
-  // two stacked rows of vivid spools lying on their sides
-  for(let r=0;r<2;r++) for(let i=0;i<3;i++){
-    const sx=cx-9+i*7+(r?3:0), sy=cy-8-r*7;
-    P(g,sx,sy,6,6,'#2b2f36'); P(g,sx+1,sy+1,4,4,SC[(r*3+i)%6]);
-    P(g,sx+2,sy+2,2,2,'#2b2f36'); P(g,sx,sy,6,1,'rgba(255,255,255,0.25)'); }
+  // PASS 13: true 3D isoPrism filament spools — columns stepped along the pallet's
+  // exact 2:1 axes (dx=-5,dy=-2.5 / dx=+5,dy=+2.5), bright PLA bands on both iso
+  // faces, dark flange top diamonds + hub cores.
+  const mkSpool=(sx,sy,col)=>{
+    isoPrism(g,sx,sy,3,3,6,'#2b2f36','#3a3f48','#22252c',PAL.out);      // dark flange body
+    isoQuadL(g,sx,sy,3,0.12,0.88,1.2,4.8,col);                          // bright filament band (SW face)
+    isoQuadL(g,sx,sy,3,0.12,0.88,1.2,2,'rgba(255,255,255,0.35)');       // band sheen
+    isoQuadR(g,sx,sy,3,0.12,0.88,1.2,4.8,col);                          // band (SE face)
+    isoQuadR(g,sx,sy,3,0.12,0.88,1.2,4.8,'rgba(0,0,0,0.22)');
+    isoRoofDiamond(g,sx,sy-6,3,3,0,'#3a3f48');                          // top flange diamond
+    isoRoofDiamond(g,sx,sy-6,1.2,1.2,0,'#1a1d22');                      // dark hub core
+  };
+  mkSpool(cx-5,cy-0.5,SC[0]); mkSpool(cx+5,cy+4.5,SC[1]);               // front row (on pallet top)
+  mkSpool(cx,cy+2,SC[2]);                                               // rear-center spool
+  mkSpool(cx-5,cy-6.5,SC[3]); mkSpool(cx+5,cy-1.5,SC[4]);               // stacked second tier
   return setIsoAnchor(c,cx,cy,11,8);
 }
 function bakeBench(){ // warm sandstone corniche bench with terracotta potted palms
-  const [c,g]=bCanvas(52,40);
-  const cx=26, cy=32;
-  // sandstone bench slab (iso prism) + carved legs
+  const [c,g]=bCanvas(56,44);
+  const cx=28, cy=32;
+  // PASS 13b: crisp isoPrism sandstone supports UNDER the slab, on the 2:1 bench axis
+  isoPrism(g,cx-9,cy-0.5,3,3,5,'#b09a70','#bfa87c','#8a7450',null);  // NW leg
+  isoPrism(g,cx+9,cy+8.5,3,3,5,'#a08a60','#a8946a','#7a6444',null);  // SE leg
+  // sandstone bench slab (iso prism) resting on the supports
   isoPrism(g,cx,cy,13,6,5,'#d8c49a','#e2d0a8','#b09a70',PAL.out);
   isoQuadL(g,cx,cy,13,0.05,0.95,1,2,'#a8946a'); // seat shadow lip
-  P(g,cx-11,cy-2,4,5,'#b09a70'); P(g,cx+8,cy+2,4,5,'#8a7450');
-  // two tiny potted palms flanking the bench
-  for(const side of [-1,1]){ const px=cx+side*15;
-    isoPrism(g,px,cy+side*3,4,3,4,'#b06a38','#c07a44','#8a5228',null);
+  // PASS 13c: potted palms flush at BOTH ENDS of the true 2:1 bench axis (SAME sign for dx & dy!)
+  for(const side of [-1,1]){ const px=cx+side*13, py=cy+side*6.5;
+    isoPrism(g,px,py,4,3,4,'#b06a38','#c07a44','#8a5228',null);
     for(let i=0;i<5;i++){ const a2=-1+i*0.5;
-      P(g,px+a2*2.4,cy+side*3-8-Math.abs(a2),3,2,i%2?'#2a8a4a':'#35a05a'); }
-    P(g,px-1,cy+side*3-10,3,3,'#2a8a4a'); }
+      P(g,px+a2*2.4,py-8-Math.abs(a2),3,2,i%2?'#2a8a4a':'#35a05a'); }
+    P(g,px-1,py-10,3,3,'#2a8a4a'); }
   return setIsoAnchor(c,cx,cy,13,6);
 }
 function bakeAll(){
@@ -4144,6 +4269,16 @@ function draw(time){
       else if(nearBldg(gx,gy)) spr=SPR.plaza;
       else spr=SPR.ground[((gx*7+gy*13)%3+3)%3];
     }
+    // ---- PASS 13c: zebra crossings ONLY at intersections & the Arched Gate ----
+    if(spr===SPR.asphaltB && !isBridge(gx,gy)){
+      const roadX=isDrivable(gx-1,gy)&&isDrivable(gx+1,gy);
+      const roadY=isDrivable(gx,gy-1)&&isDrivable(gx,gy+1);
+      const straightX=roadX&&!(isDrivable(gx,gy-1)&&isDrivable(gx,gy+1));
+      const straightY=roadY&&!(isDrivable(gx-1,gy)&&isDrivable(gx+1,gy));
+      if((gx===5||gx===6)&&(gy===-2||gy===-1)) spr=SPR.crosswalkX; // directly across the Arched Compound Gate
+      else if(straightX&&((isDrivable(gx-1,gy-1)&&isDrivable(gx-1,gy+1))||(isDrivable(gx+1,gy-1)&&isDrivable(gx+1,gy+1)))) spr=SPR.crosswalkX;
+      else if(straightY&&((isDrivable(gx-1,gy-1)&&isDrivable(gx+1,gy-1))||(isDrivable(gx-1,gy+1)&&isDrivable(gx+1,gy+1)))) spr=SPR.crosswalkY;
+    }
     ctx.drawImage(spr,wx,wy);
     // ---- PASS 11b: RAZOR-CLEAN 2-lane isometric road markings — ONE golden dashed
     // centerline strictly on the true seam between the two parallel lanes of each
@@ -4440,13 +4575,16 @@ function draw(time){
     else if(e.k==='gate'){
       const gxp=Math.round(isoX(5,0)-SPR.gate.ax), gyp=Math.round(isoY(5,0)-SPR.gate.ay);
       ctx.drawImage(SPR.gate, gxp, gyp);
-      // ---- PASS 8b: crisp 14x14 framed BRAND_IMG crest centered on the arch header ----
+      // ---- PASS 13b: TRUE 2:1 iso-skewed BRAND_IMG crest centered on the teal gate header ----
       if(BRAND_IMG.complete && BRAND_IMG.naturalWidth>0){
         ctx.imageSmoothingEnabled=false;
-        const sx=gxp+41, sy=gyp+13; // arch center: (lx+rx)/2-7, (ly+ry)/2-30 in gate-canvas space
-        ctx.fillStyle='#160d07'; ctx.fillRect(sx-2,sy-2,18,18);
-        ctx.fillStyle='#d4aa4f'; ctx.fillRect(sx-1,sy-1,16,16);
-        ctx.drawImage(BRAND_IMG,sx,sy,14,14);
+        ctx.save();
+        ctx.translate(gxp+46, gyp+13);           // arch header center (gate-canvas space)
+        ctx.transform(1,0.5,0,1,0,0);            // wallNE down-right slope
+        ctx.fillStyle='#160d07'; ctx.fillRect(-9,-9,18,18);
+        ctx.fillStyle='#d4aa4f'; ctx.fillRect(-8,-8,16,16);
+        ctx.drawImage(BRAND_IMG,-7,-7,14,14);
+        ctx.restore();
       }
     }
     else if(e.k==='b'){
@@ -4456,16 +4594,25 @@ function draw(time){
       // ---- PASS 8b: crisp framed BRAND_IMG company signs on HQ / Warehouse ----
       if(BRAND_IMG.complete && BRAND_IMG.naturalWidth>0){
         ctx.imageSmoothingEnabled=false;
-        if(b.t==='hq'){ // 18x18 gold-framed crest sign centered on the roof ridge
-          const sx=Math.round(tx-9), sy=Math.round(ty-58);
-          ctx.fillStyle='#160d07'; ctx.fillRect(sx-2,sy-2,22,22);
-          ctx.fillStyle='#d4aa4f'; ctx.fillRect(sx-1,sy-1,20,20);
-          ctx.drawImage(BRAND_IMG,sx,sy,18,18);
-        } else if(b.t==='wh'){ // 14x14 framed sign on the shaded right side wall
-          const sx=Math.round(tx+13), sy=Math.round(ty-24);
-          ctx.fillStyle='#160d07'; ctx.fillRect(sx-2,sy-2,18,18);
-          ctx.fillStyle='#d4aa4f'; ctx.fillRect(sx-1,sy-1,16,16);
-          ctx.drawImage(BRAND_IMG,sx,sy,14,14);
+        if(b.t==='hq'){ // PASS 13b: 2:1 skewed crest on an angled dark-and-gold parapet fascia plaque
+          ctx.save();
+          ctx.imageSmoothingEnabled=false;
+          ctx.translate(Math.round(tx), Math.round(ty-56));
+          ctx.transform(1,0.5,0,1,0,0);          // left-front parapet fascia down-right slope
+          ctx.fillStyle='#160d07'; ctx.fillRect(-12,-12,24,24);
+          ctx.fillStyle='#d4aa4f'; ctx.fillRect(-11,-11,22,22);
+          ctx.fillStyle='#2b2016'; ctx.fillRect(-10,-10,20,20);
+          ctx.drawImage(BRAND_IMG,-9,-9,18,18);
+          ctx.restore();
+        } else if(b.t==='wh'){ // PASS 13b: 14x14 crest skewed flush onto the shaded right-front wall
+          ctx.save();
+          ctx.imageSmoothingEnabled=false;
+          ctx.translate(Math.round(tx+13), Math.round(ty-26));
+          ctx.transform(1,-0.5,0,1,0,0);         // right-front wall up-right slope
+          ctx.fillStyle='#160d07'; ctx.fillRect(-9,-9,18,18);
+          ctx.fillStyle='#d4aa4f'; ctx.fillRect(-8,-8,16,16);
+          ctx.drawImage(BRAND_IMG,-7,-7,14,14);
+          ctx.restore();
         }
       }
       // ---- PASS 11b: NO brand plaque on the Print Farm — the sleek dark-charcoal shell,
@@ -4487,7 +4634,7 @@ function draw(time){
       const d=e.o, tx=isoX(d.gx,d.gy), ty=isoY(d.gx,d.gy)+TH/2;
       if(d.t==='palm'){ const f=Math.floor(time*1.5+d.gx)%2; ctx.drawImage(SPR.palm[f], Math.round(tx-36), Math.round(ty-101)); }
       else if(d.t==='lamp') ctx.drawImage(SPR.lamp, Math.round(tx-10), Math.round(ty-52));
-      else if(d.t==='potpalm') ctx.drawImage(SPR.potpalm, Math.round(tx-18), Math.round(ty-40));
+      else if(d.t==='potpalm') ctx.drawImage(SPR.potpalm, Math.round(tx-SPR.potpalm.ax), Math.round(ty-SPR.potpalm.ay));
       // ---- PASS 11a: lush courtyard props ----
       else if(d.t==='fountain'){ const f=Math.floor(time*4)%2;
         ctx.drawImage(SPR.fountain[f], Math.round(tx-SPR.fountain[f].ax), Math.round(ty-SPR.fountain[f].ay)); }
@@ -4519,7 +4666,7 @@ function draw(time){
       if(wp.t==='palm'){ const f=((Math.floor(time*1.5+wp.gx)%2)+2)%2; ctx.drawImage(SPR.palm[f], Math.round(tx-36), Math.round(ty-101)); }
       else if(wp.t==='bush') ctx.drawImage(SPR.bush, Math.round(tx-14), Math.round(ty-16));
       else if(wp.t==='scrub') ctx.drawImage(SPR.scrub, Math.round(tx-12), Math.round(ty-13));
-      else if(wp.t==='rock') ctx.drawImage(SPR.rock, Math.round(tx-13), Math.round(ty-14));
+      else if(wp.t==='rock') ctx.drawImage(SPR.rock, Math.round(tx-SPR.rock.ax), Math.round(ty-SPR.rock.ay));
       else if(wp.t==='hut') ctx.drawImage(SPR.hut, Math.round(tx-SPR.hut.ax), Math.round(ty-SPR.hut.ay));
       else if(wp.t==='streetlight'){
         ctx.drawImage(SPR.streetlight, Math.round(tx-9), Math.round(ty-60));
@@ -4530,9 +4677,9 @@ function draw(time){
         ctx.beginPath(); ctx.ellipse(tx, ty-50, 12, 12, 0, 0, 7); ctx.fill();
         ctx.fillStyle='rgba(255,235,170,'+(la*0.7)+')';
         ctx.beginPath(); ctx.ellipse(tx, ty-50, 6, 6, 0, 0, 7); ctx.fill(); }
-      else if(wp.t==='signpost') ctx.drawImage(SPR.signpost, Math.round(tx-13), Math.round(ty-36));
+      else if(wp.t==='signpost') ctx.drawImage(SPR.signpost, Math.round(tx-SPR.signpost.ax), Math.round(ty-SPR.signpost.ay));
       else if(wp.t==='bench') ctx.drawImage(SPR.bench, Math.round(tx-SPR.bench.ax), Math.round(ty-SPR.bench.ay));
-      else if(wp.t==='potpalm') ctx.drawImage(SPR.potpalm, Math.round(tx-18), Math.round(ty-40));
+      else if(wp.t==='potpalm') ctx.drawImage(SPR.potpalm, Math.round(tx-SPR.potpalm.ax), Math.round(ty-SPR.potpalm.ay));
       else if(wp.t==='reed') ctx.drawImage(SPR.reed, Math.round(tx-13), Math.round(ty-18));
       else if(wp.t==='bparaNW') ctx.drawImage(SPR.bpara, Math.round(isoX(19,wp.gy)-32), Math.round(isoY(19,wp.gy)-16)); // NW outer edge: top-corner anchor
       else if(wp.t==='bparaSE') ctx.drawImage(SPR.bpara, Math.round(isoX(20,wp.gy)-32), Math.round(isoY(20,wp.gy)));   // SE outer edge: left-corner anchor
@@ -4552,7 +4699,7 @@ function draw(time){
       else if(f==='rockMesa'){ const s=SPR.rockMesa; ctx.drawImage(s, Math.round(tx-s.ax), Math.round(ty-s.ay)); }
       else if(f==='dscrub') ctx.drawImage(SPR.dscrub, Math.round(tx-13), Math.round(ty-15));
       else if(f==='acacia') ctx.drawImage(SPR.acacia, Math.round(tx-22), Math.round(ty-43));
-      else if(f==='ruin') ctx.drawImage(SPR.ruin, Math.round(tx-24), Math.round(ty-37));
+      else if(f==='ruin') ctx.drawImage(SPR.ruin, Math.round(tx-SPR.ruin.ax), Math.round(ty-SPR.ruin.ay));
     } else if(e.k==='ped'){
       const p=e.o, pp=e.p2; const f=Math.floor(time*7+p.kind)%2;
       ctx.drawImage(SPR.ped[p.kind][f], Math.round(pp.x-8), Math.round(pp.y-24));
