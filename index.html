@@ -28,15 +28,18 @@
     box-shadow: inset 2px 2px 0 rgba(255,232,175,0.22), inset -2px -2px 0 rgba(15,8,4,0.65), 0 3px 0 #160d07; }
   /* ---------- TOP HUD (carved timber + brass trim) ---------- */
   #topbar { position:absolute; top:0; left:0; right:0; display:flex; align-items:center; gap:6px;
-    padding:7px 10px; color:#ffe9b8; font-size:13px; z-index:20; flex-wrap:nowrap; overflow:hidden;
+    padding:7px 10px; color:#ffe9b8; font-size:13px; z-index:20; flex-wrap:nowrap;
+    overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
     background:
       repeating-linear-gradient(90deg, rgba(255,220,150,0.045) 0 2px, rgba(0,0,0,0) 2px 6px),
       repeating-linear-gradient(0deg, rgba(0,0,0,0.12) 0 1px, rgba(0,0,0,0) 1px 4px),
       linear-gradient(#4a3320, #33221466 0, #2c1d12);
     border-bottom:3px solid #d4aa4f; box-shadow:0 2px 0 #160d07, inset 0 -2px 0 rgba(15,8,4,0.5); }
+  #topbar::-webkit-scrollbar { display:none; }
+  #topbar > * { white-space:nowrap; flex-shrink:0; }
   .pill { display:inline-flex; align-items:center; gap:3px; background:#1d120a;
     border:2px solid #160d07; box-shadow: inset 1px 1px 0 rgba(255,232,175,0.14), inset -1px -1px 0 rgba(0,0,0,0.5);
-    padding:2px 7px; white-space:nowrap; text-shadow:1px 1px 0 #160d07; }
+    padding:2px 7px; white-space:nowrap; flex-shrink:0; text-shadow:1px 1px 0 #160d07; }
   .pill b { color:#fff; }
   .dot { width:8px; height:8px; display:inline-block; border:1px solid #160d07; }
   #cashPill b { color:#8df08d; } #iqdPill { color:#d8c49a; font-size:10px; }
@@ -45,18 +48,21 @@
   .spd { background:#6e4d29; color:#ffe9b8; border:2px solid #160d07;
     box-shadow: inset 1px 1px 0 rgba(255,232,175,0.3), inset -1px -1px 0 rgba(15,8,4,0.6), 0 2px 0 #160d07;
     padding:2px 7px; cursor:pointer; font-size:12px; font-weight:bold; text-shadow:1px 1px 0 #160d07;
-    font-family:inherit; }
+    font-family:inherit; white-space:nowrap; flex-shrink:0; }
+  #guideBtn { white-space:nowrap; flex-shrink:0; }
+  #brandTop { flex-shrink:0; }
   .spd:hover { background:#7f5c33; }
   .spd:active { transform:translateY(2px); box-shadow: inset 1px 1px 0 rgba(15,8,4,0.6), 0 0 0 #160d07; }
   .spd.on { background:#d4aa4f; color:#241a10; text-shadow:1px 1px 0 rgba(255,240,200,0.5); }
   /* ---------- BOTTOM BAR ---------- */
-  #botbar { position:absolute; bottom:0; left:0; right:0; display:flex; gap:6px; padding:6px 8px; z-index:20;
-    align-items:center;
+  #botbar { position:absolute; bottom:0; left:0; right:0; display:flex; gap:6px; padding:9px 8px 6px; z-index:20;
+    align-items:center; overflow-x:auto; overflow-y:visible; scrollbar-width:none;
     background:
       repeating-linear-gradient(90deg, rgba(255,220,150,0.045) 0 2px, rgba(0,0,0,0) 2px 6px),
       linear-gradient(#33221a, #241710);
     border-top:3px solid #d4aa4f; box-shadow:0 -2px 0 #160d07, inset 0 2px 0 rgba(15,8,4,0.5); }
-  .abtn { position:relative; background:#6e4d29; color:#ffe9b8; border:2px solid #160d07;
+  #botbar::-webkit-scrollbar { display:none; }
+  .abtn { position:relative; background:#6e4d29; color:#ffe9b8; border:2px solid #160d07; flex-shrink:0;
     padding:9px 14px; cursor:pointer; font-size:13px; font-weight:800; letter-spacing:0.4px;
     text-transform:uppercase; min-height:42px; white-space:nowrap; font-family:inherit;
     text-shadow:1px 1px 0 #160d07;
@@ -122,23 +128,28 @@
   /* ---------- BUILD MENU ---------- */
   #buildmenu { position:absolute; left:8px; top:44px; width:252px; background:#2c1d12;
     border:2px solid #160d07; box-shadow: inset 2px 2px 0 rgba(255,232,175,0.2), inset -2px -2px 0 rgba(15,8,4,0.6), 0 3px 0 #160d07;
-    padding:8px; color:#ffe9b8; z-index:25; display:none; }
+    padding:8px; color:#ffe9b8; z-index:25; display:none;
+    max-height:calc(100% - 108px); overflow-y:auto; scrollbar-width:thin; scrollbar-color:#8a6532 #1a110a; }
   #buildmenu.brassriv::before { z-index:0; }
   #buildmenu.open { display:block; }
-  .bcard { display:flex; gap:8px; align-items:center; padding:5px; border:2px solid #160d07;
+  .bcard { display:flex; gap:8px; align-items:center; padding:4px 5px; border:2px solid #160d07;
     box-shadow: inset 1px 1px 0 rgba(255,232,175,0.12);
-    margin-bottom:5px; cursor:pointer; background:#3f2a1a; }
+    margin-bottom:4px; cursor:pointer; background:#3f2a1a; }
   .bcard:hover { border-color:#d4aa4f; }
   .bcard.sel { border-color:#8df08d; background:#22301c; }
   .bcard.dis { opacity:.45; cursor:not-allowed; }
-  .bcard .bi { width:34px; height:34px; image-rendering:pixelated; flex:none; }
+  .bcard .bi { width:40px; height:40px; background:#1d120a; border:1px solid #6e4d29;
+    image-rendering:pixelated; flex:none; }
+  #buildmenu .bmhead { display:flex; align-items:center; gap:6px; margin-bottom:6px; }
+  #buildmenu .bmhead b { flex:1; font-size:13px; color:#ffd76e; text-shadow:1px 1px 0 #160d07; }
   .bcard .bn { font-size:12px; font-weight:bold; text-shadow:1px 1px 0 #160d07; }
   .bcard .bc { font-size:10px; color:#d4aa4f; }
   .bcard .bd { font-size:10px; color:#bfa87e; }
   /* ---------- INSPECTOR ---------- */
   #inspector { position:absolute; left:8px; top:44px; width:252px; background:#2c1d12;
     border:2px solid #160d07; box-shadow: inset 2px 2px 0 rgba(255,232,175,0.2), inset -2px -2px 0 rgba(15,8,4,0.6), 0 3px 0 #160d07;
-    padding:9px; color:#ffe9b8; z-index:25; display:none; }
+    padding:9px; color:#ffe9b8; z-index:25; display:none;
+    max-height:calc(100% - 108px); overflow-y:auto; scrollbar-width:thin; scrollbar-color:#8a6532 #1a110a; }
   #inspector.brassriv::before { z-index:0; }
   #inspector.open { display:block; }
   #inspector h3 { margin:0 0 4px; font-size:14px; color:#ffd76e; text-shadow:1px 1px 0 #160d07; }
@@ -318,7 +329,7 @@
   .mbox, #questBox, #buildmenu, #inspector {
     outline:1px solid rgba(212,170,79,0.27); outline-offset:-5px; }
   /* --- refined dark-wood custom scrollbars with brass thumbs --- */
-  .mbox, #tickerLog { scrollbar-width:thin; scrollbar-color:#8a6532 #1a110a; }
+  .mbox, #tickerLog, #buildmenu, #inspector { scrollbar-width:thin; scrollbar-color:#8a6532 #1a110a; }
   ::-webkit-scrollbar { width:8px; height:8px; }
   ::-webkit-scrollbar-track { background:#1a110a; }
   ::-webkit-scrollbar-thumb { background:#8a6532; border:1px solid #160d07;
@@ -351,7 +362,16 @@
   #tickerLog { box-shadow: inset 1px 1px 0 rgba(255,232,175,0.12), 0 2px 0 #160d07, 0 0 0 1px rgba(212,170,79,0.18); }
   /* --- topbar/botbar breathing room --- */
   #topbar { gap:7px; } #botbar { gap:8px; }
-  @media (max-width:860px){ #topbar{ gap:3px; } #botbar{ gap:4px; } }</style>
+  @media (max-width:860px){ #topbar{ gap:3px; } #botbar{ gap:4px; } }
+  /* ================= PASS 14a: MOBILE PHONE (≤760px) RESPONSIVE POLISH ================= */
+  @media (max-width:760px){
+    #hint { display:none; } /* never collide with the ticker on phones */
+    #tickerWrap { width:calc(100% - 16px); bottom:58px; }
+    #buildmenu, #inspector { width:min(260px, calc(100% - 16px)); max-height:calc(100% - 104px); }
+    .mbox { width:calc(100% - 14px); max-height:calc(100% - 20px); }
+    .suprow { flex-wrap:wrap; }
+    .supcard { min-width:110px; }
+  }</style>
 </head>
 <body>
 <div id="app">
@@ -1121,19 +1141,35 @@ function bakeSouq(lv){
   return setIsoAnchor(c,cx,cy,a,b);
 }
 function bakePower(lv){
-  const [c,g]=bCanvas(112,116);
+  const [c,g]=bCanvas(lv>=3?128:112, lv>=3?120:116);
   if(lv>=3){ // full isometric solar array farm + control hut
-    isoPrism(g,36,104,12,10,14,PAL.metalL,PAL.metal,PAL.metalD,PAL.out);
-    isoQuadL(g,36,104,12,0.2,0.8,4,10,'#3a3a42');
-    isoQuadL(g,36,104,12,0.3,0.7,5,8,PAL.orange);
+    // ---- PASS 14b: WIDER concrete foundation slab — every panel sits squarely on it ----
+    isoRoofDiamond(g,64,102,44,42,0,'#9a8e78');          // slab top (wide)
+    isoPoly(g,[[20,80],[64,102],[64,107],[20,85]],'#7a6e58');   // SW curb face
+    isoPoly(g,[[64,102],[106,81],[106,86],[64,107]],'#6a5e4a'); // SE curb face
+    isoRoofDiamond(g,64,101,40,38,0,'#b0a48c');          // inner pad
+    g.strokeStyle='rgba(60,50,38,0.5)'; g.lineWidth=1;    // expansion joints along iso axes
+    g.beginPath(); g.moveTo(38,88); g.lineTo(90,88); g.moveTo(48,95); g.lineTo(80,95); g.stroke();
+    // ---- metallic inverter/control hut on the slab (SW corner) ----
+    isoPrism(g,40,96,11,9,13,PAL.metalL,PAL.metal,PAL.metalD,PAL.out);
+    isoQuadL(g,40,96,11,0.2,0.8,4,9,'#3a3a42');
+    isoQuadL(g,40,96,11,0.3,0.7,5,7,PAL.orange);
+    // ---- dark conduit rails linking both panel rows to the control hut ----
+    g.strokeStyle='#3a3a42'; g.lineWidth=2;
+    g.beginPath(); g.moveTo(44,78); g.lineTo(40,90); g.moveTo(78,84); g.lineTo(50,94); g.moveTo(96,72); g.lineTo(56,92); g.stroke();
+    g.strokeStyle='#5a5a62'; g.lineWidth=1;
+    g.beginPath(); g.moveTo(44,77); g.lineTo(40,89); g.moveTo(78,83); g.lineTo(50,93); g.moveTo(96,71); g.lineTo(56,91); g.stroke();
+    // ---- 2×3 angled solar panel rows — ALL squarely inside the concrete diamond ----
     for(let r=0;r<2;r++) for(let i=0;i<3;i++){
-      const px=14+i*30+r*8, py=52+r*26;
+      const px=52+i*26+r*10, py=58+r*22;
       isoPrism(g,px,py,2,2,10,PAL.metalL,PAL.metalD,'#4a5660',null);
       isoPoly(g,[[px-12,py-6],[px+6,py-15],[px+10,py-11],[px-8,py-2]],'#2a4a7a');
       isoPoly(g,[[px-12,py-6],[px+6,py-15],[px+7,py-13.5],[px-11,py-4.5]],'#4a7ab0');
       for(let k=0;k<4;k++) isoPoly(g,[[px-10+k*4,py-5.5-k*2],[px-9+k*4,py-6-k*2],[px-5+k*4,py-11-k*2],[px-6+k*4,py-10.5-k*2]],'#1a3a60');
     }
-    return setIsoAnchor(c,56,98,28,26);
+    // ---- glowing green status LED on the hut ----
+    P(g,42,85,3,3,'#2ef08a'); P(g,43,86,1,1,'#c8ffe0');
+    return setIsoAnchor(c,64,102,44,42);
   }
   const cx=50, cy=100, a=26, b=24, h=26;
   // ---- PASS 11a: richer dark industrial shell + crisp cooling fins ----
@@ -1209,6 +1245,94 @@ function bakeTruckBay(lv){
   if(lv>=3){ isoRoofDiamond(g,cx,cy-h-5,a,b,0,PAL.gold); }
   return setIsoAnchor(c,cx,cy,a,b);
 }
+/* ---------- PASS 14a: AUTO-MEDS CLINIC — true 2:1 isometric Baghdad clinical pharmacy ---------- */
+function bakeMedDispensary(lv){
+  const [c,g]=bCanvas(124,112);
+  const cx=58, cy=100, a=28, b=26, h=26+(lv>=3?6:0);
+  // ---- crisp sandstone-ivory clinic prism (top / sunlit-left / shaded-right) ----
+  isoPrism(g,cx,cy,a,b,h,'#f0eadc','#e4dccb','#bfb6a2',PAL.out);
+  // soft sunlit sheen band on the left wall
+  isoQuadL(g,cx,cy,a,0.04,0.5,h-6,h-3,'#f8f4e8');
+  // recessed turquoise clinical plinth band along the base of both faces
+  isoQuadL(g,cx,cy,a,0,1,0,4,'#1b7a78');
+  isoQuadL(g,cx,cy,a,0,1,0,1.5,'#145c5a');
+  isoQuadR(g,cx,cy,b,0,1,0,4,'#145c5a');
+  isoQuadR(g,cx,cy,b,0,1,0,1.5,'#0e4442');
+  // gleaming seafoam-teal roof cornice
+  isoQuadL(g,cx,cy,a,0,1,h-2,h,'#26a69a');
+  isoQuadL(g,cx,cy,a,0,1,h-0.8,h,'#4de6f5');
+  isoQuadR(g,cx,cy,b,0,1,h-2,h,'#1b7a78');
+  isoQuadR(g,cx,cy,b,0,1,h-0.8,h,'#26a69a');
+  // dark slate parapet roof diamond
+  isoRoofDiamond(g,cx,cy-h,a-3,b-3,0,'#3a4a52');
+  isoRoofDiamond(g,cx,cy-h,a-5,b-5,0,'#4a5a62');
+  // ---- LEFT-FRONT: illuminated automated pharmacy dispenser bay ----
+  isoQuadL(g,cx,cy,a,0.14,0.72,7,h-5,PAL.out);            // recessed frame
+  isoQuadL(g,cx,cy,a,0.17,0.69,8,h-6,'#162a34');          // dark glass bay
+  // tiny shelves of red / cyan / amber pill bottles
+  const pillCols=['#e05a4a','#39d3f0','#f0a030','#e05a4a','#39d3f0'];
+  for(let s2=0;s2<2;s2++){ const z=12+s2*5;
+    isoQuadL(g,cx,cy,a,0.19,0.67,z,z+0.8,'#2a4a5a');       // shelf ledge
+    for(let i=0;i<5;i++){ const u=0.21+i*0.095;
+      isoQuadL(g,cx,cy,a,u,u+0.05,z+1,z+3.6,pillCols[(i+s2)%5]);
+      isoQuadL(g,cx,cy,a,u+0.01,u+0.04,z+3.6,z+4.2,'#f5f2ea'); } } // white caps
+  // bright glowing cyan touch display
+  isoQuadL(g,cx,cy,a,0.42,0.66,22,25.5,'#0e2a36');
+  isoQuadL(g,cx,cy,a,0.44,0.64,22.6,25,'#39d3f0');
+  isoQuadL(g,cx,cy,a,0.46,0.56,23.4,24.2,'#a8f4ff');       // display text line
+  // metallic pill-pickup slot at the bottom
+  isoQuadL(g,cx,cy,a,0.24,0.5,8.6,11,'#8a9aa8');
+  isoQuadL(g,cx,cy,a,0.27,0.47,9.2,10.6,'#1a222a');
+  // crisp 2:1 mint-and-white striped clinic awning above the bay
+  isoAwningL(g,cx,cy,a,0.12,0.74,h-4,h-8,'#26a69a','#f5f2ea');
+  // ---- RIGHT-FRONT: bold 2:1 isometric emerald medical cross + vent louver ----
+  { const vcx=0.5, arm=0.10, thick=0.075;
+    // vertical bar (border + bright core)
+    isoQuadR(g,cx,cy,b,vcx-arm-thick,vcx+arm+thick,9,21,'#1f9d7a');
+    isoQuadR(g,cx,cy,b,vcx-arm,vcx+arm,10,20,'#48f0b0');
+    // horizontal bar
+    isoQuadR(g,cx,cy,b,vcx-arm-thick*2.6,vcx+arm+thick*2.6,13.5,18.5,'#1f9d7a');
+    isoQuadR(g,cx,cy,b,vcx-arm-thick*2.2,vcx+arm+thick*2.2,14.3,17.7,'#48f0b0');
+    isoQuadR(g,cx,cy,b,vcx-arm*0.5,vcx+arm*0.5,15,17,'#d8fff0'); // bright core glint
+    // dark clinical ventilation louver (lower right)
+    isoQuadR(g,cx,cy,b,0.14,0.4,4,9,PAL.out);
+    for(let i=0;i<3;i++) isoQuadR(g,cx,cy,b,0.16,0.38,4.8+i*1.7,5.8+i*1.7,'#5a6a72'); }
+  // ---- ROOFTOP: raised illuminated neon pharmacy cross beacon ----
+  isoPrism(g,cx,cy-h,5,4,4,'#2a3a42','#3a4a52','#22303a',PAL.out);   // plinth
+  P(g,cx-2,cy-h-14,4,10,'#1f9d7a'); P(g,cx-5,cy-h-11,10,4,'#1f9d7a'); // cross border
+  P(g,cx-1,cy-h-13,2,8,'#2ee89a'); P(g,cx-4,cy-h-10,8,2,'#2ee89a');   // bright core
+  P(g,cx-1,cy-h-12,1,3,'#d8fff0'); P(g,cx-3,cy-h-10,3,1,'#d8fff0');   // glints
+  // ---- Lv2: rooftop AC chiller + twin glowing cyan pill-synthesis glass chambers ----
+  if(lv>=2){
+    isoPrism(g,cx-a+8,cy-(a-8)*0.5-1,5,4,7,'#8a9aa8','#b8c6d0','#5f6e7c',PAL.out); // AC chiller
+    isoQuadL(g,cx-a+8,cy-(a-8)*0.5-1,5,0.15,0.85,2,5,'#3a4a52');
+    P(g,cx-a+10,cy-(a-8)*0.5-10,4,2,'#5f6e7c');
+    for(const off of [10,20]){ const bx=cx+off-6, byy=cy-h+2-off*0.28;
+      isoPrism(g,bx,byy,3,3,8,'#2a4a56','#39d3f0','#1b7a78',PAL.out);   // glass chamber
+      isoQuadL(g,bx,byy,3,0.2,0.8,1.5,6.5,'#a8f4ff');
+      P(g,bx-1,byy-11,3,2,'#4de6f5'); }                                 // glowing caps
+  }
+  // ---- Lv3: taller upper clinical lab bay + mini-solar strips + holo beacon + cryo-vial tank ----
+  if(lv>=3){
+    isoPrism(g,cx-2,cy-h+2,12,10,10,'#f0eadc','#e4dccb','#bfb6a2',PAL.out); // upper lab tier
+    isoQuadL(g,cx-2,cy-h+2,12,0.1,0.9,h-4,h-1,'#1b7a78');                  // lab window band
+    isoQuadL(g,cx-2,cy-h+2,12,0.12,0.88,h-3.4,h-1.6,'#39d3f0');
+    isoRoofDiamond(g,cx-2,cy-h-8,9,7,0,'#3a4a52');
+    // rooftop mini-solar strips
+    for(let i=0;i<2;i++){ const sx=cx-14+i*12, sy=cy-h+6-i*3.4;
+      isoPoly(g,[[sx,sy],[sx+10,sy-5],[sx+13,sy-3],[sx+3,sy+2]],'#2a4a7a');
+      isoPoly(g,[[sx,sy],[sx+10,sy-5],[sx+11,sy-4],[sx+1,sy+1]],'#4a7ab0'); }
+    // glowing turquoise holo-cross beacon on the lab tier
+    P(g,cx-1,cy-h-22,3,8,'#2ee89a'); P(g,cx-4,cy-h-19,9,3,'#2ee89a');
+    P(g,cx,cy-h-21,1,5,'#d8fff0'); P(g,cx-3,cy-h-18,4,1,'#d8fff0');
+    // cryo-vial tank beside the clinic (right-front)
+    const vx=cx+b+7, vy=cy-b*0.5+8;
+    isoPrism(g,vx,vy,4,4,12,'#2a4a56','#39d3f0','#1b7a78',PAL.out);
+    isoQuadL(g,vx,vy,4,0.2,0.8,2,10,'#a8f4ff');
+    P(g,vx-3,vy-15,7,3,'#8a9aa8'); P(g,vx-2,vy-17,5,2,'#5f6e7c');
+  }
+  return setIsoAnchor(c,cx,cy,a,b);
+}
 /* ---------- DECOR SPRITES ---------- */
 function bakePalm(frame){
   const [c,g]=bCanvas(72,110);
@@ -1231,13 +1355,196 @@ function bakeCrate(){ const [c,g]=bCanvas(40,36);
   isoQuadL(g,20,32,12,0.4,0.6,2,12,"#8a6238");
   isoQuadR(g,20,32,12,0.2,0.8,3,6,"#5a4024");
   P(g,17,15,6,2,"#c9a24f"); return setIsoAnchor(c,20,32,12,12); }
-function bakeWorker(color,frame){ const [c,g]=bCanvas(20,26);
-  P(g,6,22,3,4,'#3a2c1e'); P(g,11,22,3,4,'#3a2c1e'); // legs
-  const lo=frame?1:0; P(g,5+lo,24,4,2,'#2b1e16'); P(g,11-lo,24,4,2,'#2b1e16');
-  P(g,5,12,10,10,'#f5ecd8'); P(g,5,12,10,2,'#d8ccb0'); // thobe
-  P(g,6,4,8,8,'#e8c8a0'); P(g,6,3,8,3,'#f5ecd8'); P(g,7,7,2,2,'#2b1e16'); P(g,11,7,2,2,'#2b1e16'); // head+ghutra
-  P(g,12,13,5,5,color); P(g,13,14,3,3,'#1a120c'); // carried spool
-  return c; }
+/* ===== PASS 14b: 4-DIRECTION 4-FRAME PIXEL CHARACTER ENGINE ===== */
+function outlinePixelArt(c,col='#1c120c'){
+  const g=c.getContext('2d'), w=c.width, h=c.height;
+  const img=g.getImageData(0,0,w,h), d=img.data;
+  const out=new Uint8ClampedArray(d);
+  const r=parseInt(col.slice(1,3),16), gr=parseInt(col.slice(3,5),16), b=parseInt(col.slice(5,7),16);
+  for(let y=1;y<h-1;y++) for(let x=1;x<w-1;x++){
+    const i=(y*w+x)*4;
+    if(d[i+3]>20) continue;
+    if(d[i-4+3]>20 || d[i+4+3]>20 || d[i-w*4+3]>20 || d[i+w*4+3]>20){
+      out[i]=r; out[i+1]=gr; out[i+2]=b; out[i+3]=255;
+    }
+  }
+  img.data.set(out); g.putImageData(img,0,0);
+  return c;
+}
+function isoDir(dx,dy){ if(dx>0) return 0; if(dy>0) return 1; if(dy<0) return 2; return 3; }
+// Shared proportional isometric person painter — 24x32 canvas, foot anchor cx=12, cy=30.
+// dir: 0=SE(front-right) 1=SW(front-left, mirrored) 2=NE(back-right) 3=NW(back-left, mirrored)
+// frame: 0..3 walk cycle (1 & 3 = passing frames with 1px bob; frame 1 doubles as calm idle)
+function bakeIsoPerson(spec,dir,frame){
+  const [c,g]=bCanvas(24,32);
+  const back=(dir===2||dir===3);
+  const bob=(frame===1||frame===3)?-1:0;
+  // ---- 4-frame walk kinematics: stride feet, bobbing torso, opposite arm swing ----
+  const fFoot=(frame===0)?29:(frame===2?28:29);   // front foot bottom row (29 = planted)
+  const bFoot=(frame===0)?28:(frame===2?29:29);   // back foot bottom row
+  const fX=12+(frame===0?1:(frame===2?-1:0));     // front leg x (stride shift)
+  const bX=9+(frame===0?-1:(frame===2?1:0));      // back leg x
+  const carry=spec.carry||null;
+  const fA=carry?0:(frame===0?-1:(frame===2?1:0));  // front arm swing (held = steady)
+  const bA=carry?0:(frame===0?1:(frame===2?-1:0));  // back arm swings opposite
+  const ty=bob;
+  // ---- 1. LEGS & FOOTWEAR ----
+  if(spec.style==='robe'){
+    // graceful tapered skirt hem with central shadow fold + hem trim
+    P(g,8,20+ty,8,7,spec.robe);
+    P(g,8,20+ty,2,7,spec.robeHi); P(g,14,20+ty,2,7,spec.robeD);
+    P(g,11,21+ty,1,6,spec.robeD);                    // central fold
+    P(g,8,26+ty,8,1,spec.hem);                       // hem trim
+    // two dark sandals stepping out underneath
+    P(g,fX,fFoot-1,3,2,spec.shoe||'#2b1e16');
+    P(g,bX,bFoot-1,3,2,spec.shoeD||'#221812');
+  } else {
+    // two distinct trouser legs + dark work boots
+    P(g,bX,22,3,Math.max(2,bFoot-24),spec.pantsD);  // back leg (shaded)
+    P(g,bX,bFoot-2,3,2,spec.shoeD||'#221812');
+    P(g,fX,22,3,Math.max(2,fFoot-24),spec.pants);
+    P(g,fX,fFoot-2,3,2,spec.shoe||'#2b1e16');
+    P(g,fX,22,1,Math.max(2,fFoot-24),spec.pantsHi||'rgba(255,255,255,.14)'); // sunlit edge
+  }
+  // ---- 2. BACK ARM (far side, swings opposite to front leg) ----
+  P(g,7,15+ty+bA,3,5,spec.sleeveD||spec.topD||spec.top);
+  P(g,7,20+ty+bA,2,2,spec.skinD||spec.skin);        // back skin hand
+  // ---- 3. TORSO / OUTFIT (rounded shoulders, sunlit left, shadow fold right) ----
+  P(g,9,13+ty,6,2,spec.top);                        // shoulder row
+  P(g,8,14+ty,8,6,spec.top);                       // main torso y=14..19
+  P(g,8,14+ty,2,6,spec.topHi||'rgba(255,255,255,.16)'); // sunlit highlight
+  P(g,14,14+ty,2,6,spec.topD||'rgba(0,0,0,.18)');  // shadow fold
+  P(g,8,20+ty,8,1,spec.waist||spec.topD||spec.top);// waist / belt line
+  // ---- outfit accents ----
+  if(spec.accent==='bambu'){ P(g,8,15+ty,8,1,'#2ee89a'); P(g,12,17+ty,2,2,'#f5ecd8'); P(g,12,17+ty,2,1,'#39d3f0'); } // mint chest stripe + RFID ID badge
+  else if(spec.accent==='vest'){ P(g,9,14+ty,6,6,'#e8b830'); P(g,9,14+ty,1,6,'#f5d060'); P(g,14,14+ty,1,6,'#b89020');
+    P(g,9,17+ty,6,1,'#e8f0f4'); P(g,9,18+ty,6,1,'#c8d4dc'); }               // hi-vis amber + silver reflective strips
+  else if(spec.accent==='bisht'){ // camel open bisht cloak + gold embroidered trim
+    if(back){ P(g,8,13+ty,8,8,'#b08a4a'); P(g,8,13+ty,8,1,'#d4aa4f'); P(g,8,13+ty,1,8,'#d4aa4f'); P(g,15,13+ty,1,8,'#8a6a34'); P(g,15,13+ty,1,8,'#d4aa4f'); }
+    else { P(g,8,13+ty,3,8,'#b08a4a'); P(g,10,13+ty,1,8,'#d4aa4f'); P(g,8,13+ty,8,1,'#c9a24f'); } }
+  else if(spec.accent==='abaya'){ P(g,11,14+ty,1,7,'#d4aa4f'); P(g,12,14+ty,1,7,'#a8843a'); } // gleaming gold vertical trim
+  else if(spec.accent==='jacket'){ P(g,10,13+ty,4,2,'#f5f0e8'); P(g,9,13+ty,1,8,'#5a6a3e'); P(g,14,13+ty,1,8,'#4a5a32');
+    if(back){ P(g,9,14+ty,6,6,'#3a4a5a'); P(g,9,14+ty,6,1,'#4a5a6a'); P(g,11,16+ty,2,2,'#2e3a48'); } } // backpack on back views
+  else if(spec.accent==='shirt'){ P(g,10,13+ty,4,1,'#e8f0f8'); P(g,11,14+ty,2,1,'#2e3a4a'); P(g,11,15+ty,2,4,'#2e3a4a'); P(g,11,19+ty,2,1,'#22303e'); } // collar + dark tie
+  else if(spec.accent==='kurtaVest'){ P(g,9,14+ty,6,6,'#a05a30'); P(g,9,14+ty,1,6,'#b86a3c'); P(g,14,14+ty,1,6,'#7a4220');
+    P(g,9,17+ty,6,1,'#c88a50'); }                                             // rust vest over cream kurta
+  // ---- 4. HEAD & NECK (6x6 rounded oval, NOT a giant square!) ----
+  P(g,10,12+ty,4,2,spec.skinD);                      // neck / collar
+  P(g,9,7+ty,6,5,spec.skin);                        // head y=7..11
+  P(g,10,6+ty,4,1,spec.skin);                       // rounded crown
+  P(g,9,7+ty,1,3,spec.skinHi);                      // sunlit cheek/forehead edge
+  P(g,14,10+ty,1,2,spec.skinD);                     // jaw shadow
+  // ---- 5. HEADWEAR ----
+  const hw=spec.head;
+  if(hw==='ghutra'){
+    if(back){ // full draped cloth over skull + hanging keffiyeh tail, agal ring
+      P(g,8,5+ty,8,4,'#f5ecd8'); P(g,8,5+ty,8,1,'#e0d4b8');
+      P(g,8,9+ty,8,4,'#f5ecd8'); P(g,8,9+ty,2,4,'#e0d4b8'); P(g,14,9+ty,2,4,'#e0d4b8');
+      for(let y=9;y<13;y++) for(let x=9;x<14;x++) if((x+y)%4===0) P(g,x,y+ty,1,1,'#c03a2e'); // subtle red weave
+      P(g,8,5+ty,8,1,'#1c120c'); P(g,8,6+ty,8,1,'#3a2c20'); // black double agal ring
+    } else {
+      P(g,8,5+ty,8,3,'#f5ecd8');                     // cloth crown
+      P(g,8,5+ty,8,1,'#1c120c'); P(g,8,6+ty,8,1,'#3a2c20'); // black double agal
+      P(g,9,4+ty,6,1,'#f5ecd8');
+      P(g,8,8+ty,2,6,'#f5ecd8'); P(g,15,8+ty,2,4,'#e8dcc0'); // side drapes
+      P(g,8,10+ty,1,1,'#c03a2e'); P(g,9,12+ty,1,1,'#c03a2e'); P(g,15,10+ty,1,1,'#c03a2e'); // subtle red check
+    }
+  } else if(hw==='helmet'){
+    if(back){ P(g,8,4+ty,8,5,'#eef2f4'); P(g,8,8+ty,8,2,'#b8c4cc'); P(g,9,4+ty,6,1,'#ffffff'); P(g,8,9+ty,8,1,'#8a96a0'); }
+    else { P(g,8,4+ty,8,4,'#eef2f4'); P(g,9,3+ty,6,1,'#eef2f4'); P(g,14,4+ty,2,4,'#b8c4cc');
+      P(g,9,4+ty,3,1,'#ffffff'); P(g,12,6+ty,2,1,'#2ee89a');   // mint emblem
+      P(g,14,7+ty,3,1,'#d8e0e4'); P(g,15,8+ty,2,1,'#b8c4cc'); } // brim toward walking dir
+  } else if(hw==='cap'){
+    if(back){ P(g,8,5+ty,8,4,'#2e3a52'); P(g,8,8+ty,8,1,'#222c40'); P(g,9,5+ty,4,1,'#3a4864'); }
+    else { P(g,9,4+ty,6,3,'#2e3a52'); P(g,10,3+ty,4,1,'#2e3a52'); P(g,14,6+ty,3,1,'#222c40'); P(g,9,6+ty,6,1,'#222c40'); P(g,10,4+ty,3,1,'#3a4864'); }
+  } else if(hw==='hijab'){
+    if(back){ // graceful full drape over head & shoulders — ZERO face visible
+      P(g,8,5+ty,8,4,spec.hijab); P(g,9,4+ty,6,1,spec.hijab);
+      P(g,8,9+ty,8,6,spec.hijab); P(g,8,9+ty,2,6,spec.hijabD); P(g,14,9+ty,2,6,spec.hijabD);
+      P(g,9,10+ty,6,1,spec.hijabD); P(g,8,14+ty,8,1,spec.hijabD);
+    } else {
+      P(g,8,5+ty,8,3,spec.hijab); P(g,9,4+ty,6,1,spec.hijab);   // wrap crown
+      P(g,8,8+ty,1,7,spec.hijab); P(g,15,8+ty,2,5,spec.hijab);  // side drapes over shoulders
+      P(g,8,12+ty,1,3,spec.hijabD); P(g,15,10+ty,1,3,spec.hijabD);
+      P(g,8,8+ty,1,1,spec.hijabD); P(g,15,8+ty,1,2,spec.hijabD); // frame around face
+    }
+  } else if(hw==='kufi'){
+    if(back){ P(g,9,5+ty,6,2,'#d4aa4f'); P(g,9,6+ty,6,1,'#c04a3a'); P(g,9,7+ty,6,4,'#2b1e16'); } // kufi + dark hair nape
+    else { P(g,9,4+ty,6,2,'#d4aa4f'); P(g,9,5+ty,6,1,'#c04a3a'); P(g,10,3+ty,4,1,'#e0bc60'); P(g,9,6+ty,1,1,'#2b1e16'); P(g,14,6+ty,1,1,'#2b1e16'); }
+  } else { // 'hair' — styled dark hair with sunlit highlight + sideburn
+    if(back){ P(g,9,5+ty,6,6,'#2b1e16'); P(g,10,4+ty,4,1,'#2b1e16'); P(g,10,6+ty,2,1,'#4a3828'); P(g,9,10+ty,6,1,'#221810'); }
+    else { P(g,9,5+ty,6,3,'#2b1e16'); P(g,10,4+ty,4,1,'#2b1e16'); P(g,10,5+ty,2,1,'#4a3828'); P(g,9,8+ty,1,2,'#2b1e16'); }
+  }
+  // ---- face (front 3/4 ONLY — crisp 1x1 eyes, never giant bug eyes!) ----
+  if(!back){
+    P(g,11,9+ty,1,1,'#1c120c'); P(g,13,9+ty,1,1,'#1c120c');   // asymmetric 3/4 eyes
+    P(g,14,10+ty,1,1,spec.skinD);                              // subtle nose shade
+    if(spec.beard){ P(g,10,11+ty,4,1,'#3a2c1e'); P(g,10,10+ty,1,1,'#3a2c1e'); P(g,13,10+ty,1,1,'#3a2c1e'); }
+    if(spec.mustache) P(g,11,10+ty,3,1,'#3a2c1e');
+  }
+  // ---- 6. FRONT ARM & CARRIED PROP ----
+  if(carry){
+    // front arm stays bent forward holding the item steadily (gentle bob only)
+    P(g,13,15+ty,3,4,spec.sleeve||spec.top);
+    P(g,14,19+ty,2,2,spec.skin);
+    if(carry==='spool'){ // miniature 3D filament spool: carbon flanges + glowing filament
+      P(g,14,15+ty,6,6,'#22262c'); P(g,15,16+ty,4,4,spec.carryCol);
+      P(g,15,16+ty,4,1,'rgba(255,255,255,.45)'); P(g,16,17+ty,1,1,'#ffffff');
+      P(g,16,18+ty,2,1,'rgba(0,0,0,.30)');
+    } else if(carry==='basket'){ // woven souq basket
+      P(g,13,19+ty,6,4,'#c89a52'); P(g,13,19+ty,6,1,'#a87a3a');
+      P(g,14,20+ty,1,3,'#a87a3a'); P(g,16,20+ty,1,3,'#a87a3a'); P(g,13,21+ty,6,1,'#b88a46');
+    } else if(carry==='briefcase'){ // dark leather briefcase
+      P(g,13,20+ty,6,4,'#4a3220'); P(g,13,20+ty,6,1,'#5e4230'); P(g,15,21+ty,2,1,'#c9a24f'); P(g,13,23+ty,6,1,'#38261a');
+    } else if(carry==='tote'){ // woven tote bag
+      P(g,14,18+ty,1,2,'#a87a3a'); P(g,13,20+ty,5,4,'#c89a52'); P(g,13,20+ty,5,1,'#e0bc70'); P(g,14,21+ty,1,3,'#a87a3a');
+    } else if(carry==='tray'){ // chai tray with tiny glass
+      P(g,13,18+ty,6,1,'#8a6a40'); P(g,14,16+ty,2,2,'#d8b060'); P(g,14,16+ty,2,1,'#f0d890'); P(g,16,17+ty,2,1,'#c8a050');
+    }
+  } else {
+    P(g,14,15+ty+fA,3,5,spec.sleeve||spec.top);      // front sleeve (near side)
+    P(g,14,20+ty+fA,2,2,spec.skin);                  // front skin hand
+  }
+  // ---- crisp 1px warm-ink SNES silhouette outline (mirror left-facing dirs cleanly) ----
+  if(dir===1||dir===3){
+    const [c2,g2]=bCanvas(24,32);
+    g2.save(); g2.translate(24,0); g2.scale(-1,1); g2.drawImage(c,0,0); g2.restore();
+    return outlinePixelArt(c2,'#1c120c');
+  }
+  return outlinePixelArt(c,'#1c120c');
+}
+/* ---- PASS 14b: compound worker & Baghdad citizen roster specs ---- */
+const WORKER_SPECS=[
+  { style:'pants', top:'#2c3238', topHi:'#3c444c', topD:'#20242a', accent:'bambu',      // Bambu Lab Technician
+    pants:'#2e3a52', pantsD:'#242e42', shoe:'#1c1c22', shoeD:'#16161c',
+    skin:'#e8c8a0', skinHi:'#f8e0bc', skinD:'#c8a880', head:'helmet', carry:'spool', carryCol:PAL.cyan },
+  { style:'robe', robe:'#f5ecd8', robeHi:'#fdf8ec', robeD:'#d8ccb0', hem:'#c9b898',     // Iraqi Craftsman
+    shoe:'#3a2c1e', shoeD:'#2b1e16', skin:'#d8b088', skinHi:'#e8c8a0', skinD:'#b89068',
+    head:'ghutra', beard:true, carry:'spool', carryCol:PAL.orange },
+  { style:'pants', top:'#5a6470', topHi:'#6a7480', topD:'#48505c', accent:'vest',       // Logistics Foreman
+    pants:'#3a4048', pantsD:'#2e343c', shoe:'#221812', shoeD:'#1a120c',
+    skin:'#c89878', skinHi:'#d8a888', skinD:'#a87858', head:'cap', carry:'spool', carryCol:PAL.mag },
+];
+const PED_SPECS=[
+  { style:'robe', robe:'#f5ecd8', robeHi:'#fdf8ec', robeD:'#d8ccb0', hem:'#c9b898',     // Merchant Elder
+    shoe:'#3a2c1e', shoeD:'#2b1e16', skin:'#d8b088', skinHi:'#e8c8a0', skinD:'#b89068',
+    head:'ghutra', beard:true, accent:'bisht' },
+  { style:'robe', robe:'#1f6a5a', robeHi:'#2a7a68', robeD:'#164438', hem:'#d4aa4f',     // Karrada Woman
+    shoe:'#221812', shoeD:'#1a120c', skin:'#d8b088', skinHi:'#e8c8a0', skinD:'#b89068',
+    head:'hijab', hijab:'#f5ecd8', hijabD:'#d8ccb0', accent:'abaya', carry:'basket' },
+  { style:'pants', top:'#6a7a4a', topHi:'#7a8a58', topD:'#5a6a3e', accent:'jacket',     // Tech Student
+    pants:'#3a5a8a', pantsD:'#2e4a74', pantsHi:'#4a6a9a', shoe:'#e8e0d0', shoeD:'#c8c0b0',
+    skin:'#e0b890', skinHi:'#f0c8a0', skinD:'#c09870', head:'hair' },
+  { style:'robe', robe:'#f0e8d0', robeHi:'#f8f0dc', robeD:'#d8ccb0', hem:'#c9b898',     // Tigris Chai Vendor
+    shoe:'#3a2c1e', shoeD:'#2b1e16', skin:'#c89878', skinHi:'#d8a888', skinD:'#a87858',
+    head:'kufi', accent:'kurtaVest', carry:'tray' },
+  { style:'robe', robe:'#7a2a3a', robeHi:'#8a3a4a', robeD:'#5e1e2c', hem:'#d4aa4f',     // Baghdad Shopper
+    shoe:'#221812', shoeD:'#1a120c', skin:'#c89878', skinHi:'#d8a888', skinD:'#a87858',
+    head:'hijab', hijab:'#e8b040', hijabD:'#c89020', accent:'abaya', carry:'tote' },
+  { style:'pants', top:'#7ab0d8', topHi:'#8ac0e8', topD:'#5a90b8', accent:'shirt',      // Office Engineer
+    pants:'#3a3a42', pantsD:'#2e2e36', shoe:'#221812', shoeD:'#1a120c',
+    skin:'#e0b890', skinHi:'#f0c8a0', skinD:'#c09870', head:'hair', carry:'briefcase' },
+];
 function bakeCoin(){ const [c,g]=bCanvas(20,20);
   P(g,4,2,12,16,'#c9a24f'); P(g,2,4,16,12,'#c9a24f'); P(g,4,3,12,14,'#ffd76e'); P(g,6,5,8,10,'#ffe9a0');
   P(g,9,7,2,6,'#c9a24f'); P(g,7,9,6,2,'#c9a24f'); return c; }
@@ -1801,31 +2108,6 @@ function bakeOasis(){ // turquoise spring + lush grass ring + reeds
     P(g,rx,ry-5,1,6,'#4a7a3a'); P(g,rx+2,ry-4,1,5,'#5a8a48'); P(g,rx-2,ry-3,1,4,'#3e6a30');
     P(g,rx,ry-7,1,2,'#8a6a30'); }
   P(g,14,17,3,2,'#7aaa5e'); P(g,34,13,3,2,'#7aaa5e');
-  return c; }
-function bakePed(kind,frame){ // 16x26 pedestrian, 2 walk frames
-  const [c,g]=bCanvas(16,26);
-  const lo=frame?1:0;
-  const outfits=[
-    { robe:'#f5ecd8', robeD:'#d8ccb0', head:'#f5ecd8', headD:'#e8dcc0', skin:'#d8b088', legs:'#d8ccb0' }, // dishdasha+keffiyeh
-    { robe:'#1f5a68', robeD:'#164450', head:'#7a2a3a', headD:'#5e1e2c', skin:'#d8b088', legs:'#164450' }, // teal abaya
-    { robe:'#8a6a30', robeD:'#6e5226', head:'#d8b088', headD:'#b89068', skin:'#d8b088', legs:'#3a5a8a' }, // jacket+jeans
-    { robe:'#6b4a28', robeD:'#5a3c1e', head:'#d8b088', headD:'#b89068', skin:'#d8b088', legs:'#4a3a28' }, // vest+scarf
-  ];
-  const o=outfits[kind%4];
-  // legs (walk cycle)
-  P(g,5+lo,20,3,4,o.legs); P(g,9-lo,20,3,4,o.legs);
-  P(g,4+lo,23,4,2,'#2b1e16'); P(g,9-lo,23,4,2,'#2b1e16');
-  // robe/torso
-  P(g,4,11,9,10,o.robe); P(g,4,11,9,2,'#ffffff30'); P(g,4,19,9,2,'#00000026');
-  if(kind===3){ P(g,6,11,5,10,'#8a5a30'); P(g,7,12,3,8,'#a8703e'); } // vest
-  if(kind===2){ P(g,4,11,9,3,'#6e5226'); } // jacket hem
-  // head
-  P(g,5,3,7,8,o.skin); P(g,5,9,7,2,o.headD);
-  if(kind===0){ P(g,4,1,9,4,o.head); P(g,3,3,3,8,o.head); P(g,11,3,3,8,o.head); P(g,4,2,9,1,'#c04a3a'); P(g,4,4,9,1,'#c04a3a'); } // keffiyeh
-  else if(kind===1){ P(g,4,1,9,5,o.head); P(g,3,4,3,10,o.head); P(g,11,4,3,10,o.head); P(g,4,2,9,1,'#ffffff2e'); } // headscarf
-  else if(kind===2){ P(g,5,2,7,3,'#2b1e16'); } // hair
-  else { P(g,4,2,9,3,'#c04a3a'); P(g,4,3,9,1,'#f5ecd8'); P(g,11,5,2,6,'#c04a3a'); } // striped scarf
-  P(g,6,6,2,2,'#2b1e16'); P(g,9,6,2,2,'#2b1e16'); // eyes
   return c; }
 /* ---------- PASS 5: TRUE-ISO 4-DIRECTION VEHICLES (54x38) ---------- */
 // dir: 0=SE (↘ +gx), 1=NW (↖ -gx), 2=SW (↙ +gy), 3=NE (↗ -gy)
@@ -2961,12 +3243,15 @@ function bakeAll(){
   SPR.sq=[null,bakeSouq(1),bakeSouq(2),bakeSouq(3)];
   SPR.pw=[null,bakePower(1),bakePower(2),bakePower(3)];
   SPR.tb=[null,bakeTruckBay(1),bakeTruckBay(2),bakeTruckBay(3)];
+  SPR.md=[null,bakeMedDispensary(1),bakeMedDispensary(2),bakeMedDispensary(3)];
   SPR.palm=[bakePalm(0),bakePalm(1)];
   SPR.crate=bakeCrate(); SPR.truck=[bakeIsoTruck(0,0),bakeIsoTruck(0,1)];
   SPR.barge=[bakeIsoBarge(0),bakeIsoBarge(1)];
   SPR.lamp=bakeLamp(); SPR.potpalm=bakePotPalm();
-  SPR.worker=[bakeWorker(PAL.cyan,0),bakeWorker(PAL.cyan,1),bakeWorker(PAL.orange,0),bakeWorker(PAL.orange,1),
-              bakeWorker(PAL.mag,0),bakeWorker(PAL.mag,1)];
+  // PASS 14b: 3 workers × 4 directions × 4 frames of true-iso pixel art
+  SPR.worker=[]; for(let k=0;k<3;k++){ const rows=[];
+    for(let d=0;d<4;d++){ const fr=[]; for(let f=0;f<4;f++) fr.push(bakeIsoPerson(WORKER_SPECS[k],d,f)); rows.push(fr); }
+    SPR.worker.push(rows); }
   SPR.coin=bakeCoin(); SPR.minicrate=bakeMiniCrate();
   SPR.wallNE=bakeWallSeg(1); SPR.wallNW=bakeWallSeg(-1);
   SPR.jet=bakeJet(); SPR.eyeball=bakeEyeball(); SPR.ghostspool=bakeGhostSpool();
@@ -2984,7 +3269,10 @@ function bakeAll(){
 
   // PASS 8: bridge parapet + lamppost + bridge crest
   SPR.bpara=bakeBridgeParapet(); SPR.blamp=bakeBridgeLamp();
-  SPR.ped=[]; for(let k=0;k<4;k++){ SPR.ped.push([bakePed(k,0),bakePed(k,1)]); }
+  // PASS 14b: 6 Baghdad citizens × 4 directions × 4 frames
+  SPR.ped=[]; for(let k=0;k<6;k++){ const rows=[];
+    for(let d=0;d<4;d++){ const fr=[]; for(let f=0;f<4;f++) fr.push(bakeIsoPerson(PED_SPECS[k],d,f)); rows.push(fr); }
+    SPR.ped.push(rows); }
   SPR.isoCars=[]; for(let k=0;k<4;k++) for(let dir=0;dir<4;dir++) for(let f=0;f<2;f++) SPR.isoCars.push(bakeIsoCar(k,dir,f));
   SPR.bird=[bakeBird(0),bakeBird(1)];
 }
@@ -3066,6 +3354,8 @@ const BTYPES = {
          desc:'+12kW grid capacity per level. Keeps farms running at 100%.' },
   tb:  { name:'Logistics Truck Bay', arabic:'Marasib Shahnat', cost:1000, up:[1000,1500,2700], pwr:2, spr:'tb',
          desc:'Faster China→Baghdad shipping & bigger container orders.' },
+  md:  { name:'Auto-Meds Clinic', arabic:'Saydaliya A\'aliya', cost:750, up:[750,1250,2200], pwr:2, spr:'md',
+         desc:'Auto-dispenses meds when Grip drops, slows mental drain & synthesizes free pill packs at Lv2+.' },
 };
 const RANKS = [[0,'Street Importer'],[6000,'Karrada Workshop'],[15000,'Tigris Distributor'],[32000,'Baghdad Filament Baron'],[60000,'Mesopotamian 3D Mogul']];
 const EVENTS = [
@@ -3518,6 +3808,11 @@ function tick(dt){
     let gRate=1.6;
     if(S.evPower>1||S.evGrid<1) gRate*=1.4;
     if(S.airstrike) gRate*=1.6;
+    // PASS 14a: powered Auto-Meds Clinics slow the mental drain
+    const medClinics = S.buildings.filter(b=>b.t==='md' && !b.damaged);
+    const pEff0 = Math.min(1, (S.powerCap*S.evGrid) / Math.max(1,S.powerUsed));
+    if(pEff0 > 0.05 && medClinics.length > 0)
+      gRate -= Math.min(0.65, medClinics.reduce((a,b)=>a + 0.16*b.lv, 0) * pEff0);
     S.grip=Math.max(0,S.grip-gRate*dt*S.speed);
   }
   if(S.drowsy>0) S.drowsy-=dt;
@@ -3554,6 +3849,36 @@ function tick(dt){
         S.raw['PLA']=Math.min(rawCap(),S.raw['PLA']+amt);
         popup(bx(b.gx,b.gy),by(b.gx,b.gy)-46,`+${amt}kg PLA`,'#39d3f0');
         if(b.lv>=2 && Math.random()<0.4){ S.raw['PETG']=Math.min(rawCap(),S.raw['PETG']+2); }
+      }
+    }
+    if(b.t==='md'){ // ---- PASS 14a: Auto-Meds Clinic — auto micro-dosing & pill synthesis ----
+      if(pEff>0.05){
+        b.cool = Math.max(0, (b.cool||0) - dt*S.speed*pEff);
+        // Lv2+ slowly synthesizes free med pills into S.pills (up to 9)
+        if(b.lv>=2){
+          const synthTime = b.lv>=3 ? 12 : 20;
+          b.prog = (b.prog||0) + dt*S.speed*pEff;
+          if(b.prog>=synthTime){ b.prog=0;
+            if(S.pills<9){ S.pills++; refreshBadges();
+              popup(bx(b.gx,b.gy),by(b.gx,b.gy)-48,'+1 💊 SYNTH','#4de6f5'); }
+          }
+        }
+        const thresh = 55 + b.lv*10; // Lv1: <65%, Lv2: <75%, Lv3: <85%
+        if(S.grip < thresh && b.cool<=0){
+          const boost = 22 + b.lv*8; // Lv1:+30, Lv2:+38, Lv3:+46 (never causes drowsiness!)
+          let dosed = false;
+          if(b.lv>=2){ dosed = true; } // Lv2+ auto-synthesizes its own calibrated dose free!
+          else if(S.pills>0){ S.pills--; dosed = true; }
+          else if(S.cash>=15){ S.cash-=15; dosed = true; }
+          if(dosed){
+            S.grip = Math.min(100, S.grip + boost);
+            S.medsFlash = 0.35;
+            b.cool = b.lv===1 ? 11 : b.lv===2 ? 8 : 5;
+            popup(bx(b.gx,b.gy),by(b.gx,b.gy)-44,`💊 AUTO-DOSE +${boost}%`,'#48f0b0');
+            log(`💊 Auto-Meds Clinic (Lv${b.lv}) stabilized Reality Grip (+${boost}%).`);
+            questDone('meds'); refreshBadges();
+          }
+        }
       }
     }
     if(b.t==='sq'){
@@ -3906,7 +4231,7 @@ resize();
 /* workers */
 function spawnWorkers(){
   S.workers=[];
-  for(let i=0;i<5;i++) S.workers.push({ t:i*0.2, dir:1, kind:i%3, path:null, pi:0, wait:Math.random()*2 });
+  for(let i=0;i<5;i++) S.workers.push({ t:i*0.2, dir:0, kind:i%3, path:null, pi:0, wait:Math.random()*2 });
 }
 // PASS 12a: worker walkability inside the 0..11 compound — no buildings, no solid decor
 function isWorkerWalkable(gx,gy){
@@ -3945,7 +4270,10 @@ function workerPath(){
   const wh=S.buildings.find(b=>b.t==='wh')||{gx:8,gy:3};
   const farms=S.buildings.filter(b=>b.t==='pf');
   const sqs=S.buildings.filter(b=>b.t==='sq');
-  const targets = farms.length?farms:sqs;
+  // PASS 14a: workers also occasionally visit the Auto-Meds Clinics
+  const mds=S.buildings.filter(b=>b.t==='md');
+  let targets = farms.length?farms:sqs;
+  if(mds.length && Math.random()<0.25) targets=mds;
   const spots=[[wh.gx,wh.gy+1],[5,1],[6,1],[5,2]];
   if(!targets.length) return [[wh.gx,wh.gy+1]];
   const t=targets[Math.floor(Math.random()*targets.length)];
@@ -3965,6 +4293,8 @@ function updateWorkers(dt){
     }
     const [a,b]= [w.path[w.pi], w.path[w.pi+1]];
     if(!b){ w.path=null; w.wait=0.8+Math.random()*2; continue; }
+    // PASS 14b: track true isometric facing direction for 4-dir sprite selection
+    w.dir=isoDir(b[0]-a[0], b[1]-a[1]);
     // constant world speed: 1.8 tiles/sec
     w.t+=dt*1.8*S.speed;
     if(w.t>=1){ w.pi++; w.t=0; if(w.pi>=w.path.length-1){ w.path=null; w.wait=0.8+Math.random()*2; } }
@@ -4072,7 +4402,7 @@ function spawnPeds(){
     let path=null;
     for(let tries=0;tries<40&&!path;tries++) path=pickRoute();
     if(!path||path.length<2||!isPedWalkable(path[0][0],path[0][1])) continue;
-    const p={ kind:i%4, path, pi:0, t:0, pause:Math.random()*3, x:0, y:0 };
+    const p={ kind:i%6, dir:0, path, pi:0, t:0, pause:Math.random()*3, x:0, y:0 };
     const a=p.path[0]; p.x=a[0]; p.y=a[1];
     S.peds.push(p);
   }
@@ -4082,12 +4412,15 @@ function updatePeds(dt){
     if(p.pause>0){ p.pause-=dt; continue; }
     const a=p.path[p.pi], b=p.path[p.pi+1];
     if(!b){ // route done — rest a moment, then pick a new BFS route (PASS 12b: always >= 2 valid tiles)
+      // PASS 14b: keep last facing direction while resting (calm idle frame)
       p.pause=1.5+Math.random()*3;
       let np=null;
       for(let tries=0;tries<40&&!np;tries++) np=pickRoute();
       if(np&&np.length>1&&isPedWalkable(np[0][0],np[0][1])){ p.path=np; p.pi=0; p.t=0; p.x=np[0][0]; p.y=np[0][1]; }
       continue;
     }
+    // PASS 14b: track true isometric facing direction for 4-dir sprite selection
+    p.dir=isoDir(b[0]-a[0], b[1]-a[1]);
     // constant world speed: 1.5 tiles/sec
     p.t+=dt*1.5*S.speed;
     if(p.t>=1){ p.pi++; p.t=0; if(p.pi>=p.path.length-1) p.pause=0.5; continue; }
@@ -4451,7 +4784,7 @@ function draw(time){
       ctx.ellipse(tx,ty+1,d.t==='potpalm'?11:7,d.t==='lamp'?3:5,0,0,7); ctx.fill(); } }
   ctx.fillStyle='rgba(30,16,6,.22)';
   for(const w of S.workers){ const p=workerPos(w); if(!p) continue;
-    ctx.beginPath(); ctx.ellipse(p.x, p.y+2, 7, 3, 0, 0, 7); ctx.fill(); }
+    ctx.beginPath(); ctx.ellipse(p.x, p.y+1, 6.5, 2.8, 0, 0, 7); ctx.fill(); }
   for(const wb of WORLD_BUILDINGS){ const spr=SPR[wb.spr];
     const tx=isoX(wb.gx,wb.gy), ty=isoY(wb.gx,wb.gy)+TH/2;
     if(vis(tx,ty)) isoShadow(tx,ty,spr.ba||26,spr.bb||26,11,0.22); }
@@ -4483,7 +4816,7 @@ function draw(time){
   }
   ctx.fillStyle='rgba(30,16,6,.22)';
   for(const p of S.peds){ const pp=pedPos(p);
-    ctx.beginPath(); ctx.ellipse(pp.x, pp.y+2, 6, 2.8, 0, 0, 7); ctx.fill(); }
+    ctx.beginPath(); ctx.ellipse(pp.x, pp.y+1, 6, 2.6, 0, 0, 7); ctx.fill(); }
   for(const c of S.cars){ const cgx=c.gx+(c.nx-c.gx)*c.t, cgy=c.gy+(c.ny-c.gy)*c.t;
     const tx=isoX(cgx,cgy), ty=isoY(cgx,cgy)+TH/2;
     const ax=c.dir===0||c.dir===1;
@@ -4532,7 +4865,7 @@ function draw(time){
   }
 
   /* ===== LAYER 3: DEPTH-SORTED VERTICAL ENTITIES (PASS 12b: exact isometric depths!) ===== */
-  const B_ROOF = { hq:42, wh:34, pf:34, ex:30, sq:26, pw:28, tb:30 };
+  const B_ROOF = { hq:42, wh:34, pf:34, ex:30, sq:26, pw:28, tb:30, md:36 };
   const ents=[];
   // ---- PASS 12b: priority tiers for the deterministic secondary tie-breaker:
   // 0 back-parapet/wall, 1 boats/barge, 2 decor/props/trees, 3 buildings, 4 workers/peds/cars/trucks, 5 front-parapet ----
@@ -4618,6 +4951,14 @@ function draw(time){
       // ---- PASS 11b: NO brand plaque on the Print Farm — the sleek dark-charcoal shell,
       // bright white 4-spool AMS & lime-green BAMBU fascia shine 100% unobstructed! ----
       if(b.t==='pf'&&Math.sin(time*6+b.id)>0){ ctx.fillStyle='#8df08d'; ctx.fillRect(tx-14,ty-22,3,3); }
+      // ---- PASS 14a: gentle pulsing turquoise glow around the Auto-Meds rooftop cross beacon ----
+      if(b.t==='md' && !b.damaged){
+        const ma=0.16+Math.sin(time*2.6+b.id*1.3)*0.08;
+        const mx=tx+2, my=ty-(B_ROOF.md||36)-14;
+        ctx.fillStyle='rgba(72,240,176,'+ma.toFixed(2)+')';
+        ctx.beginPath(); ctx.arc(mx,my,10+Math.sin(time*2.6+b.id)*2,0,7); ctx.fill();
+        ctx.fillStyle='rgba(216,255,240,'+(ma*0.6).toFixed(2)+')';
+        ctx.beginPath(); ctx.arc(mx,my,5,0,7); ctx.fill(); }
       // ---- PASS 11a: Muwallida copper exhaust — smooth animated rising smoke puffs ----
       if(b.t==='pw'&&b.lv<3){ const ph=(time*0.7+b.id*0.3)%1;
         const pux=tx+2, puy=ty-42-ph*16, pa=(1-ph)*0.45;
@@ -4644,8 +4985,10 @@ function draw(time){
       else if(d.t==='planterC') ctx.drawImage(SPR.planterCyp, Math.round(tx-SPR.planterCyp.ax), Math.round(ty-SPR.planterCyp.ay));
       else ctx.drawImage(SPR.crate, Math.round(tx-SPR.crate.ax), Math.round(ty-SPR.crate.ay));
     } else if(e.k==='w'){
-      const w=e.o, p=e.p2; const f=Math.floor(time*8)%2;
-      ctx.drawImage(SPR.worker[w.kind*2+f], Math.round(p.x-10), Math.round(p.y-24));
+      // PASS 14b: 4-direction 4-frame walk cycle, calm standing idle when paused
+      const w=e.o, p=e.p2; const f=w.path?Math.floor(time*9+w.kind)%4:1;
+      const spr=SPR.worker[w.kind][w.dir||0][f];
+      ctx.drawImage(spr, Math.round(p.x-12), Math.round(p.y-29));
     } else if(e.k==='wb'){
       const wb=e.o, spr=SPR[wb.spr];
       const tx=isoX(wb.gx,wb.gy), ty=isoY(wb.gx,wb.gy)+TH/2;
@@ -4701,8 +5044,10 @@ function draw(time){
       else if(f==='acacia') ctx.drawImage(SPR.acacia, Math.round(tx-22), Math.round(ty-43));
       else if(f==='ruin') ctx.drawImage(SPR.ruin, Math.round(tx-SPR.ruin.ax), Math.round(ty-SPR.ruin.ay));
     } else if(e.k==='ped'){
-      const p=e.o, pp=e.p2; const f=Math.floor(time*7+p.kind)%2;
-      ctx.drawImage(SPR.ped[p.kind][f], Math.round(pp.x-8), Math.round(pp.y-24));
+      // PASS 14b: 4-direction 4-frame walk cycle, calm standing idle when paused
+      const p=e.o, pp=e.p2; const f=p.pause>0?1:Math.floor(time*8+p.kind)%4;
+      const spr=SPR.ped[p.kind%SPR.ped.length][p.dir||0][f];
+      ctx.drawImage(spr, Math.round(pp.x-12), Math.round(pp.y-29));
     } else if(e.k==='car'){
       const c=e.o; const f=Math.floor(time*8)%2;
       const cgx=c.gx+(c.nx-c.gx)*c.t, cgy=c.gy+(c.ny-c.gy)*c.t;
@@ -4749,7 +5094,10 @@ function draw(time){
     else if(b.t==='ex'){
       if(S.scrap<=0) pill={txt:'NO SCRAP',col:'#ffd76e'};
       else bar={p:Math.min(1,b.prog/10),col:'#f0a030'}; }
-    if(!pill && S.powerUsed>S.powerCap*S.evGrid && (b.t==='pf'||b.t==='ex'||b.t==='tb'))
+    else if(b.t==='md'){ // ---- PASS 14a: clinic synth progress + auto-dosing pill ----
+      if(b.lv>=2 && S.pills<9) bar={p:Math.min(1,(b.prog||0)/(b.lv>=3?12:20)),col:'#48f0b0'};
+      if(b.cool > (b.lv===1?9:b.lv===2?6:3)) pill={txt:'💊 AUTO-DOSING',col:'#48f0b0'}; }
+    if(!pill && S.powerUsed>S.powerCap*S.evGrid && (b.t==='pf'||b.t==='ex'||b.t==='tb'||b.t==='md'))
       pill={txt:'⚡ LOW PWR',col:'#ffd76e'};
     if(bar){ ctx.fillStyle='#1a120c'; ctx.fillRect(x-17,roofY-8,34,6);
       ctx.fillStyle=bar.col; ctx.fillRect(x-16,roofY-7,32*bar.p,4); }
@@ -4945,7 +5293,9 @@ function refreshBadges(){
 }
 function refreshHUD(){
   $('cashV').textContent='$'+S.cash.toLocaleString();
-  $('iqdPill').textContent='≈ '+(S.cash*S.iqdRate).toLocaleString()+' IQD';
+  const iqd = S.cash * S.iqdRate;
+  const iqdStr = iqd >= 1e9 ? (iqd/1e9).toFixed(2)+'B' : iqd >= 1e7 ? (iqd/1e6).toFixed(1)+'M' : iqd.toLocaleString();
+  $('iqdPill').textContent = '≈ ' + iqdStr + ' IQD';
   $('plaV').textContent=Math.floor(S.raw['PLA']);
   $('petgV').textContent=Math.floor(S.raw['PETG']);
   $('cfaV').textContent=Math.floor(S.raw['CF-ABS']);
@@ -4991,14 +5341,22 @@ $('qMin').addEventListener('click',()=>{ const qb=$('questBox');
 
 /* ---------- build menu ---------- */
 function renderBuildMenu(){
-  const bm=$('buildmenu'); bm.innerHTML='<b style="font-size:13px;color:#ffd76e">🏗 Build Menu</b><div style="font-size:10px;color:#bfa87e;margin-bottom:6px">Click a tile to place · cap '+S.buildings.length+'/'+maxBuildings()+'</div>';
+  const bm=$('buildmenu');
+  bm.innerHTML=`<div class="bmhead"><b>🏗 Build Menu</b><button class="mx" id="bmClose">✖</button></div>
+    <div style="font-size:10px;color:#bfa87e;margin-bottom:6px">Click a tile to place · cap ${S.buildings.length}/${maxBuildings()}</div>`;
+  $('bmClose').addEventListener('click',()=>{ S.selBuild=null; $('buildmenu').classList.remove('open'); });
   for(const [t,d] of Object.entries(BTYPES)){
+    if(t==='hq') continue; // PASS 14b: HQ is not buildable — upgraded by clicking it in-world
     const card=document.createElement('div'); card.className='bcard';
     const afford=S.cash>=d.cost && S.buildings.length<maxBuildings();
     if(!afford) card.classList.add('dis');
     if(S.selBuild===t) card.classList.add('sel');
-    const ic=mkC(34,34); const g=ic.getContext('2d'); g.imageSmoothingEnabled=false;
-    const spr=SPR[d.spr][1]; g.drawImage(spr,0,0,spr.width,spr.height,0,0,34,34);
+    // PASS 14a: aspect-preserving crisp thumbnail — NEVER squished
+    const ic=mkC(40,40); const g=ic.getContext('2d'); g.imageSmoothingEnabled=false;
+    const spr=SPR[d.spr][1];
+    const sc=Math.min(36/spr.width, 36/spr.height);
+    const dw=Math.round(spr.width*sc), dh=Math.round(spr.height*sc);
+    g.drawImage(spr, 0, 0, spr.width, spr.height, Math.round((40-dw)/2), Math.round((40-dh)/2), dw, dh);
     card.appendChild(ic);
     const info=document.createElement('div');
     info.innerHTML=`<div class="bn">${d.name}</div><div class="bc">$${d.cost} · ⚡${d.pwr}kW · ${d.arabic}</div><div class="bd">${d.desc}</div>`;
@@ -5029,6 +5387,12 @@ function openInspector(b){
         :`<div style="color:#ffd76e;font-size:12px;margin-bottom:4px">⏸ Paused — Needs ${Object.keys(r.in).join(', ')}!</div>`; }
     else status=`<div style="color:#8df08d;font-size:12px;margin-bottom:4px">▶ Running 100%</div>`;
   } else if(b.t==='pw') status=`<div style="color:#8df08d;font-size:12px;margin-bottom:4px">⚡ Supplying ${12*b.lv}kW to the grid</div>`;
+  else if(b.t==='md'){
+    const cap=Math.round(S.powerCap*S.evGrid);
+    status = S.powerUsed>cap
+      ? `<div style="color:#ffd76e;font-size:12px;margin-bottom:4px">⚡ Slowed — Low Power!</div>`
+      : `<div style="color:#48f0b0;font-size:12px;margin-bottom:4px">💊 Auto-Meds Online — Triggers below ${55+b.lv*10}% Grip</div>`;
+  }
   else if(b.t==='wh') status=`<div style="color:#8df08d;font-size:12px;margin-bottom:4px">📦 +${250*b.lv}kg storage capacity</div>`;
   else if(b.t==='sq') status=`<div style="color:#8df08d;font-size:12px;margin-bottom:4px">🛒 Selling goods passively</div>`;
   else status=`<div style="color:#8df08d;font-size:12px;margin-bottom:4px">🏛️ Trading desk operational</div>`;
@@ -5041,6 +5405,7 @@ function openInspector(b){
   else if(b.t==='wh') econ=`<div style="font-size:11px;color:#bfa87e;margin:4px 0">Storage +${250*b.lv}kg · faster customs clearance</div>`;
   else if(b.t==='sq') econ=`<div style="font-size:11px;color:#bfa87e;margin:4px 0">Sells up to ${1+b.lv} goods per ${12-b.lv*2}s at 80% retail</div>`;
   else if(b.t==='tb') econ=`<div style="font-size:11px;color:#bfa87e;margin:4px 0">Sea freight -1 day · order cap ${100+b.lv*50}kg</div>`;
+  else if(b.t==='md') econ=`<div style="font-size:11px;color:#bfa87e;margin:4px 0">Auto-doses +${22+b.lv*8}% Grip (no drowsiness), slows drain -${Math.min(65,16*b.lv)}%${b.lv>=2?` · Synthesizes +1 pill every ${b.lv>=3?12:20}s`:' · Uses stock pills or $15 refill'}</div>`;
   else econ=`<div style="font-size:11px;color:#bfa87e;margin:4px 0">Unlocks better filament tiers & building cap</div>`;
   if(b.damaged) html+=`<button class="ibtn" id="iRep" style="border-color:#ff6a5a">🔧 Repair — $250</button>`;
   html+=status+econ;
@@ -5054,7 +5419,7 @@ function openInspector(b){
   }
   if(b.lv<3) html+=`<button class="ibtn" id="iUp">⬆ Upgrade to Lv${b.lv+1} — $${d.up[b.lv]}</button>`;
   else html+=`<button class="ibtn" disabled>★ Max Level</button>`;
-  if(b.t==='hq') html+=`<button class="ibtn" onclick="openModal('china')">🇨🇳 Open Import Desk</button>`;
+  if(b.t==='hq') html+=`<button class="ibtn" onclick="openModal('china')">💬 Open WeChat Suppliers</button>`;
   if(b.t!=='hq') html+=`<button class="ibtn danger" id="iDel">🧨 Demolish (+$${Math.floor(d.cost*0.5)})</button>`;
   html+=`<button class="ibtn" id="iClose">✖ Close</button>`;
   ins.innerHTML=html; ins.classList.add('open');
@@ -5236,7 +5601,7 @@ function renderIraq(){
       <button class="tac" data-it="chai" ${h.chai?'disabled':''}>☕ Offer Chai & Dates (+18%)</button>
       <button class="tac" data-it="pitch">✨ Pitch Bambu X1C + AMS Quality</button>
       <button class="tac" data-it="counter">💰 Counter Higher Price</button>
-      <button class="tac green" data-it="close" ${stock<b.qty?'disabled':''}>🤝 Close Deal & Deliver</button>
+      <button class="tac green" data-it="close" ${stock<b.qty?'disabled':''}>🤝 ${stock<b.qty?`Close Deal (Need ${b.qty - stock} more)`:'Close Deal & Deliver'}</button>
     </div>
     <div class="logline">${h.log}</div>
     <button class="tac" style="margin-top:6px" data-it="back">← Back to buyer list</button>
@@ -5259,12 +5624,24 @@ function renderCraft(){
   <div class="craftgrid">`;
   for(const [k,r] of Object.entries(RECIPES)){
     const ins=Object.entries(r.in).map(([m,v])=>`${v}kg ${m}`).join(' + ');
+    const activeN=S.buildings.filter(b=>b.t==='pf'&&b.recipe===k).length; // PASS 14a: live printer count
     html+=`<div class="craftcell"><b>${r.name}</b><br>${ins} → 1 unit<br>
       Stock: <b style="color:#ffd76e">${S.products[r.out]}</b> · Retail ~$${r.val}<br>
-      <span style="color:#bfa87e">Crafted by Print Farms (${RECIPES[k].ticks}s cycles)</span></div>`;
+      <span style="color:#bfa87e">Crafted by Print Farms (${RECIPES[k].ticks}s cycles)</span><br>
+      <button class="opt" data-assign="${k}" style="margin-top:4px;font-size:10px">🖨️ Assign to Print Farm${activeN?` (${activeN} active)`:''}</button></div>`;
   }
   html+=`</div><div style="font-size:11px;color:#bfa87e;margin-top:8px">💡 Click a Print Farm on the map to assign its recipe. Souq Stalls sell passively. Recyclers turn scrap into spools.</div>`;
   box.innerHTML=html;
+  // PASS 14a: one-click recipe assignment to an idle/first Print Farm
+  box.querySelectorAll('[data-assign]').forEach(bt=>bt.addEventListener('click',()=>{
+    const k=bt.dataset.assign;
+    const farms=S.buildings.filter(b=>b.t==='pf');
+    if(!farms.length){ toast('⚠️ No Print Farms yet — build one first!'); return; }
+    const idle=farms.find(f=>!f.recipe) || farms.find(f=>f.recipe!==k) || farms[0];
+    idle.recipe=k; idle.prog=0;
+    toast(`🖨️ Print Farm @ (${idle.gx},${idle.gy}) → ${RECIPES[k].short}`);
+    renderCraft();
+  }));
 }
 
 /* ---------- Guide modal (first-run onboarding) ---------- */
@@ -5275,7 +5652,7 @@ function renderGuide(){
   <div class="ggrid">
     <div class="gcard"><b>💬 WeChat — China Suppliers</b>Haggle with Wei Lin, Mei Chen & Director Zhao in real-time WeChat chat. Bambu Lab Print Farms accept RFID spools — pitch the X1C + AMS quality for better quotes, then pick Sea (Umm Qasr) or Air freight.</div>
     <div class="gcard"><b>🖨️ Bambu Lab Print Farms & Deals</b>CoreXY enclosed printers with 4-spool AMS turn raw PLA / PETG / CF-ABS into Phone Stands, Car Trim & Oilfield Parts — or resell raw spools to the 7 Iraqi buyers (🇮🇶 Deals). Chai & dates boost offers!</div>
-    <div class="gcard"><b>💊 Stay Grounded (Meds & Grip)</b>Running the empire is stressful: watch your 🧠 Reality Grip meter as days blur by. Take 💊 Meds before it hits zero — or reality itself starts unravelling around your print farm!</div>
+    <div class="gcard"><b>💊 Stay Grounded (Meds & Grip)</b>Running the empire is stressful: watch your 🧠 Reality Grip meter as days blur by. Build the 💊 <b style="display:inline;font-size:11px">Auto-Meds Clinic</b> to automatically keep your Grip steady & synthesize free pill packs at Lv2+ — or take 💊 Meds manually before it hits zero, or reality itself starts unravelling around your print farm!</div>
     <div class="gcard"><b>🚀 Lockheed Martin & NASA</b>Big power-hungry factories attract Lockheed Martin thermal airstrikes! Click 🚀 NASA to visit your father-in-law Dr. Samir — tea & baklava make his satellites "accidentally" look away.</div>
   </div>
   <button class="gstart" id="gStart">🚀 Start My Baghdad Empire!</button>`;
@@ -5327,6 +5704,10 @@ window.__TYCOON__.closeModal = closeModal;
 window.__TYCOON__.openGuide = ()=>openModal('guide');
 window.__TYCOON__.closeGuide = ()=>closeModal();
 window.__TYCOON__.setGrip = v => { S.grip=Math.max(0,Math.min(100,v)); refreshBadges(); };
+window.__TYCOON__.setCash = v => { S.cash=Math.max(0,Math.round(v)); refreshHUD(); };
+window.__TYCOON__.upgradeBuilding = (gx,gy) => { const b=S.buildings.find(x=>x.gx===gx&&x.gy===gy); if(b){ upgradeB(b); refreshHUD(); } return b?b.lv:0; };
+window.__TYCOON__.demolish = (gx,gy) => { const b=S.buildings.find(x=>x.gx===gx&&x.gy===gy); if(b){ demolishB(b); refreshHUD(); } };
+window.__TYCOON__.tick = dt => tick(dt);
 window.__TYCOON__.takeMeds = ()=>takeMeds();
 window.__TYCOON__.triggerAirstrike = ()=>startAirstrike('test');
 
