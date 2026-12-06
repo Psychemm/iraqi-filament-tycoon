@@ -95,21 +95,8 @@
   .abtn.nasa { background:#234688; color:#d8e8ff;
     box-shadow: inset 2px 2px 0 rgba(110,164,245,0.35), inset -2px -2px 0 rgba(10,20,45,0.7), 0 3px 0 #160d07; }
   .abtn.nasa:hover { background:#2c55a0; }
-  .abtn.wife { background:#8a2b52; color:#ffd8e8;
-    box-shadow: inset 2px 2px 0 rgba(240,122,168,0.4), inset -2px -2px 0 rgba(50,8,26,0.7), 0 3px 0 #160d07; }
-  .abtn.wife:hover { background:#a03663; }
-  /* ---------- WIFE (SARAH) MODAL ---------- */
-  .wiferow { display:flex; gap:12px; background:#3f2a1a; border:2px solid #160d07; padding:10px; margin-bottom:8px; align-items:center; }
-  #wifeCv { image-rendering:pixelated; width:104px; height:104px; flex:none;
-    border:2px solid #160d07; box-shadow: inset 1px 1px 0 rgba(255,216,232,0.25), 0 2px 0 #160d07; }
-  .wbtn { display:block; width:100%; box-sizing:border-box; margin:6px 0; padding:9px 12px; border:2px solid #160d07;
-    white-space:normal; word-break:normal;
-    background:#8a2b52; color:#ffd8e8; cursor:pointer; font-size:13px; text-align:left; font-family:inherit;
-    font-weight:bold; text-shadow:1px 1px 0 #3a0e22;
-    box-shadow: inset 2px 2px 0 rgba(240,122,168,0.3), inset -2px -2px 0 rgba(50,8,26,0.6), 0 3px 0 #160d07; }
-  .wbtn:hover { background:#a03663; }
-  .wbtn:active { transform:translateY(2px); box-shadow: inset 2px 2px 0 rgba(50,8,26,0.6), 0 1px 0 #160d07; }
-  .wbtn:disabled { opacity:.45; cursor:not-allowed; }
+
+
   .abtn .bdg { position:absolute; top:-8px; right:-8px; background:#c03028; color:#fff;
     font-size:10px; padding:1px 5px; border:2px solid #160d07; box-shadow:1px 1px 0 #160d07; font-weight:bold; }
   #tickerWrap { position:absolute; bottom:62px; left:8px; width:min(430px, 60%); z-index:19; }
@@ -178,7 +165,7 @@
   .suprow { display:flex; gap:6px; margin-bottom:8px; }
   .supcard { flex:1; background:#3f2a1a; border:2px solid #160d07; padding:5px; cursor:pointer; text-align:center; }
   .supcard.sel { border-color:#ffd76e; background:#4a3320; box-shadow:0 0 8px #d4aa4f55; }
-  .supcard canvas { image-rendering:pixelated; width:52px; height:52px; }
+  .supcard canvas { image-rendering:pixelated; width:72px; height:72px; border:2px solid #160d07; box-shadow:inset 1px 1px 0 rgba(255,232,175,0.12); }
   .supcard .sn { font-size:11px; font-weight:bold; text-shadow:1px 1px 0 #160d07; }
   .supcard .sf { font-size:9px; color:#bfa87e; }
   .stars { color:#ffd76e; font-size:11px; letter-spacing:1px; }
@@ -211,7 +198,7 @@
   .buyer { display:flex; gap:8px; background:#3f2a1a; border:2px solid #160d07;
     padding:7px; margin-bottom:6px; cursor:pointer; align-items:center; }
   .buyer:hover { border-color:#d4aa4f; }
-  .buyer canvas { image-rendering:pixelated; width:64px; height:64px; flex:none;
+  .buyer canvas { image-rendering:pixelated; width:72px; height:72px; flex:none;
     border:2px solid #160d07; box-shadow: inset 1px 1px 0 rgba(255,232,175,0.12); }
   .buyer .binfo { flex:1; font-size:11px; }
   .buyer .bname { font-weight:bold; font-size:12px; color:#ffd76e; text-shadow:1px 1px 0 #160d07; }
@@ -255,7 +242,7 @@
   .gcard { background:#3f2a1a; border:2px solid #160d07; box-shadow: inset 1px 1px 0 rgba(255,232,175,0.12);
     padding:9px 10px; font-size:11px; color:#d8c49a; }
   .gcard b { color:#ffd76e; font-size:12.5px; display:block; margin-bottom:3px; text-shadow:1px 1px 0 #160d07; }
-  .gstart { display:block; width:100%; box-sizing:border-box; margin-top:4px; padding:12px; font-size:16px; font-weight:800;
+  .gstart { display:block; width:calc(100% - 28px); box-sizing:border-box; margin:4px 14px 0; padding:12px; font-size:16px; font-weight:800;
     white-space:normal; word-break:normal;
     border:2px solid #160d07; background:#3a8a34; color:#e8ffe0; cursor:pointer; font-family:inherit;
     text-transform:uppercase; letter-spacing:1px; text-shadow:1px 1px 0 #160d07;
@@ -267,7 +254,7 @@
     padding:9px; margin-bottom:8px; }
   .nasarow canvas { image-rendering:pixelated; width:104px; height:104px; flex:none;
     border:2px solid #160d07; box-shadow: inset 1px 1px 0 rgba(255,232,175,0.12); }
-  .nbtn { display:block; width:100%; box-sizing:border-box; margin:6px 0; padding:9px 12px; border:2px solid #160d07;
+  .nbtn { display:block; width:calc(100% - 28px); max-width:calc(100% - 28px); box-sizing:border-box; margin:6px 14px; padding:9px 12px; border:2px solid #160d07;
     white-space:normal; word-break:normal;
     background:#234688; color:#d8e8ff; cursor:pointer; font-size:13px; text-align:left; font-family:inherit;
     font-weight:bold; text-shadow:1px 1px 0 #101c38;
@@ -305,7 +292,51 @@
     #guideBtn{ padding:2px 5px; white-space:nowrap; }
     #thrPill{ display:none; } /* threat % also lives on the bottom bar badge */
     #prodPill{ display:none; }
-  }</style>
+  }
+  /* ================= PASS 10a: FLAGSHIP 16-BIT UI POLISH ================= */
+  /* --- burnished-brass museum medallion frames on every portrait canvas --- */
+  .supcard canvas, .buyer canvas, .nasarow canvas, #bpCv, #nasaCv {
+    image-rendering:pixelated;
+    border:2px solid #d4aa4f !important;
+    box-shadow:0 0 0 2px #160d07, inset 0 0 0 1px rgba(255,244,210,0.28), 0 3px 0 #160d07 !important; }
+  /* --- ornamental brass inner-rim on crafted panels --- */
+  .mbox, #questBox, #buildmenu, #inspector {
+    outline:1px solid rgba(212,170,79,0.27); outline-offset:-5px; }
+  /* --- refined dark-wood custom scrollbars with brass thumbs --- */
+  .mbox, #tickerLog { scrollbar-width:thin; scrollbar-color:#8a6532 #1a110a; }
+  ::-webkit-scrollbar { width:8px; height:8px; }
+  ::-webkit-scrollbar-track { background:#1a110a; }
+  ::-webkit-scrollbar-thumb { background:#8a6532; border:1px solid #160d07;
+    box-shadow: inset 1px 1px 0 rgba(255,232,175,0.35), inset -1px -1px 0 rgba(0,0,0,0.45); }
+  ::-webkit-scrollbar-thumb:hover { background:#a37a3e; }
+  /* --- crisper modal / WeChat headers with brass rule --- */
+  .mhead { padding:9px 14px; border-bottom:3px solid #d4aa4f;
+    box-shadow: inset 0 2px 0 #2fb8a8, inset 0 -2px 0 rgba(8,40,36,0.6), 0 1px 0 rgba(255,244,210,0.22); }
+  .mhead h2 { letter-spacing:1.2px; }
+  .wc-head { padding:9px 14px; border-bottom:3px solid #d4aa4f !important;
+    box-shadow: inset 0 2px 0 #2be27e, inset 0 -2px 0 rgba(4,60,30,0.6), 0 1px 0 rgba(255,244,210,0.22) !important; }
+  /* --- gleaming segmented pixel meters --- */
+  .pbar > div { box-shadow: inset 0 2px 0 rgba(255,255,255,0.28), inset 0 -2px 0 rgba(0,0,0,0.28); }
+  .threatbar > div { box-shadow: inset 0 2px 0 rgba(255,255,255,0.28), inset 0 -2px 0 rgba(0,0,0,0.28); }
+  /* --- snappy tactile hover/press polish everywhere --- */
+  .abtn:hover, .tac:hover, .nbtn:hover, .gstart:hover, .opt:hover, .bcard:hover, .buyer:hover, .supcard:hover { filter:brightness(1.09); }
+  .abtn:active, .tac:active, .nbtn:active, .gstart:active, .opt:active, .bcard:active, .buyer:active, .supcard:active { filter:brightness(0.96); }
+  .opt { transition:filter .08s; } .bcard, .buyer, .supcard { transition:filter .08s; }
+  /* --- brass-rimmed HUD pills with color-coded status tones --- */
+  #cashPill { background:#172619; border-color:#d4aa4f;
+    box-shadow: inset 1px 1px 0 rgba(141,240,141,0.16), inset -1px -1px 0 rgba(0,0,0,0.5), 0 0 0 1px rgba(22,13,7,0.8); }
+  #rankPill { box-shadow: inset 1px 1px 0 rgba(255,215,110,0.2), inset -1px -1px 0 rgba(0,0,0,0.5), 0 0 0 1px rgba(22,13,7,0.8); }
+  #gripPill { border-color:#5a4a2a; } #gripPill b.gOK { color:#8df08d; }
+  #gripPill b.gWarn { color:#ffd76e; } #gripPill b.gBad { color:#ff4ad8; }
+  #thrPill b.tOK { color:#8df08d; } #thrPill b.tWarn { color:#ffd76e; } #thrPill b.tBad { color:#ff6a5a; }
+  /* --- quest card & ticker with subtle brass corner accents --- */
+  #questBox { box-shadow: inset 2px 2px 0 rgba(255,232,175,0.2), inset -2px -2px 0 rgba(15,8,4,0.6), 0 3px 0 #160d07, 0 0 0 1px rgba(212,170,79,0.22); }
+  #questBox .qh { padding-bottom:3px; border-bottom:1px solid rgba(212,170,79,0.35); margin-bottom:3px; }
+  #tickerNow { box-shadow:0 2px 0 #160d07, 0 0 0 1px rgba(212,170,79,0.25); letter-spacing:0.2px; }
+  #tickerLog { box-shadow: inset 1px 1px 0 rgba(255,232,175,0.12), 0 2px 0 #160d07, 0 0 0 1px rgba(212,170,79,0.18); }
+  /* --- topbar/botbar breathing room --- */
+  #topbar { gap:7px; } #botbar { gap:8px; }
+  @media (max-width:860px){ #topbar{ gap:3px; } #botbar{ gap:4px; } }</style>
 </head>
 <body>
 <div id="app">
@@ -350,7 +381,7 @@
     <button class="abtn" id="btnCraft">🏭 Craft/Stock</button>
     <button class="abtn meds" id="btnMeds" title="Reality Grip — take meds before reality fractures!">💊 Meds <span class="bdg" id="bdgPills" style="background:#1e8aa0">×3</span></button>
     <button class="abtn nasa" id="btnNasa" title="Visit your NASA father-in-law to lower Lockheed threat">🚀 NASA</button>
-    <button class="abtn wife" id="btnWife" title="Video-call your American wife Sarah in Pasadena — she sends money!">💕 Wife <span class="bdg" id="bdgWife" style="display:none;background:#d84a86">!</span></button>
+
     <button class="abtn" id="btnLog">📜 Log</button>
     <span class="spacer"></span>
     <span class="pill" id="shipPill" style="display:none;font-size:11px">🚢 <b id="shipV"></b></span>
@@ -363,7 +394,7 @@
   <div class="modal" id="modal-craft"><div class="mbox" id="craftBox"></div></div>
   <div class="modal" id="modal-guide"><div class="mbox" id="guideBox"></div></div>
   <div class="modal" id="modal-nasa"><div class="mbox" id="nasaBox"></div></div>
-  <div class="modal" id="modal-wife"><div class="mbox" id="wifeBox"></div></div>
+
   <div id="toasts"></div>
   <div id="hint">drag: pan · wheel: zoom · WASD/arrows</div>
 </div>
@@ -428,69 +459,96 @@ function isoDiamond(g,c1,c2){ // diamond fill with 2-tone checker dither
     for(let x=x0;x<x0+w;x+=4) if(((x>>2)+y)%2===0) P(g,x,y,2,1,c2);
   }
 }
+/* PASS 10c: seam-proof solid diamond — exact integer 2:1 scanline fill that
+   covers the FULL tile edge on every row (no transparent anti-aliased 1px gap
+   where asphalt/water tiles meet the #ddb672 sand background). */
+function isoDiamondSolid(g,fill){
+  for(let y=0;y<TH;y++){ const half=Math.min(y,TH-y)*2;
+    P(g,(TW/2-half)|0,y,half*2,1,fill); }
+}
 function bakeGround(){
   SPR.ground=[];
   for(let v=0;v<3;v++){
     const c=mkC(TW,TH), g=c.getContext('2d');
-    isoDiamond(g, v===1?PAL.sand:PAL.sand2, v===2?PAL.sand3:PAL.sand2);
+    // PASS 10c: softened yard checker — closer tonal steps so the compound sand
+    // reads cohesive with the turquoise-terracotta flagstone plaza (SPR.paver).
+    isoDiamond(g, v===1?'#ddbc80':'#d6b274', v===2?'#cda964':'#d6b274');
     // pebbles
     let s=1234+v*77;
     for(let i=0;i<10;i++){ s=(s*9301+49297)%233280; const x=8+(s%48), y=6+(s%20);
       P(g,x,y,2,1,'#b8935a'); }
     SPR.ground.push(c);
   }
-  // paver (courtyard) tile
+  // ---- PASS 10b: premium sandstone flagstone plaza tile (compound driveway) ----
   const pv=mkC(TW,TH), pg=pv.getContext('2d');
-  isoDiamond(pg,PAL.stone,PAL.stone2);
-  pg.strokeStyle='#9a825c'; pg.lineWidth=1;
-  pg.beginPath(); pg.moveTo(32,2); pg.lineTo(62,16); pg.moveTo(2,16); pg.lineTo(32,30);
-  pg.moveTo(32,30); pg.lineTo(2,16); pg.moveTo(62,16); pg.lineTo(32,2); pg.stroke();
-  P(pg,30,14,4,4,'#a8906a');
+  isoDiamond(pg,'#e2c894','#d4b87e');
+  // warm flagstone grain speckles (no bright seams)
+  let sp=771;
+  for(let i=0;i<12;i++){ sp=(sp*9301+49297)%233280; const x=10+(sp%44), y=6+(sp%19);
+    P(pg,x,y,2,1,i%2?'#d0b078':'#ecd8a8'); }
+  // subtle recessed mortar lines along the iso axes only
+  pg.strokeStyle='rgba(150,118,72,0.42)'; pg.lineWidth=1;
+  pg.beginPath(); pg.moveTo(32,3); pg.lineTo(60,16); pg.moveTo(4,16); pg.lineTo(32,29);
+  pg.moveTo(32,29); pg.lineTo(4,16); pg.moveTo(60,16); pg.lineTo(32,3); pg.stroke();
+  // terracotta + turquoise mosaic accent medallion (HQ courtyard prestige trim)
+  P(pg,30,13,4,4,'#c05a38'); P(pg,31,14,2,2,'#e8b830');
+  P(pg,26,15,2,2,'#2a9d8f'); P(pg,36,15,2,2,'#2a9d8f');
+  P(pg,31,10,2,2,'#2a9d8f'); P(pg,31,19,2,2,'#2a9d8f');
   SPR.paver=pv;
-  // road tile
+  // road tile (legacy — kept smooth asphalt)
   const rd=mkC(TW,TH), rg=rd.getContext('2d');
-  isoDiamond(rg,'#9a8a72','#8a7a62');
-  for(let i=0;i<6;i++) P(rg,10+i*8,14+(i%2),4,2,'#7a6a52');
+  isoDiamondSolid(rg,'#584f46'); // PASS 10c: seamless asphalt base
+  for(let i=0;i<10;i++) P(rg,10+(i*13)%44,6+(i*7)%19,2,1,i%2?'#665a4e':'#4a4238');
   SPR.road=rd;
-  // canal water frames
-  SPR.water=[];
-  for(let f=0;f<4;f++){
-    const w=mkC(TW,TH), wg=w.getContext('2d');
-    isoDiamond(wg,PAL.water,PAL.waterD);
-    for(let i=0;i<5;i++){ const x=(i*13+f*8)%50+7, y=6+(i*7)%18;
-      P(wg,x,y,6,1,PAL.waterL); P(wg,x+2,y+2,4,1,'#7ac8e0'); }
-    SPR.water.push(w);
-  }
   // grass/dirt edge tile
   const gt=mkC(TW,TH), gg=gt.getContext('2d');
   isoDiamond(gg,'#c8a868','#b89858');
   SPR.edge=gt;
   /* ---------- PASS 4: city street & world tiles ---------- */
-  // warm sun-baked asphalt with grain + dashed cream lane markings
+  // ---- PASS 10b: sleek weathered Baghdad asphalt — rich #5a5046 base, fine
+  // darker/lighter speckle grain, ZERO bright diamond seams across the interior ----
   const as=mkC(TW,TH), ag=as.getContext('2d');
-  isoDiamond(ag,'#7a6a58','#6e5f4e');
-  for(let i=0;i<14;i++){ const x=8+(i*13)%48, y=5+(i*7)%22; P(ag,x,y,2,1,'#8a7a66'); P(ag,x+3,y+1,1,1,'#5e5040'); }
+  isoDiamondSolid(ag,'#584f46'); // PASS 10c: seam-proof solid weathered asphalt base
+  { let sd=4242;
+    for(let i=0;i<26;i++){ sd=(sd*9301+49297)%233280; const x=9+(sd%46), y=5+(sd%21);
+      P(ag,x,y,2,1,i%3?'#635848':'#4a4238'); }
+    for(let i=0;i<10;i++){ sd=(sd*9301+49297)%233280; const x=10+(sd%42), y=6+(sd%19);
+      P(ag,x,y,1,1,'#6e6252'); P(ag,x+1,y+1,1,1,'#453d32'); }
+    // faint worn tire sheen bands (soft, low-contrast — no diamond X pattern)
+    for(let i=0;i<6;i++) P(ag,12+i*7,13+(i%3),3,1,'rgba(120,108,92,0.18)'); }
   SPR.asphalt=as;
   // curb-edged asphalt (lane dashes drawn as a world overlay along street centers)
   const ab=mkC(TW,TH), abg=ab.getContext('2d');
-  isoDiamond(abg,'#7a6a58','#6e5f4e');
-  for(let i=0;i<14;i++){ const x=8+(i*13)%48, y=5+(i*7)%22; P(abg,x,y,2,1,'#8a7a66'); P(abg,x+3,y+1,1,1,'#5e5040'); }
-  abg.strokeStyle='#c8b284'; abg.lineWidth=2;
-  abg.beginPath(); abg.moveTo(0,16); abg.lineTo(32,32); abg.lineTo(64,16); abg.stroke(); // front curb edges
+  isoDiamondSolid(abg,'#584f46'); // PASS 10c: seam-proof solid weathered asphalt base
+  { let sd=9182;
+    for(let i=0;i<26;i++){ sd=(sd*9301+49297)%233280; const x=9+(sd%46), y=5+(sd%21);
+      P(abg,x,y,2,1,i%3?'#635848':'#4a4238'); }
+    for(let i=0;i<10;i++){ sd=(sd*9301+49297)%233280; const x=10+(sd%42), y=6+(sd%19);
+      P(abg,x,y,1,1,'#6e6252'); P(abg,x+1,y+1,1,1,'#453d32'); }
+    for(let i=0;i<6;i++) P(abg,12+i*7,13+(i%3),3,1,'rgba(120,108,92,0.18)'); }
+  // PASS 10c: REMOVED the bright #c8b284 tan V-stroke — it drew tan X-cracks
+  // across every single avenue in Baghdad. asphaltB is now pure sleek asphalt.
   SPR.asphaltB=ab;
   // sandstone curb sidewalk paver
   const sw=mkC(TW,TH), sg=sw.getContext('2d');
   isoDiamond(sg,'#d8c49a','#c8b284');
-  sg.strokeStyle='#a8946a'; sg.lineWidth=1;
-  sg.beginPath(); sg.moveTo(32,2); sg.lineTo(62,16); sg.moveTo(2,16); sg.lineTo(32,30);
-  sg.moveTo(32,30); sg.lineTo(2,16); sg.moveTo(62,16); sg.lineTo(32,2); sg.stroke();
-  sg.beginPath(); sg.moveTo(17,9); sg.lineTo(47,23); sg.moveTo(47,9); sg.lineTo(17,23); sg.stroke();
-  P(sg,30,15,3,3,'#b8a276');
+  // PASS 10c: soft sunlit travertine slabs — feathered warm seams instead of a
+  // harsh dark X-grid; a few faint slab joints only, plus warm sun sheen.
+  sg.strokeStyle='rgba(150,126,86,0.16)'; sg.lineWidth=1;
+  sg.beginPath(); sg.moveTo(32,3); sg.lineTo(60,16); sg.moveTo(4,16); sg.lineTo(32,29);
+  sg.moveTo(32,29); sg.lineTo(4,16); sg.moveTo(60,16); sg.lineTo(32,3); sg.stroke();
+  { let sd=2718;
+    for(let i=0;i<8;i++){ sd=(sd*9301+49297)%233280; const x=12+(sd%40), y=8+(sd%16);
+      P(sg,x,y,2,1,i%2?'rgba(160,136,96,0.18)':'rgba(240,224,190,0.22)'); } }
+  P(sg,18,9,12,2,'rgba(255,240,205,0.20)'); // sunlit top-left sheen
   SPR.sidewalk=sw;
-  // crosswalk stripes
+  // crosswalk stripes (bright zebra over sleek dark asphalt)
   const cw=mkC(TW,TH), cg=cw.getContext('2d');
-  isoDiamond(cg,'#7a6a58','#6e5f4e');
-  for(let i=0;i<4;i++){ P(cg,10+i*12,9+i*2,6,14,'#e8dcc0'); }
+  isoDiamondSolid(cg,'#584f46'); // PASS 10c: seamless asphalt base under zebra stripes
+  { let sd=3131;
+    for(let i=0;i<14;i++){ sd=(sd*9301+49297)%233280; const x=9+(sd%46), y=5+(sd%21);
+      P(cg,x,y,2,1,i%2?'#635848':'#4a4238'); } }
+  for(let i=0;i<4;i++){ P(cg,10+i*12,9+i*2,6,14,'#efe4c8'); P(cg,10+i*12,9+i*2,6,2,'#fbf4de'); }
   SPR.crosswalk=cw;
   // warm dusty plaza courtyard tile
   const pl=mkC(TW,TH), pg2=pl.getContext('2d');
@@ -534,6 +592,42 @@ function bakeGround(){
     for(let i=0;i<8;i++){ P(bg,10+(i*17)%44,7+(i*11)%18,2,1,'#c0a878'); P(bg,12+(i*19)%40,10+(i*7)%14,1,1,'#e8d4a8'); }
     P(bg,20,14,24,2,'rgba(160,130,80,0.35)'); P(bg,20,18,24,2,'rgba(160,130,80,0.35)');
     SPR.bridgeDeck=bd; }
+  // ---- PASS 10b: warm sunlit sandstone flagstone plaza (compound yard 0..11) ----
+  { const fs2=mkC(TW,TH), fg=fs2.getContext('2d');
+    isoDiamond(fg,'#e6cc98','#d8bc84');
+    let sd=6060;
+    for(let i=0;i<14;i++){ sd=(sd*6901+49297)%233280; const x=10+(sd%44), y=6+(sd%19);
+      P(fg,x,y,2,1,i%2?'#d4b478':'#f0dcae'); }
+    // subtle recessed mortar seams (thin, warm — prestige flagstone grid)
+    fg.strokeStyle='rgba(158,124,74,0.40)'; fg.lineWidth=1;
+    fg.beginPath(); fg.moveTo(32,3); fg.lineTo(60,16); fg.moveTo(4,16); fg.lineTo(32,29);
+    fg.moveTo(32,29); fg.lineTo(4,16); fg.moveTo(60,16); fg.lineTo(32,3); fg.stroke();
+    // faint secondary flagstone subdivisions (half-diamonds)
+    fg.strokeStyle='rgba(158,124,74,0.20)';
+    fg.beginPath(); fg.moveTo(17,9); fg.lineTo(47,23); fg.moveTo(47,9); fg.lineTo(17,23); fg.stroke();
+    // warm sunlit top-left sheen
+    P(fg,20,8,10,2,'rgba(255,240,200,0.22)');
+    SPR.plaza=fs2; }
+  // ---- PASS 10b: living shimmering Tigris water — 3 depth frames (royal-teal
+  // mid-channel, turquoise banks) + animated sparkle glint overlay frames ----
+  const mkWater=(base,dith)=>{
+    const w=mkC(TW,TH), wg=w.getContext('2d');
+    isoDiamondSolid(wg,base); // PASS 10c: seam-proof solid water base (no tan bleed at shores)
+    for(let i=0;i<4;i++){ const x=8+(i*15)%40, y=8+(i*5)%14;
+      P(wg,x,y,10,1,'rgba(0,0,0,0.10)'); P(wg,x+2,y+2,7,1,'rgba(255,255,255,0.08)'); }
+    return w; };
+  SPR.waterDeep=[mkWater('#256a92','#215e84'), mkWater('#276e96','#236288'), mkWater('#236488','#1f5c80')];
+  SPR.waterBank=[mkWater('#3f9cc0','#3890b4'), mkWater('#42a2c4','#3b98ba'), mkWater('#3d98bc','#3690b2')];
+  // sparkle glint overlay frames (transparent, blitted over water tiles)
+  SPR.waterGlint=[];
+  for(let f=0;f<4;f++){
+    const w=mkC(TW,TH), wg=w.getContext('2d');
+    for(let i=0;i<5;i++){ const x=(i*19+f*11)%44+10, y=7+(i*9)%16;
+      P(wg,x,y,2,1,'rgba(216,244,248,0.85)'); P(wg,x+1,y-1,1,1,'rgba(255,255,255,0.9)'); }
+    for(let i=0;i<3;i++){ const x=(i*23+f*13)%40+12, y=9+(i*7)%13;
+      P(wg,x,y,3,1,'rgba(160,224,236,0.5)'); }
+    SPR.waterGlint.push(w);
+  }
   // ---- PASS 8: riverside reed cluster (south bank gy=17) ----
   { const rc=mkC(26,22), rg=rc.getContext('2d');
     for(let i=0;i<7;i++){ const x=3+i*3+(i%2); const h2=8+(i*5)%9;
@@ -1789,224 +1883,697 @@ function bakeBird(frame){ const [c,g]=bCanvas(14,8);
 // mood: 0 happy, 1 neutral, 2 annoyed. Returns a canvas — ALWAYS cache the
 // result and blit into a persistent canvas so live canvases are never blanked.
 const _portCache = new Map();
-function bakePortrait(p, mood){
-  const key = JSON.stringify(p)+'|'+mood;
+/* __PORTRAIT_ENGINE_START__ */
+/* ---------- PASS 9b: 96x96 STARDEW / FIRE-EMBLEM PORTRAIT ENGINE v2 ---------- */
+function _hx(h){ h=(''+h).replace('#',''); if(h.length===3) h=h[0]+h[0]+h[1]+h[1]+h[2]+h[2];
+  return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]; }
+function _mix(a,b,t){ const A=_hx(a),B=_hx(b); const f=v=>('0'+Math.round(Math.max(0,Math.min(255,v))).toString(16)).slice(-2);
+  return '#'+f(A[0]+(B[0]-A[0])*t)+f(A[1]+(B[1]-A[1])*t)+f(A[2]+(B[2]-A[2])*t); }
+function _rgba(h,a){ const A=_hx(h); return 'rgba('+A[0]+','+A[1]+','+A[2]+','+a+')'; }
+function pxSpan(g,x0,y0,x1,y1,c){
+  if(c===undefined){ c=y1; y1=y0; }
+  g.fillStyle=c;
+  const rx=Math.round(Math.min(x0,x1)), ry=Math.round(Math.min(y0,y1));
+  const rw=Math.max(1,Math.round(Math.abs(x1-x0)+1)), rh=Math.max(1,Math.round(Math.abs(y1-y0)+1));
+  g.fillRect(rx,ry,rw,rh);
+}
+function pxRect(g,x,y,w,h,c){ g.fillStyle=c; g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h)); }
+function pxEll(g,cx,cy,rx,ry,c){ g.fillStyle=c; for(let dy=-ry;dy<=ry;dy++){ const t=1-(dy*dy)/(ry*ry); if(t<=0)continue;
+  const w=Math.sqrt(t)*rx; g.fillRect(Math.round(cx-w),Math.round(cy+dy),Math.max(1,Math.round(2*w)),1); } }
+function pxDith(g,x,y,w,h,c){ g.fillStyle=c; for(let yy=y;yy<y+h;yy++) for(let xx=x+((yy-y)&1);xx<x+w;xx+=2) g.fillRect(xx,yy,1,1); }
+function pxLine(g,x0,y0,x1,y1,c){ x0=Math.round(x0);y0=Math.round(y0);x1=Math.round(x1);y1=Math.round(y1);
+  const dx=Math.abs(x1-x0),dy=Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1; let err=dx-dy; g.fillStyle=c;
+  for(let i=0;i<250;i++){ g.fillRect(x0,y0,1,1); if(x0===x1&&y0===y1)break; const e2=2*err;
+    if(e2>-dy){err-=dy;x0+=sx;} if(e2<dx){err+=dx;y0+=sy;} } }
+function _seedRnd(seed){ let sd=seed||12345; return ()=>{ sd=(sd*16807)%2147483647; return sd/2147483647; }; }
+function skinRamp(p){ const b=p.skin||'#e0b48c';
+  return { hi:_mix(b,'#fff3da',0.5), base:b, mid:_mix(b,'#c07a52',0.30), d:_mix(b,'#8a4630',0.52), out:'#2c1812' }; }
+/* ---- PASS 9b heroic bust proportions: WIDE 44-48px faces on a 96px canvas ---- */
+const FACE_PROFILES={
+  slim:  {skull:20.5,cheek:21.5,jaw:16.5,chin:8.5},
+  lean:  {skull:21.5,cheek:22.5,jaw:18.0,chin:9.5},
+  strong:{skull:22.5,cheek:24.0,jaw:20.5,chin:11.0},
+  mature:{skull:22.0,cheek:23.0,jaw:19.0,chin:10.0} };
+const HEAD_TOP=14, HEAD_CHIN=65, FCX=48;
+function hwAt(y,PR){
+  if(y<HEAD_TOP) return PR.skull*0.55;
+  if(y<30){ const t=(y-HEAD_TOP)/16; return PR.skull*(0.62+0.38*Math.sqrt(Math.max(0,1-(1-t)*(1-t)))); }
+  if(y<44){ const t=(y-30)/14; return PR.skull+(PR.cheek-PR.skull)*t; }
+  if(y<57){ const t=(y-44)/13; return PR.cheek+(PR.jaw-PR.cheek)*(t*0.6+t*t*0.4); }
+  const t=Math.min(1,(y-57)/8); return PR.jaw+(PR.chin-PR.jaw)*Math.pow(t,0.72);
+}
+/* ---- atmospheric backdrops (with subtle edge vignette so busts POP) ---- */
+function _vignette(g){
+  for(let y=0;y<96;y++){ const t=y/96;
+    pxRect(g,0,y,4,1,_rgba('#000000',0.10+0.12*t)); pxRect(g,92,y,4,1,_rgba('#000000',0.10+0.12*t)); }
+  for(let x=0;x<96;x++){ pxRect(g,x,0,1,3,_rgba('#000000',0.10)); }
+  // soft warm glow behind the bust so the silhouette separates
+  pxEll(g,48,58,40,34,_rgba('#000000',0.0)); // noop keep
+}
+function bgChina(g,p){
+  const top=p.bg||'#a83232';
+  for(let y=0;y<96;y++) pxRect(g,0,y,96,1,_mix(top,'#1c0a14',0.25+0.62*(y/96)));
+  const rnd=_seedRnd(77), cols=['#f0b040','#e05848','#38b0a0','#f8d878'];
+  for(let i=0;i<10;i++){ const x=6+rnd()*84, y=4+rnd()*42, r=3+rnd()*7, c=cols[i%4];
+    pxEll(g,x,y,r,r,_rgba(c,0.16)); pxEll(g,x,y,r*0.55,r*0.55,_rgba(c,0.26));
+    if(rnd()<0.5) pxRect(g,x-1,y-1,2,2,_rgba('#fff0c0',0.55)); }
+  const lan=(x,y)=>{ pxRect(g,x,y-6,1,4,'#3a1410'); pxEll(g,x,y,4,5,'#c83828'); pxEll(g,x,y,2.5,3.5,'#f07048');
+    pxRect(g,x-2,y-5,5,1,'#e8b040'); pxRect(g,x-2,y+5,5,1,'#e8b040'); pxRect(g,x,y+6,1,3,'#e8b040'); };
+  lan(11,13); lan(84,19);
+  pxEll(g,48,90,46,20,_rgba('#ffb060',0.13));
+  _vignette(g);
+}
+function bgIraq(g,p){
+  const scene=p.scene||'arch', base=p.bg||'#8a6a3a';
+  if(scene==='mosaic'){
+    for(let y=0;y<96;y++) pxRect(g,0,y,96,1,_mix(base,'#241408',0.2+0.4*(y/96)));
+    g.fillStyle=_rgba('#3a2410',0.35);
+    for(let y=0;y<96;y+=10) g.fillRect(0,y,96,1);
+    for(let y=0;y<96;y+=10) for(let x=((y/10)&1)*8;x<96;x+=16) g.fillRect(x,y,1,10);
+    const tile=(x,y)=>{ pxRect(g,x,y,7,7,'#2a98a8'); pxRect(g,x+1,y+1,5,5,'#3ab8c8');
+      pxRect(g,x+2,y+2,3,3,'#e8d8a0'); pxRect(g,x+3,y+3,1,1,'#2a98a8'); };
+    tile(6,8); tile(83,8); tile(6,80); tile(83,80); tile(14,44); tile(76,44);
+  } else if(scene==='sky'){
+    for(let y=0;y<70;y++) pxRect(g,0,y,96,1,_mix(base,'#f8e8c0',0.25+0.5*(y/70)));
+    pxEll(g,76,16,9,9,_rgba('#fff0b0',0.85)); pxEll(g,76,16,6,6,'#fff8d8');
+    pxEll(g,20,26,10,3,_rgba('#ffffff',0.35)); pxEll(g,52,12,8,2.5,_rgba('#ffffff',0.28));
+    for(let y=70;y<96;y++) pxRect(g,0,y,96,1,_mix('#c8a058','#8a6430',(y-70)/26));
+    pxEll(g,24,96,40,16,_mix('#d8b068','#a87840',0.4)); pxEll(g,80,98,34,14,_mix('#c09850','#8a6430',0.5));
+  } else { // sandstone arch courtyard
+    for(let y=0;y<96;y++) pxRect(g,0,y,96,1,_mix(base,'#2a1808',0.25+0.45*(y/96)));
+    pxRect(g,2,14,14,82,'#c8a468'); pxRect(g,80,14,14,82,'#c8a468');
+    pxRect(g,2,14,3,82,'#d8b878'); pxRect(g,80,14,3,82,'#d8b878');
+    pxRect(g,13,14,3,82,'#a8854e'); pxRect(g,91,14,3,82,'#a8854e');
+    pxRect(g,2,8,92,8,'#d4b078'); pxRect(g,2,8,92,2,'#e4c48c'); pxRect(g,2,15,92,1,'#8a6a3a');
+    pxEll(g,48,26,30,16,_mix(base,'#2a1808',0.55)); pxEll(g,48,26,26,13,_mix(p.bg2||base,'#1c1006',0.6));
+    pxRect(g,44,6,8,4,'#e8cc98'); pxRect(g,45,4,6,2,'#f0d8a8');
+    pxDith(g,4,18,8,70,_rgba('#8a6a3a',0.4)); pxDith(g,84,18,8,70,_rgba('#8a6a3a',0.4));
+  }
+  _vignette(g);
+}
+function bgNasa(g){
+  for(let y=0;y<96;y++) pxRect(g,0,y,96,1,_mix('#1c3260','#0a1228',y/96));
+  const rnd=_seedRnd(4242);
+  for(let i=0;i<46;i++){ const x=2+rnd()*92, y=2+rnd()*72, c=rnd()<0.3?'#cfe0ff':'#fff8dc';
+    pxRect(g,x,y,1,1,_rgba(c,0.35+rnd()*0.6)); }
+  g.strokeStyle=_rgba('#40d8c8',0.09); g.lineWidth=1;
+  for(let x=8;x<96;x+=16){ g.beginPath(); g.moveTo(x+0.5,0); g.lineTo(x+0.5,96); g.stroke(); }
+  for(let y=8;y<96;y+=16){ g.beginPath(); g.moveTo(0,y+0.5); g.lineTo(96,y+0.5); g.stroke(); }
+  pxEll(g,18,124,50,48,_rgba('#7ab8f0',0.55));
+  pxEll(g,18,124,47,45,'#16386e');
+  pxDith(g,0,84,60,12,_rgba('#4a88c8',0.5)); pxDith(g,0,88,44,8,_rgba('#e8f4ff',0.25));
+  pxRect(g,10,80,2,1,_rgba('#fff8d8',0.8)); pxRect(g,30,84,1,1,_rgba('#fff8d8',0.7));
+  _vignette(g);
+}
+/* ---- STAGE 2: back-layer headwear/hair BEHIND neck & shoulders ---- */
+function drawBackHeadwearAndHair(g,p){
+  if(p.hijab){ // sweeping silk hood & shoulder drape x=14..82, y=10..96
+    const hj=p.hijab, hjd=p.hijabD||_mix(hj,'#000',0.3);
+    for(let y=10;y<96;y++){
+      let hw;
+      if(y<30){ const t=(y-10)/20; hw=16+12*Math.sqrt(Math.max(0,1-(1-t)*(1-t))); }
+      else if(y<70){ const t=(y-30)/40; hw=28+t*6; }
+      else { const t=(y-70)/26; hw=34+t*2; }
+      pxSpan(g,FCX-hw,y,FCX+hw,y,y>76?hjd:hj);
+    }
+    // diagonal silk fold shadows on the drape
+    pxLine(g,22,44,16,88,_rgba(hjd,0.55)); pxLine(g,74,44,80,88,_rgba(hjd,0.55));
+    pxLine(g,26,60,20,92,_rgba('#ffffff',0.10)); pxLine(g,70,60,76,92,_rgba('#ffffff',0.08));
+    pxLine(g,30,80,26,95,_rgba(hjd,0.5)); pxLine(g,66,80,70,95,_rgba(hjd,0.5));
+  }
+  if(p.ghutra){ // flowing draped ghutra folds curving out over shoulders x=14..82, y=12..96
+    const gc=p.ghutraCol||'#f5ecd8', gc2=p.ghutraCol2||'#d8ccb0';
+    for(let y=12;y<96;y++){
+      let hw;
+      if(y<30){ const t=(y-12)/18; hw=17+11*Math.sqrt(Math.max(0,1-(1-t)*(1-t))); }
+      else if(y<72){ const t=(y-30)/42; hw=28+t*4; }
+      else hw=32+((y-72)/24)*2;
+      pxSpan(g,FCX-hw,y,FCX+hw,y,y>74?gc2:gc);
+    }
+    // organic curved drape folds (not straight pipes)
+    pxLine(g,25,34,19,70,_rgba(gc2,0.5)); pxLine(g,71,34,77,70,_rgba(gc2,0.5));
+    pxLine(g,21,52,17,90,_rgba(gc2,0.45)); pxLine(g,75,52,79,90,_rgba(gc2,0.45));
+    pxLine(g,28,74,22,95,_rgba(gc2,0.4)); pxLine(g,68,74,74,95,_rgba(gc2,0.4));
+    pxLine(g,23,40,20,64,_rgba('#ffffff',0.22)); pxLine(g,73,40,76,64,_rgba('#ffffff',0.18));
+  }
+  if(p.bob){ // Mei Chen: long curving raven bob back silhouette down to y=76
+    const hd=p.hairD||'#1a1016', hc=p.hair||'#2b1e26';
+    for(let y=16;y<76;y++){
+      let hw;
+      if(y<34){ const t=(y-16)/18; hw=17+7*Math.sqrt(Math.max(0,1-(1-t)*(1-t))); }
+      else if(y<62){ const t=(y-34)/28; hw=24-t*2; }
+      else { const t=(y-62)/14; hw=22-t*6; } // curving inward at the tips
+      pxSpan(g,FCX-hw,y,FCX+hw,y,y>50?hd:hc);
+    }
+    pxLine(g,26,40,25,70,_rgba(hd,0.7)); pxLine(g,70,40,71,70,_rgba(hd,0.7));
+  }
+}
+/* ---- STAGE 3a: short sturdy neck (y=62..74) with curved chin cast shadow ---- */
+function drawNeck(g,p,SR){
+  const nw=p.female?7:9; // half-width: 14px women / 18px men
+  for(let y=62;y<75;y++){
+    let hw=nw;
+    if(y<65) hw=nw+2; // blends up under the jaw
+    pxSpan(g,FCX-hw,y,FCX+hw,y,y<67?_mix(SR.base,SR.d,0.55):SR.base);
+  }
+  // curved triangular chin cast shadow directly under y=65
+  for(let y=65;y<70;y++){ const w=Math.max(3,nw-((y-65)>>1));
+    pxSpan(g,FCX-w,y,FCX+w,y,_mix(SR.d,'#5a2c1c',0.35)); }
+  pxRect(g,FCX+nw-3,68,3,6,SR.mid);           // shaded right side of neck
+  pxRect(g,FCX-nw+1,70,2,4,_rgba(SR.hi,0.5)); // key-light left edge
+  // collarbone hints where neck meets shoulders
+  pxLine(g,FCX-nw-4,74,FCX-3,76,_rgba(SR.d,0.4)); pxLine(g,FCX+3,76,FCX+nw+4,74,_rgba(SR.d,0.4));
+  pxRect(g,FCX-nw-1,62,1,13,SR.out); pxRect(g,FCX+nw,62,1,13,SR.out);
+}
+function drawClothes(g,p){
+  const cloth=p.cloth||'#8a8a72', col=p.collar||_mix(cloth,'#000',0.3);
+  drawShoulders(g,cloth);
+  if(p.jacket==='silk'){ // Mei Chen: coral-crimson mandarin silk jacket + gold frog buttons
+    pxEll(g,FCX,96,40,20,_rgba('#f07068',0.35)); // silk sheen bloom
+    for(let y=80;y<96;y++){ pxSpan(g,FCX+2,y,FCX+16,y,_rgba('#f07068',0.30)); }
+    pxLine(g,FCX-2,77,FCX-2,95,_mix('#9c2a2c','#000',0.2)); pxLine(g,FCX+3,77,FCX+3,95,'#f07068');
+    for(let y=82;y<95;y+=6){ pxRect(g,FCX-1,y,6,1,'#f0c040'); pxRect(g,FCX+1,y-1,2,3,'#e8b030'); pxRect(g,FCX+1,y,1,1,'#fff0a0'); }
+    pxSpan(g,FCX-10,76,FCX-3,77,col); pxSpan(g,FCX+4,76,FCX+11,77,col);
+    pxLine(g,FCX-10,78,FCX-4,80,_rgba('#000',0.25)); pxLine(g,FCX+11,78,FCX+5,80,_rgba('#000',0.25));
+  } else if(p.jacket==='polo'){ // Dr. Samir: navy JPL polo + meatball patch + pocket pens
+    pxSpan(g,FCX-9,76,FCX-2,78,col); pxSpan(g,FCX+3,76,FCX+10,78,col); // white-tipped collar
+    pxLine(g,FCX-9,79,FCX-3,82,_rgba('#000',0.3)); pxLine(g,FCX+10,79,FCX+4,82,_rgba('#000',0.3));
+    pxRect(g,FCX-1,79,3,10,_mix(cloth,'#000',0.25)); pxRect(g,FCX-1,79,1,10,_rgba('#fff',0.15));
+    pxRect(g,FCX,83,1,1,'#d8d8e0'); pxRect(g,FCX,88,1,1,'#d8d8e0');
+    // miniature NASA meatball patch (left chest)
+    pxRect(g,FCX-22,84,9,7,'#1c3a78'); pxRect(g,FCX-21,85,7,5,'#2a52a0');
+    pxRect(g,FCX-20,87,5,1,'#e04038'); pxRect(g,FCX-18,85,1,5,'#e04038');
+    pxRect(g,FCX-21,84,7,1,_rgba('#fff',0.35));
+    // 3 pocket pens (right chest)
+    pxRect(g,FCX+14,84,6,8,_mix(cloth,'#000',0.2)); pxRect(g,FCX+14,84,6,1,_rgba('#fff',0.2));
+    pxRect(g,FCX+15,81,1,4,'#e04038'); pxRect(g,FCX+17,80,1,5,'#d8d8e0'); pxRect(g,FCX+19,81,1,4,'#40a0e0');
+  } else if(p.jacket==='vest'){ // Eng. Tariq: hi-vis yellow vest over collared shirt
+    pxSpan(g,FCX-8,76,FCX-2,79,col); pxSpan(g,FCX+3,76,FCX+9,79,col);
+    pxRect(g,FCX-1,78,3,12,_mix(col,'#000',0.12));
+    for(const sgn of [-1,1]){ const x0=sgn<0?FCX-30:FCX+12;
+      pxRect(g,x0,80,18,16,'#f0c438'); pxRect(g,x0,80,18,2,'#f8dc60');
+      pxRect(g,sgn<0?x0:x0+16,80,2,16,'#c89820');
+      pxRect(g,x0+2,86,14,3,'#d8dce4'); pxRect(g,x0+2,86,14,1,'#f4f6fa'); // reflective stripe
+      pxRect(g,x0+3,80,2,16,_rgba('#fff8d8',0.25)); }
+    pxRect(g,FCX-12,80,24,3,_mix(cloth,'#000',0.35)); // vest zipper shadow band
+  } else if(p.jacket==='bisht'){ // Abu Ali: cream dishdasha + gold-trimmed brown bisht
+    for(const sgn of [-1,1]){ const x0=sgn<0?FCX-46:FCX+16;
+      pxRect(g,x0,80,30,16,'#6a4a2a'); pxRect(g,x0,80,30,2,'#7a5a34');
+      pxRect(g,sgn<0?x0+28:x0,80,2,16,'#f0c040'); pxRect(g,sgn<0?x0+28:x0,80,2,2,'#fff0a0');
+      pxDith(g,sgn<0?x0+2:x0+2,84,26,12,_rgba('#3a2410',0.35)); }
+    pxSpan(g,FCX-8,76,FCX+9,78,_mix(cloth,'#fff',0.25)); // dishdasha collar band
+    pxRect(g,FCX-1,78,3,14,_rgba('#c8b898',0.8)); pxRect(g,FCX,79,1,1,'#a89878');
+  } else if(p.jacket==='lab'){ // Dr. Noor: crisp white lab coat over dark top
+    pxRect(g,FCX-6,78,13,18,'#3a3a46'); pxRect(g,FCX-6,78,13,2,'#4a4a56');
+    for(const sgn of [-1,1]){ const x0=sgn<0?FCX-34:FCX+8;
+      pxRect(g,x0,79,26,17,'#e8e8f0'); pxRect(g,x0,79,26,2,'#f8f8ff');
+      pxRect(g,sgn<0?x0+24:x0,79,2,17,'#c0c0d0');
+      pxRect(g,sgn<0?x0+4:x0+4,90,18,2,'#c8c8d8'); } // pocket seam
+    pxLine(g,FCX-8,79,FCX-14,88,'#c8c8d8'); pxLine(g,FCX+9,79,FCX+15,88,'#c8c8d8'); // lapel edges
+    pxRect(g,FCX+16,86,5,6,'#d0d0e0'); pxRect(g,FCX+17,84,1,3,'#40a0e0'); pxRect(g,FCX+19,84,1,3,'#e04038');
+  } else if(p.jacket==='util'){ // Mustafa: olive maker utility jacket
+    pxSpan(g,FCX-8,76,FCX-2,78,_mix(cloth,'#000',0.25)); pxSpan(g,FCX+3,76,FCX+9,78,_mix(cloth,'#000',0.25));
+    pxRect(g,FCX-1,79,3,16,_mix(cloth,'#000',0.35));
+    pxRect(g,FCX-20,84,10,8,_mix(cloth,'#000',0.18)); pxRect(g,FCX-20,84,10,2,_mix(cloth,'#000',0.4)); pxRect(g,FCX-16,86,2,2,'#c8a840');
+    pxRect(g,FCX+11,84,10,8,_mix(cloth,'#000',0.18)); pxRect(g,FCX+11,84,10,2,_mix(cloth,'#000',0.4)); pxRect(g,FCX+15,86,2,2,'#c8a840');
+    pxRect(g,FCX-24,80,4,16,_rgba('#000',0.15)); pxRect(g,FCX+21,80,4,16,_rgba('#000',0.15));
+  } else if(p.jacket==='mech'){ // Karim: crimson mechanic shirt, dark collar + pocket tool
+    pxSpan(g,FCX-9,76,FCX-2,78,col); pxSpan(g,FCX+3,76,FCX+10,78,col);
+    pxLine(g,FCX-9,79,FCX-3,82,_rgba('#000',0.3)); pxLine(g,FCX+10,79,FCX+4,82,_rgba('#000',0.3));
+    pxRect(g,FCX-1,78,3,16,_mix(cloth,'#000',0.25));
+    pxRect(g,FCX+13,83,7,9,_mix(cloth,'#000',0.2)); pxRect(g,FCX+13,83,7,1,_rgba('#fff',0.2));
+    pxRect(g,FCX+15,80,2,5,'#b8bec8'); pxRect(g,FCX+15,80,2,2,'#e04038'); // screwdriver in pocket
+  } else if(p.jacket==='blazer'){ // Shilan: tailored ivory-gold blazer
+    for(const sgn of [-1,1]){ const x0=sgn<0?FCX-16:FCX+4;
+      pxRect(g,x0,78,12,4,_mix(cloth,'#fff',0.3)); }
+    pxLine(g,FCX-16,82,FCX-6,95,_mix(cloth,'#8a6a20',0.5)); pxLine(g,FCX+17,82,FCX+7,95,_mix(cloth,'#8a6a20',0.5));
+    pxRect(g,FCX-1,82,3,14,_rgba('#c9a24f',0.5)); pxRect(g,FCX,86,1,1,'#f8e0a0'); pxRect(g,FCX,91,1,1,'#f8e0a0');
+    pxRect(g,FCX-14,88,6,2,_rgba('#f8e0a0',0.6)); // gold trim cuff hint
+  } else if(p.jacket==='waist'){ // Hussain: white shirt + dark waistcoat
+    pxSpan(g,FCX-8,76,FCX-2,78,'#ffffff'); pxSpan(g,FCX+3,76,FCX+9,78,'#ffffff');
+    for(const sgn of [-1,1]){ const x0=sgn<0?FCX-26:FCX+8;
+      pxRect(g,x0,80,18,16,'#3a3444'); pxRect(g,x0,80,18,2,'#4a4456');
+      pxRect(g,sgn<0?x0+16:x0,80,2,16,'#2a2434'); }
+    pxRect(g,FCX-2,79,5,14,'#f8f8f0'); pxRect(g,FCX,81,1,1,'#c8c0a8');
+    pxRect(g,FCX-1,90,3,1,'#e8b030'); pxRect(g,FCX-1,93,3,1,'#e8b030'); // waistcoat buttons
+  } else { // default tailored suit: lapels + collar + silk tie + gold lapel pin (Wei Lin, Zhao)
+    // crisp shirt collar
+    pxSpan(g,FCX-10,76,FCX-3,78,col); pxSpan(g,FCX+4,76,FCX+11,78,col);
+    pxLine(g,FCX-10,79,FCX-4,81,_rgba('#000',0.25)); pxLine(g,FCX+11,79,FCX+5,81,_rgba('#000',0.25));
+    // silk tie with knot + sheen
+    pxRect(g,FCX-2,78,5,4,_mix(p.tie||'#20344f','#000',0.2));
+    for(let y=82;y<96;y++){ const w=Math.min(4,2+((y-82)>>3)); pxRect(g,FCX-w,y,w*2,1,p.tie||'#20344f'); }
+    pxRect(g,FCX-1,83,1,10,_rgba('#fff',0.22));
+    // tailored lapels
+    pxLine(g,FCX-11,79,FCX-4,92,p.lapel||_mix(cloth,'#000',0.25));
+    pxLine(g,FCX-10,79,FCX-3,90,_rgba('#fff',0.12));
+    pxLine(g,FCX+12,79,FCX+5,92,p.lapel||_mix(cloth,'#000',0.25));
+    pxRect(g,FCX-14,80,4,16,_rgba('#000',0.18)); pxRect(g,FCX+11,80,4,16,_rgba('#000',0.18));
+    // gold lapel pin
+    pxRect(g,FCX+9,84,2,2,'#f0c040'); pxRect(g,FCX+9,84,1,1,'#fff0a0');
+  }
+}
+/* ---- STAGE 3b: broad heroic shoulders y=72..96, hw 28 -> 46 ---- */
+function drawShoulders(g,cloth){
+  for(let y=72;y<96;y++){ const t=(y-72)/24; const hw=28+t*18; pxSpan(g,FCX-hw,y,FCX+hw,y,cloth); }
+  // smooth sloped shoulder shading
+  for(let y=72;y<96;y++){ const t=(y-72)/24, hw=28+t*18;
+    pxSpan(g,FCX-hw,y,FCX-hw+2,y,_rgba('#ffffff',0.14));
+    pxSpan(g,FCX+hw-2,y,FCX+hw,y,_rgba('#000000',0.22)); }
+  pxLine(g,FCX-27,76,FCX-45,93,_mix(cloth,'#000',0.35));
+  pxLine(g,FCX+27,76,FCX+45,93,_mix(cloth,'#000',0.35));
+  pxLine(g,FCX-24,74,FCX-8,73,_rgba('#ffffff',0.12));
+  pxLine(g,FCX+8,73,FCX+24,74,_rgba('#000000',0.15));
+}
+/* ---- STAGE 4: wide sculpted head, 5-stop shading, ears, warm rim bounce ---- */
+function drawHead(g,p,SR,PR){
+  pxSpan(g,FCX-Math.round(hwAt(HEAD_TOP,PR)),HEAD_TOP-1,FCX+Math.round(hwAt(HEAD_TOP,PR)),SR.out);
+  for(let y=HEAD_TOP;y<HEAD_CHIN;y++){
+    const hw=Math.round(hwAt(y,PR)), x0=FCX-hw, x1=FCX+hw;
+    pxSpan(g,x0,y,x1,SR.base);
+    const sx=Math.round(FCX+hw*0.40);
+    pxSpan(g,sx,y,x1,SR.mid);
+    pxSpan(g,x1-1,y,x1,SR.d);
+    pxSpan(g,x0,y,x0+1,SR.hi);
+    pxRect(g,x0-1,y,1,1,SR.out); pxRect(g,x1+1,y,1,1,SR.out);
+  }
+  // forehead warm highlight + sheen
+  pxEll(g,FCX-6,24,9,5,_rgba(SR.hi,0.8)); pxDith(g,FCX-15,19,18,10,_rgba(SR.hi,0.4));
+  pxRect(g,FCX-9,22,6,2,_rgba('#ffffff',0.22));
+  // temple shadows
+  pxDith(g,FCX-20,27,5,10,_rgba(SR.mid,0.5)); pxDith(g,FCX+15,27,5,10,_rgba(SR.mid,0.5));
+  // cheekbone sculpt + rosy blush
+  pxEll(g,FCX-11,44,5,3,_rgba(SR.hi,0.5)); pxEll(g,FCX+11,44,5,3,_rgba(SR.mid,0.45));
+  pxDith(g,FCX-17,47,8,4,'rgba(224,116,96,0.28)'); pxDith(g,FCX+9,47,8,4,'rgba(224,116,96,0.20)');
+  // ears at proper temple height (y=38..47), tucked under hair/headwear
+  const lwx=FCX-Math.round(hwAt(41,PR)), rwx=FCX+Math.round(hwAt(41,PR));
+  pxRect(g,lwx-3,38,3,9,SR.base); pxRect(g,lwx-3,43,3,4,SR.mid);
+  pxRect(g,lwx-4,38,1,9,SR.out); pxRect(g,lwx-3,37,3,1,SR.out); pxRect(g,lwx-3,47,3,1,SR.out);
+  pxRect(g,lwx-2,41,1,3,SR.d);
+  pxRect(g,rwx+1,39,2,7,SR.mid); pxRect(g,rwx+3,39,1,7,SR.out); pxRect(g,rwx+1,46,2,1,SR.out);
+  // mature: warm laugh lines
+  if(p.face==='mature'){ pxLine(g,FCX-9,50,FCX-7,55,_rgba(SR.d,0.6)); pxLine(g,FCX+9,50,FCX+7,55,_rgba(SR.d,0.6));
+    pxRect(g,FCX-19,43,2,1,_rgba(SR.d,0.4)); pxRect(g,FCX+18,43,2,1,_rgba(SR.d,0.4)); }
+  // clean curved chin outline at HEAD_CHIN
+  pxSpan(g,FCX-Math.round(PR.chin),HEAD_CHIN,FCX+Math.round(PR.chin),SR.out);
+  pxRect(g,FCX-Math.round(PR.chin)-1,HEAD_CHIN-1,1,1,SR.out); pxRect(g,FCX+Math.round(PR.chin)+1,HEAD_CHIN-1,1,1,SR.out);
+  // warm rim-bounce light on the shaded right jaw
+  for(let y=44;y<HEAD_CHIN;y++){ const hw=Math.round(hwAt(y,PR));
+    pxRect(g,FCX+hw-1,y,1,1,_rgba('#ffb878',0.32)); }
+}
+/* ---- STAGE 5: facial hair BEFORE mouth — zero checkerboard muzzle ---- */
+function drawFacialHair(g,p){
+  const SR=skinRamp(p);
+  const PR=FACE_PROFILES[p.face||'lean'];
+  if(p.fullbeard){ // ONLY Abu Ali, Mustafa, Karim, Hussain
+    const bd=p.beard||'#2b1e16', bdd=p.beardD||_mix(bd,'#000',0.3), bhi=_mix(bd,'#fff',0.28);
+    const rnd=_seedRnd(913);
+    // sculpted sideburns connecting from the hairline down the temples
+    // (PASS 10a: hug the face contour exactly — zero stray sparse cheek pixels)
+    for(const sgn of [-1,1]) for(let y=34;y<52;y++){
+      const hw=Math.round(hwAt(Math.min(y,HEAD_CHIN),PR));
+      const x=sgn<0?FCX-hw:FCX+hw-2;
+      pxRect(g,x,y,3,1,y<42?bd:bdd);
+      if(y>=44) pxRect(g,sgn<0?x+3:x-1,y,1,1,_rgba(bdd,0.55)); // crisp sculpted beard line
+    }
+    // jawline + chin beard following the face profile, y=48..67
+    for(let y=48;y<=67;y++){
+      const hw=Math.round(hwAt(Math.min(y,HEAD_CHIN),PR));
+      const inMouth=(y>=54&&y<=60); // clean natural skin/lip opening x=41..55
+      for(let x=FCX-hw;x<=FCX+hw;x++){
+        if(inMouth&&x>=41&&x<=55) continue;
+        // taper: beard starts higher at the cheeks, dips to the chin
+        const edge=48+Math.max(0,(Math.abs(x-FCX)-6))*0.9;
+        if(y<edge) continue;
+        pxRect(g,x,y,1,1,y>60?bdd:bd);
+      }
+    }
+    // organic vertical 1px hair strokes (NEVER a bright checkerboard!)
+    for(let i=0;i<150;i++){ const x=FCX-20+Math.floor(rnd()*41), y=50+Math.floor(rnd()*17);
+      const hw=Math.round(hwAt(Math.min(y,HEAD_CHIN),PR));
+      if(Math.abs(x-FCX)>hw) continue;
+      if(y>=54&&y<=60&&x>=41&&x<=55) continue;
+      const c=rnd()<0.22?bhi:(rnd()<0.5?bdd:bd);
+      pxRect(g,x,y,1,1+(rnd()<0.4?1:0),c); }
+    // salt-and-pepper silver strands (Abu Ali) — sparse organic strokes, no grid
+    if(p.beardSalt){ for(let i=0;i<46;i++){ const x=FCX-18+Math.floor(rnd()*37), y=52+Math.floor(rnd()*14);
+      const hw=Math.round(hwAt(Math.min(y,HEAD_CHIN),PR));
+      if(Math.abs(x-FCX)>hw) continue;
+      if(y>=54&&y<=60&&x>=41&&x<=55) continue;
+      pxRect(g,x,y,1,1,_rgba('#c8c8d0',0.55)); } }
+    // soft beard edge shadow so it seats into the skin
+    for(let y=48;y<=66;y++){ const hw=Math.round(hwAt(Math.min(y,HEAD_CHIN),PR));
+      pxRect(g,FCX-hw-1,y,1,1,_rgba(bdd,0.5)); pxRect(g,FCX+hw,y,1,1,_rgba(bdd,0.5)); }
+  }
+  if(p.goatee){ // Dr. Samir ONLY: neat trimmed silver chin goatee BELOW the mouth
+    const bd=p.beard||'#8a8a92', bdd=p.beardD||_mix(bd,'#000',0.3);
+    for(let y=61;y<=66;y++){ const w=y<63?6:(y<65?5:3);
+      pxSpan(g,FCX-w,y,FCX+w,y,y<64?bd:bdd); }
+    pxRect(g,FCX-4,61,9,1,_mix(bd,'#fff',0.3)); // groomed top edge
+    for(let x=FCX-4;x<=FCX+4;x+=2) pxRect(g,x,63,1,3,_rgba(bdd,0.6)); // trimmed strands
+    pxRect(g,FCX-6,60,2,1,bd); pxRect(g,FCX+5,60,2,1,bd); // connector dots
+  }
+  if(p.mustache){ // Director Zhao, Dr. Samir, Abu Ali, Karim, Eng. Tariq
+    const bd=p.fullbeard?(p.beard||'#2b1e16'):(p.beard||'#3a2c1e');
+    const bdd=p.beardD||_mix(bd,'#000',0.3), bhi=_mix(bd,'#fff',0.3);
+    // sculpted curved mustache strictly ABOVE the upper lip (y=52..55, x=40..56)
+    for(let x=40;x<=56;x++){
+      const t=Math.abs(x-FCX)/8; // 0 center -> 1 corner
+      const top=52+Math.round(t*t*1.5), bot=55-Math.round(t*0.5);
+      for(let y=top;y<=bot;y++) pxRect(g,x,y,1,1,y===top?bhi:bd);
+      if(x!==48&&t>0.7) pxRect(g,x,bot+1,1,1,bdd); // tapered corners
+    }
+    pxRect(g,47,52,1,2,_rgba(bdd,0.7)); pxRect(g,49,52,1,2,_rgba(bdd,0.7)); // subtle center notch
+    for(let x=42;x<=54;x+=3) pxRect(g,x,53,1,1,_rgba(bhi,0.5)); // groomed sheen strokes
+  }
+}
+/* ---- STAGE 6a: balanced soulful Stardew eyes (9-10px wide, 7-8px tall) ---- */
+function drawEyes(g,p,mood){
+  const ec=p.eyeCol||'#3a2818', eh=p.eyeHi||_mix(ec,'#ffe8b0',0.55);
+  const lash='#241418', white='#f4f0ea';
+  const eyes=[{x0:31},{x0:54}]; // left 31..40, right 54..63 — 14px nose-bridge gap
+  for(const e of eyes){
+    const x0=e.x0, cx=x0+5;
+    // eyelid crease 2px above
+    pxLine(g,x0+1,35,x0+9,34,_rgba('#6a4430',0.5));
+    // curved dark upper lash arc
+    for(let i=0;i<10;i++){ const t=i/9, yy=Math.round(38-2*Math.sin(Math.PI*t));
+      pxRect(g,x0+i,yy,1,2,lash); }
+    if(p.female){ pxRect(g,x0+9,35,2,1,lash); pxRect(g,x0+10,34,1,1,lash); // winged outer lash tip
+      pxRect(g,x0-1,36,2,1,lash); pxRect(g,x0-2,35,1,1,lash); }
+    else { pxRect(g,x0-1,37,1,1,lash); }
+    // shaded off-white sclera y=38..45
+    const top=38, bot=45;
+    pxRect(g,x0+1,top,9,bot-top,white);
+    pxRect(g,x0+1,top,9,2,_rgba('#b8b0c0',0.55));
+    // luminous 3-tone jewel iris 4x5
+    const ih=(mood===2?4:5), iy=bot-1-ih;
+    pxEll(g,cx,iy+ih/2,2.5,ih/2+0.5,_mix(ec,'#000',0.5));   // dark outer rim
+    pxEll(g,cx,iy+ih/2,2,ih/2,ec);                          // vibrant mid iris
+    pxRect(g,cx-1,iy+ih-2,3,2,_rgba(eh,0.95));              // bright lower crescent
+    pxRect(g,cx-1,iy+1,2,Math.max(2,ih-2),'#1c1010');       // dark pupil
+    pxRect(g,cx-2,iy,2,2,'#ffffff');                        // 2x2 upper-left specular sparkle
+    pxRect(g,cx+2,iy+ih-1,1,1,_rgba('#ffffff',0.85));       // 1x1 lower-right twinkle
+    // eyebrows y=32..34 — natural arches per mood
+    const bc=_mix(p.hairD||'#1a1a22','#000',0.15);
+    if(mood===0){ // friendly lifted arch
+      pxLine(g,x0,33,x0+3,32,bc); pxLine(g,x0+3,32,x0+7,32,bc); pxLine(g,x0+7,32,x0+9,33,bc);
+      pxLine(g,x0+1,31,x0+8,31,_rgba(bc,0.5));
+      pxLine(g,cx-5,46,cx-6,48,_rgba('#8a5a3a',0.45)); pxLine(g,cx+5,46,cx+6,48,_rgba('#8a5a3a',0.45)); // smile crinkle
+    } else if(mood===1){ // composed
+      pxLine(g,x0,32,x0+9,32,bc); pxLine(g,x0+1,31,x0+8,31,_rgba(bc,0.55));
+    } else { // sharp angled furrow + half-lidded glare
+      const inner=x0<48?x0+8:x0, outer=x0<48?x0:x0+8;
+      pxLine(g,inner,33,outer,31,bc); pxLine(g,inner,34,outer,32,_rgba(bc,0.7));
+      pxRect(g,cx-6,32,2,1,bc); pxRect(g,cx+5,32,2,1,bc);
+      pxRect(g,x0+1,top,9,4,_rgba(p.skin||'#e0b48c',0.55)); // half-lidded skin lid
+      pxRect(g,x0+1,top+3,9,1,lash);
+    }
+  }
+}
+/* ---- STAGE 6b: refined nose & warm natural mouth ---- */
+function drawNoseMouth(g,p,mood){
+  const SR=skinRamp(p), NCX=FCX;
+  // nose x=46..50, y=41..50
+  pxRect(g,46,41,1,9,_rgba(SR.hi,0.75));            // 1px warm bridge highlight (left)
+  pxRect(g,49,43,1,7,_rgba(SR.d,0.5));              // soft warm-shadow right slope
+  pxRect(g,46,49,4,2,_rgba(SR.mid,0.85));           // delicate curved tip
+  pxRect(g,47,50,1,1,SR.d); pxRect(g,50,50,1,1,SR.d); // tiny nostril dots at y=50
+  pxDith(g,47,51,4,2,_rgba(SR.d,0.35));             // 2px subtle cast shadow
+  // mouth x=42..54, y=56..59
+  const lip=_mix(p.skin||'#e0b48c','#a03828',0.5), lipD=_mix(lip,'#000',0.4);
+  if(mood===0){ // warm curved smile — NOT a giant tooth bar
+    pxLine(g,42,57,44,56,lipD); pxLine(g,44,56,50,56,lipD); pxLine(g,50,56,53,57,lipD); // curved upper lip
+    pxRect(g,43,57,3,1,_rgba('#fff8e8',0.55));      // gentle 6px-ish ivory smile glint (subtle)
+    pxRect(g,46,58,6,1,lip);                        // warm lower lip
+    pxRect(g,47,58,3,1,_rgba('#fff',0.25));         // lower lip sheen
+    pxLine(g,41,56,42,58,_rgba(SR.d,0.5)); pxLine(g,54,56,53,58,_rgba(SR.d,0.5)); // lifted corners
+    pxRect(g,46,59,5,1,_rgba(SR.d,0.3));            // soft lower-lip shadow
+    pxRect(g,47,62,3,1,_rgba(SR.hi,0.5));           // subtle chin highlight
+  } else if(mood===1){ // composed confident lip line
+    pxLine(g,43,57,50,57,lipD); pxLine(g,50,57,53,56,lipD); // gentle confident curve
+    pxRect(g,45,58,6,1,_rgba(lip,0.7));
+    pxRect(g,46,59,4,1,_rgba(SR.d,0.3));            // subtle lower-lip shadow
+  } else { // tight downward frown
+    pxLine(g,43,56,50,57,lipD); pxLine(g,50,57,53,58,lipD);
+    pxLine(g,43,56,42,55,lipD); pxLine(g,53,58,54,59,lipD); // downturned corners
+    pxRect(g,45,58,6,1,_rgba(SR.d,0.4));
+  }
+}
+/* ---- STAGE 7: front hair & headwear — crown/bangs above y=32, never covers features ---- */
+function drawFrontHairAndHeadwear(g,p){
+  const hd=p.hairD||'#1a1a22', hc=p.hair||'#2b1e16', hh=p.hairHi||_mix(hc,'#fff',0.35);
+  const PR=FACE_PROFILES[p.face||'lean'], SR=skinRamp(p);
+  /* PASS 10a: crisp 1px Stardew/Fire-Emblem silhouette outline — trace the
+     outermost non-transparent pixel run of each row in the headwear band and
+     darken it, giving every crown/hat/veil true 16-bit edge crispness. */
+  function outlineBand(y0,y1,col){
+    const img=g.getImageData(0,y0,96,y1-y0+1), d=img.data;
+    for(let r=0;r<=y1-y0;r++){
+      let x0=-1,x1=-1;
+      for(let x=0;x<96;x++){ const a=d[(r*96+x)*4+3]; if(a>40){ if(x0<0)x0=x; x1=x; } }
+      if(x0<0) continue;
+      for(const x of [x0,x1]){ const i=(r*96+x)*4;
+        d[i]=Math.round(d[i]*0.32+14); d[i+1]=Math.round(d[i+1]*0.32+9); d[i+2]=Math.round(d[i+2]*0.32+6); d[i+3]=255; }
+    }
+    g.putImageData(img,0,y0);
+  }
+  if(p.hardhat){ // Eng. Tariq: sculpted yellow industrial safety hard-hat y=7..27
+    pxEll(g,FCX,24,23,16,'#c89820'); pxEll(g,FCX,23,21,14,'#f0c438');
+    pxEll(g,FCX-7,16,8,4,_rgba('#fff8d8',0.55)); pxRect(g,FCX-11,13,7,2,'#fff8d8'); // bright specular
+    pxRect(g,FCX-2,7,4,16,'#d8a828'); pxRect(g,FCX-1,7,2,16,'#f8dc60'); pxRect(g,FCX-1,7,1,16,'#fff8d8'); // center ridge
+    pxRect(g,FCX-25,23,50,4,'#c89820'); pxRect(g,FCX-25,23,50,1,'#f0c438'); // crisp curved brim
+    pxRect(g,FCX-23,27,46,2,_rgba('#2c1812',0.45)); // 2px brim cast-shadow across forehead
+    pxRect(g,FCX-21,25,4,1,_rgba('#fff',0.6));
+    // weathered greying dark sideburns
+    pxRect(g,FCX-22,29,3,7,_mix(hd,'#8a8a92',0.45)); pxRect(g,FCX+20,29,3,7,_mix(hd,'#8a8a92',0.45));
+    outlineBand(6,27,'#241a08'); // crisp brass-dark silhouette on the hard-hat dome
+    return;
+  }
+  if(p.kufi){ // Hussain: curved domed embroidered Iraqi kufi cap y=11..26
+    pxEll(g,FCX,22,17,11,hd); pxEll(g,FCX,21,15,10,_mix(hc,'#000',0.1));
+    for(let x=FCX-14;x<=FCX+14;x+=4){ pxRect(g,x,17,2,1,'#c04a48'); pxRect(g,x+2,19,2,1,'#38b0a8'); }
+    for(let x=FCX-13;x<=FCX+13;x+=6){ pxRect(g,x,23,2,1,'#38b0a8'); pxRect(g,x+2,25,2,1,'#c04a48'); }
+    pxRect(g,FCX-16,26,33,3,hd); pxRect(g,FCX-16,26,33,1,_rgba('#fff',0.18));
+    pxEll(g,FCX-6,14,5,3,_rgba('#fff',0.15));
+    // neat dark hair peeking at temples/sideburns
+    pxRect(g,FCX-18,29,3,7,hd); pxRect(g,FCX+16,29,3,7,hd);
+    outlineBand(10,28,'#100c08'); // crisp silhouette on the embroidered kufi dome
+    return;
+  }
+  if(p.ghutra){ // Abu Ali (red-white) & Mustafa (cream-olive): draped checkered ghutra + agal
+    const gc=p.ghutraCol||'#f5ecd8', gc2=p.ghutraCol2||'#d8ccb0', chk=p.ghutraCheck||'#c04a3a';
+    // woven checkered crown y=10..27 (subtle, not a straight pipe)
+    for(let y=10;y<=27;y++){
+      const t=(y-10)/17, hw=Math.round(15+9*Math.sqrt(Math.max(0,1-(1-t)*(1-t))));
+      pxSpan(g,FCX-hw,y,FCX+hw,y,y<14?_mix(gc,'#fff',0.25):gc);
+    }
+    // checkered weave pattern on the crown (sparse diagonal, subtle)
+    for(let y=12;y<26;y+=3) for(let x=FCX-16+((y/3)&1)*3;x<FCX+16;x+=6) pxRect(g,x,y,2,1,_rgba(chk,0.4));
+    // curved drape edges flowing OUTSIDE the face (x<27 / x>69) over the shoulders
+    for(const sgn of [-1,1]){
+      for(let y=24;y<94;y++){
+        const t=Math.min(1,(y-24)/40);
+        const inner=sgn<0?27-t*6:69+t*6, outer=sgn<0?20-t*4:76+t*4;
+        const x0=Math.min(inner,outer), x1=Math.max(inner,outer);
+        pxSpan(g,x0,y,x1,y,y>74?gc2:gc);
+      }
+      // checkered pattern on the shoulder drape
+      for(let y=58;y<92;y+=4) for(let x=(sgn<0?18:72);x<(sgn<0?26:80);x+=4) pxRect(g,x,y,2,1,_rgba(chk,0.35));
+    }
+    // sleek double-ringed shiny black agal y=13..18
+    pxEll(g,FCX,15,15,4,'#181820'); pxEll(g,FCX,14,14,3,'#26262e');
+    pxRect(g,FCX-13,13,26,1,'#3a3a44'); pxRect(g,FCX-11,12,9,1,_rgba('#fff',0.4));
+    pxRect(g,FCX-13,17,26,1,'#101016'); pxRect(g,FCX+4,13,6,1,_rgba('#fff',0.25));
+    // subtle forehead shadow under the crown edge + dark fringe at temples
+    pxRect(g,28,28,40,1,_rgba('#2c1812',0.25));
+    pxRect(g,27,28,3,6,hd); pxRect(g,66,28,3,6,hd);
+    outlineBand(9,27,'#241a10'); // crisp silhouette on the woven ghutra crown
+    return;
+  }
+  if(p.hijab){ // Dr. Noor (sapphire-teal) & Shilan (golden-ochre): silk front FRAME only!
+    const hj=p.hijab, hjd=p.hijabD||_mix(hj,'#000',0.3), hjt=p.hijabTrim||'#d8b060';
+    // curved inner veil arch hugging the forehead (y=11..29) — face x=28..68, y=29..65 UNTOUCHED
+    for(let y=11;y<=29;y++){
+      const t=(y-11)/18;
+      const innerHW=20*Math.sqrt(Math.max(0,1-t*t*0.9)); // arch: wide at top, opens at y=29
+      const x0=Math.round(FCX-innerHW-8), x1=Math.round(FCX+innerHW+8);
+      pxSpan(g,x0,y,x1,y,y<15?_mix(hj,'#fff',0.18):hj);
+      // re-open the face oval below the arch line so the forehead shows
+      if(y>=15){ const hw=Math.round(hwAt(y,PR));
+        pxSpan(g,FCX-hw,y,FCX+hw,y,SR.base);
+        pxSpan(g,FCX+Math.round(hw*0.4),y,FCX+hw,y,SR.mid); }
+    }
+    // veil sides hugging the face contour OUTSIDE the cheekbones, wrapping under the chin
+    for(const sgn of [-1,1]){
+      for(let y=29;y<=76;y++){
+        let inner, outer;
+        if(y<=44){ inner=sgn<0?28:68; outer=sgn<0?16:80; }
+        else if(y<=62){ const t=(y-44)/18; inner=sgn<0?(28-t*2):(68+t*2); outer=sgn<0?(16-t*2):(80+t*2); }
+        else { const t=(y-62)/14; inner=sgn<0?(26+t*10):(70-t*10); outer=sgn<0?14:82; } // wrap under chin
+        const x0=Math.min(inner,outer), x1=Math.max(inner,outer);
+        pxSpan(g,x0,y,x1,y,y>64?hjd:hj);
+      }
+    }
+    // under-chin wrap (y=66..76) closing neatly beneath the jaw — NEVER covers the face
+    for(let y=66;y<=76;y++){ const w=Math.round(10+(y-66)*1.6);
+      pxSpan(g,FCX-w,y,FCX+w,y,y<69?_mix(hj,hjd,0.4):hjd); }
+    // crisp 1px dark outline along the inner veil edge so the face pops out of the silk
+    for(let y=13;y<=29;y++){ const t=(y-11)/18; const iw=Math.round(20*Math.sqrt(Math.max(0,1-t*t*0.9)));
+      pxRect(g,FCX-iw-1,y,1,1,_rgba('#101820',0.55)); pxRect(g,FCX+iw+1,y,1,1,_rgba('#101820',0.55)); }
+    // diagonal silk drape folds + bright highlight edges
+    pxLine(g,20,36,17,72,_rgba(hjd,0.45)); pxLine(g,76,36,79,72,_rgba(hjd,0.45));
+    pxLine(g,23,50,19,86,_rgba('#ffffff',0.12)); pxLine(g,73,50,77,86,_rgba('#ffffff',0.10));
+    pxLine(g,26,66,22,90,_rgba(hjd,0.4)); pxLine(g,70,66,74,90,_rgba(hjd,0.4));
+    pxEll(g,FCX-10,15,9,3,_rgba('#fff',0.3)); pxEll(g,FCX+12,18,6,3,_rgba('#fff',0.2));
+    // gold embroidered trim along the inner veil edge
+    for(let y=13;y<29;y+=2){ const t=(y-11)/18, iw=Math.round(20*Math.sqrt(Math.max(0,1-t*t*0.9)));
+      pxRect(g,FCX-iw-7,y,1,1,hjt); pxRect(g,FCX+iw+7,y,1,1,hjt); }
+    for(const sgn of [-1,1]) for(let y=30;y<=74;y+=3){
+      let inner;
+      if(y<=44) inner=sgn<0?28:68;
+      else if(y<=62){ const t=(y-44)/18; inner=sgn<0?(28-t*2):(68+t*2); }
+      else { const t=(y-62)/14; inner=sgn<0?(26+t*10):(70-t*10); }
+      pxRect(g,Math.round(inner)+(sgn<0?-1:1),y,1,1,hjt); }
+    // scarf brooch pin (Dr. Noor) & gold earring glimpse (Shilan)
+    if(p.brooch){ pxRect(g,30,34,3,3,hjt); pxRect(g,31,35,1,1,'#fff8d8'); }
+    if(p.earring){ pxRect(g,31,50,2,3,'#f0c040'); pxRect(g,31,53,2,1,'#c89820'); }
+    outlineBand(10,29,'#101820'); // crisp silhouette on the silk veil crown
+    return;
+  }
+  if(p.bob){ // Mei Chen: lush asymmetrical chin-to-shoulder bob FRONT layers
+    // soft diagonal side-swept bangs across forehead (y=13..31)
+    for(let y=13;y<=31;y++){
+      const t=(y-13)/18, hw=Math.round(16+7*Math.sqrt(Math.max(0,1-(1-t)*(1-t))));
+      pxSpan(g,FCX-hw,y,FCX+hw,y,y<17?_mix(hc,'#fff',0.12):hc);
+    }
+    // diagonal fringe sweep with 1px forehead shadow
+    pxLine(g,30,26,58,31,_rgba(hd,0.6)); pxLine(g,32,28,56,33,_rgba(hd,0.5));
+    pxDith(g,30,30,36,2,_rgba('#3a2438',0.3));
+    // thick cheek-framing locks curving inward along x=20..29 & x=67..76 down to y=74
+    for(const sgn of [-1,1]){
+      for(let y=28;y<=74;y++){
+        let x,w;
+        if(y<=50){ x=sgn<0?24:69; w=5; }
+        else { const t=(y-50)/24; x=sgn<0?24+t*3:67-t*1; w=5-t*2; } // gentle inward curve
+        pxRect(g,x,y,Math.round(w),1,y>48?hd:hc);
+      }
+      pxRect(g,sgn<0?25:68,70,3,4,_rgba(hh,0.35)); // glossy lock tips
+    }
+    // glossy hair shine ribbon (zig-zag)
+    pxEll(g,FCX-7,18,9,3,_rgba(hh,0.6)); pxRect(g,FCX-13,17,9,1,_rgba('#fff',0.35));
+    pxRect(g,FCX-4,16,2,1,_rgba('#fff',0.3)); pxRect(g,FCX+2,18,2,1,_rgba('#fff',0.25));
+    // ornate gold+jade hairpin on right temple
+    pxRect(g,66,27,2,8,'#e8b030'); pxRect(g,66,27,2,2,'#fff0a0');
+    pxRect(g,65,34,4,3,'#3ab088'); pxRect(g,66,35,2,1,'#78d8b8');
+    if(p.earrings==='jade'){ pxRect(g,26,52,2,4,'#3ab088'); pxRect(g,26,56,2,1,'#2a8868');
+      pxRect(g,69,52,2,4,'#3ab088'); pxRect(g,69,56,2,1,'#2a8868'); }
+    outlineBand(12,31,'#0c0810'); // crisp silhouette on the raven bob crown
+    return;
+  }
+  // generic layered swept hair: Wei Lin, Zhao, Samir, Karim
+  if(p.silverSweep){ // Director Zhao & Dr. Samir: distinguished swept-back silver-streaked hair
+    for(let y=11;y<=31;y++){
+      const t=(y-11)/20, hw=Math.round(15+8*Math.sqrt(Math.max(0,1-(1-t)*(1-t))));
+      pxSpan(g,FCX-hw,y,FCX+hw,y,y<15?_mix(hc,'#fff',0.15):hc);
+    }
+    // organic peaked crown silhouette (NOT a bowling helmet)
+    pxRect(g,38,9,6,4,hc); pxRect(g,40,7,5,4,hc); pxRect(g,52,9,5,3,hc); pxRect(g,46,8,5,3,_mix(hc,'#fff',0.1));
+    // swept side-part waves with dark charcoal & bright silver strand streaks
+    pxLine(g,32,20,46,14,_rgba(hd,0.55)); pxLine(g,34,24,50,16,_rgba(hd,0.4));
+    pxLine(g,48,13,64,20,_rgba(hd,0.55)); pxLine(g,50,16,62,23,_rgba(hd,0.4));
+    pxLine(g,36,18,48,13,p.hairStreak||hh); pxLine(g,50,14,60,19,_rgba(p.hairStreak||hh,0.8));
+    pxLine(g,40,22,52,17,_rgba(hh,0.6)); pxLine(g,54,18,62,24,_rgba(hh,0.5));
+    // groomed grey sideburns
+    pxRect(g,26,30,3,7,_mix(hd,'#9a9aa2',0.4)); pxRect(g,67,30,3,7,_mix(hd,'#9a9aa2',0.4));
+    outlineBand(6,31,'#14141a'); // crisp silhouette on the silver swept waves
+    return;
+  }
+  if(p.wavy){ // Karim: full thick wavy dark hair with charismatic volume
+    for(let y=11;y<=31;y++){
+      const t=(y-11)/20, hw=Math.round(16+9*Math.sqrt(Math.max(0,1-(1-t)*(1-t))));
+      pxSpan(g,FCX-hw,y,FCX+hw,y,y<15?_mix(hc,'#fff',0.1):hc);
+    }
+    // organic curls across the hairline (y=11..30)
+    pxEll(g,34,15,5,4,hc); pxEll(g,44,12,6,4,hc); pxEll(g,55,13,5,4,hc); pxEll(g,62,16,4,4,hc);
+    pxEll(g,38,19,4,3,hc); pxEll(g,50,15,4,3,hc); pxEll(g,58,19,4,3,hc);
+    pxLine(g,32,24,44,20,_rgba(hd,0.6)); pxLine(g,52,20,64,25,_rgba(hd,0.6));
+    pxEll(g,42,13,6,2,_rgba(hh,0.5)); pxRect(g,38,12,7,1,_rgba('#fff',0.25)); // volume shine
+    pxRect(g,26,30,3,7,hd); pxRect(g,67,30,3,7,hd); // textured sideburns
+    outlineBand(8,31,'#0c0c12'); // crisp silhouette on Karim's wavy curls
+    return;
+  }
+  // Wei Lin: cool layered modern dark swept hair with diagonal bangs
+  for(let y=12;y<=31;y++){
+    const t=(y-12)/19, hw=Math.round(15+8*Math.sqrt(Math.max(0,1-(1-t)*(1-t))));
+    pxSpan(g,FCX-hw,y,FCX+hw,y,y<16?_mix(hc,'#fff',0.1):hc);
+  }
+  pxRect(g,36,10,7,4,hc); pxRect(g,50,10,6,3,hc); // subtle layered crown peaks
+  pxLine(g,30,22,52,29,_rgba(hd,0.55)); pxLine(g,32,25,56,31,_rgba(hd,0.6)); // curved diagonal bangs
+  pxDith(g,30,30,36,2,_rgba(hd,0.4)); // soft 1px forehead shadow
+  // glossy cyan-tinted zig-zag shine band
+  pxLine(g,34,16,42,14,_rgba('#58c8d8',0.55)); pxLine(g,44,15,52,17,_rgba('#58c8d8',0.45));
+  pxLine(g,54,16,60,19,_rgba('#58c8d8',0.35)); pxRect(g,36,15,6,1,_rgba('#fff',0.3));
+  pxRect(g,26,30,3,8,hd); pxRect(g,67,30,3,8,hd); // textured sideburns
+  if(p.btEar){ pxRect(g,24,39,3,7,'#2a2a32'); pxRect(g,25,40,1,4,'#4a90c0'); pxRect(g,24,38,3,1,'#3a3a46'); }
+  outlineBand(9,31,'#0a0e14'); // crisp silhouette on Wei Lin's swept hair
+}
+/* ---- STAGE 8: glasses drawn LAST over the eyes ---- */
+function drawGlasses(g,p){
+  if(!p.glasses) return;
+  const fr=p.glassFrame||'#3a3a42', gold=fr==='#8a8a92';
+  for(const x0 of [29,52]){ // rims x=29..42 & x=52..65, y=36..47 — right over the eyes
+    pxRect(g,x0,36,14,1,fr); pxRect(g,x0,46,14,1,fr);
+    pxRect(g,x0,36,1,11,fr); pxRect(g,x0+13,36,1,11,fr);
+    if(gold){ pxRect(g,x0,36,14,1,'#f0c040'); pxRect(g,x0,46,14,1,'#f0c040');
+      pxRect(g,x0,36,1,11,'#f0c040'); pxRect(g,x0+13,36,1,11,'#f0c040'); }
+    // subtle translucent diagonal glint so irises shine through
+    pxLine(g,x0+3,44,x0+10,38,_rgba('#b4ebff',0.28));
+    pxLine(g,x0+5,44,x0+11,39,_rgba('#b4ebff',0.16));
+  }
+  pxRect(g,43,39,9,1,fr);              // delicate bridge x=43..51
+  pxLine(g,29,38,25,36,fr); pxLine(g,66,38,70,36,fr); // temples to the ears
+}
+/* ---- orchestrator: STRICT 9-STAGE LAYERING ---- */
+function bakePortrait(p,mood){
+  mood=mood||0;
+  const key=(p.name||'x')+'|'+mood+'|9b';
   if(_portCache.has(key)) return _portCache.get(key);
-  const [c,g]=bCanvas(64,64);
-  const sk=p.skin||'#e8c8a0', skd=p.skinD||'#c8a880', skdd=p.skinDD||'#a8855e';
-  const skinHi=p.skinHi||'#f8e0bc';
-  const hair=p.hair||'#2b1e16', hairD=p.hairD||'#1a120c', hairHi=p.hairHi||'#4a3a2c';
-  const cloth=p.cloth||'#6e4d29';
-  const eye=p.eyeCol||'#3d2818';
-  /* ---- 1) themed backdrop: warm gradient + dither + silhouette hints ---- */
-  P(g,0,0,64,64,p.bg||'#8a6a3a');
-  for(let y=0;y<64;y+=2){ g.fillStyle='rgba(0,0,0,'+(0.02+y/64*0.10)+')'; g.fillRect(0,y,64,2); }
-  for(let y=2;y<62;y+=4) for(let x=((y>>2)&1)*4;x<62;x+=8) P(g,x,y,2,2,p.bg2||'#00000022');
-  const th=p.theme||'iraq';
-  if(th==='china'){ // crimson lantern glows
-    P(g,8,6,6,8,'#e8b040'); P(g,9,4,4,2,'#c04a3a'); P(g,7,8,8,4,'#d85a4a'); P(g,10,7,2,2,'#f8d878');
-    P(g,50,10,6,8,'#e8b040'); P(g,51,8,4,2,'#c04a3a'); P(g,49,12,8,4,'#d85a4a'); P(g,52,11,2,2,'#f8d878');
-    P(g,10,14,2,4,'#8a2828'); P(g,52,18,2,4,'#8a2828');
-  } else if(th==='nasa'){ // deep space + twinkling stars + planet arc
-    P(g,6,8,2,2,'#fff8d8'); P(g,14,18,1,1,'#c8d8ff'); P(g,52,6,2,2,'#fff8d8'); P(g,56,20,1,1,'#c8d8ff');
-    P(g,10,30,1,1,'#8898c8'); P(g,48,32,1,1,'#8898c8'); P(g,20,6,1,1,'#fff8d8'); P(g,42,14,1,1,'#c8d8ff');
-    g.fillStyle='rgba(90,120,200,0.35)'; g.beginPath(); g.arc(54,52,14,0,7); g.fill();
-    g.fillStyle='rgba(140,170,240,0.30)'; g.beginPath(); g.arc(54,52,10,0,7); g.fill();
-  } else if(th==='usa'){ // California sun + sky beams
-    P(g,48,6,10,10,'#ffd860'); P(g,50,8,6,6,'#fff0a0');
-    P(g,52,2,2,3,'#ffd860'); P(g,52,17,2,3,'#ffd860'); P(g,44,10,3,2,'#ffd860'); P(g,59,10,3,2,'#ffd860');
-    P(g,4,6,14,3,'rgba(255,255,255,0.25)'); P(g,8,12,12,2,'rgba(255,255,255,0.18)');
-  } else { // iraq: sandstone arch + hot sky
-    P(g,4,10,8,40,'#c8a468'); P(g,52,10,8,40,'#c8a468'); P(g,4,6,56,6,'#d4b078');
-    P(g,12,12,4,38,'#b8945a'); P(g,48,12,4,38,'#b8945a');
-    P(g,20,4,24,3,'#e0c088'); P(g,26,2,12,2,'#e8cc98');
-  }
-  /* ---- 2) neck & shoulders (behind head) ---- */
-  P(g,26,36,12,10,sk); P(g,26,36,12,4,skdd);            // neck + deep chin cast shadow
-  P(g,24,40,4,4,sk); P(g,36,40,4,4,sk);
-  P(g,12,46,40,18,cloth); P(g,8,50,48,14,cloth);        // shoulders
-  P(g,12,46,40,2,'#00000030'); P(g,8,50,4,14,'#00000022'); P(g,52,50,4,14,'#00000022');
-  P(g,16,47,10,2,'#ffffff18'); P(g,38,47,10,2,'#ffffff18'); // shoulder highlights
-  // collarbone hint on exposed chest
-  if(p.collar===false||p.deepV){ P(g,28,44,8,3,sk); P(g,29,45,2,1,skinHi); P(g,33,45,2,1,skinHi); }
-  /* ---- 3) clothing details ---- */
-  if(p.lapel){ // blazer lapels + tie (Zhao / Wei Lin suit)
-    P(g,24,46,16,4,'#00000030');
-    P(g,22,46,8,14,p.lapel); P(g,34,46,8,14,p.lapel);
-    P(g,23,47,2,10,'#ffffff20'); P(g,39,47,2,10,'#ffffff20');
-    P(g,30,46,4,3,'#f5ecd8'); P(g,31,49,2,10,p.tie||'#c04a3a'); P(g,30,49,1,8,'#00000030');
-  } else if(p.jacket==='denim'){ // Sarah: denim jacket over cream sweater
-    P(g,24,46,16,6,'#f0e8d8'); P(g,26,48,12,1,'#d8d0c0'); P(g,26,51,12,1,'#d8d0c0'); // sweater knit
-    P(g,18,46,10,18,'#4a6a9a'); P(g,36,46,10,18,'#4a6a9a');
-    P(g,20,46,3,16,'#5a7ab0'); P(g,41,46,3,16,'#5a7ab0');
-    P(g,18,46,2,18,'#3a5478'); P(g,44,46,2,18,'#3a5478'); // jacket seam shadow
-    P(g,19,56,6,2,'#3a5478'); P(g,39,56,6,2,'#3a5478');   // pocket flaps
-  } else if(p.jacket==='silk'){ // coral silk jacket (Mei Chen)
-    P(g,22,46,9,18,p.jacket); P(g,33,46,9,18,p.jacket);
-    P(g,24,47,2,14,'#f8a088'); P(g,38,47,2,14,'#f8a088');
-    P(g,28,46,8,5,'#f5ecd8'); // inner blouse
-  } else if(p.jacket==='labcoat'){ // white lab coat
-    P(g,22,46,9,18,'#f0f0e8'); P(g,33,46,9,18,'#f0f0e8');
-    P(g,24,47,2,15,'#d8d8d0'); P(g,38,47,2,15,'#d8d8d0');
-    P(g,28,46,8,6,sk); P(g,29,48,6,1,'#00000018');
-  } else if(p.jacket==='polo'){ // NASA polo
-    P(g,26,46,12,5,'#1e3a6a'); P(g,28,46,8,3,'#2a4a8a');
-    P(g,27,47,3,1,'#0e2448'); P(g,34,47,3,1,'#0e2448');
-  } else if(p.collar){ // generic crisp collar
-    P(g,26,46,12,4,p.collar); P(g,27,47,4,3,'#00000020'); P(g,33,47,4,3,'#00000020');
-    P(g,28,46,8,2,'#ffffff40');
-  }
-  if(p.nasaBadge){ // miniature NASA meatball patch + pocket protector pens
-    P(g,42,52,7,7,'#1e3a7a'); P(g,43,53,5,5,'#f5f5f0'); P(g,43,55,5,1,'#c03028'); P(g,45,53,1,5,'#c03028');
-    P(g,44,50,1,4,'#c03028'); P(g,46,50,1,3,'#2a4a8a'); P(g,47,50,1,4,'#d8a020');
-  }
-  if(p.necklace){ // delicate gold heart necklace
-    P(g,27,42,10,1,'#d8a840'); P(g,28,43,8,1,'#d8a840'); P(g,30,44,4,1,'#d8a840');
-    P(g,31,45,2,2,'#e8b850'); P(g,30,44,1,1,'#e8b850'); P(g,33,44,1,1,'#e8b850'); P(g,31,44,2,1,'#f8d878');
-  }
-  /* ---- 4) head: sculpted rounded jaw, ears, 4-tone shading ---- */
-  P(g,20,10,24,26,sk);                       // main head block
-  P(g,22,8,20,2,sk); P(g,22,36,20,2,sk);     // rounded top/bottom corners
-  P(g,24,6,16,2,sk); P(g,24,38,16,1,sk);
-  P(g,20,14,2,14,sk); P(g,42,14,2,14,sk);    // side fill
-  P(g,22,32,20,4,skd);                       // jaw shadow tone
-  P(g,24,36,16,2,skd); P(g,26,38,12,1,skdd); // jaw taper + deep edge
-  P(g,20,20,2,10,skd); P(g,42,20,2,10,skd);  // cheekbone side shadow
-  P(g,24,10,16,6,skinHi);                    // forehead highlight
-  P(g,26,12,8,2,'#ffffff28');                // forehead sheen
-  // ears (both sides, outer + inner shadow)
-  P(g,17,22,3,7,sk); P(g,44,22,3,7,sk); P(g,17,22,3,2,skinHi); P(g,44,22,3,2,skinHi);
-  P(g,18,24,1,3,skd); P(g,45,24,1,3,skd);
-  if(p.earrings){ P(g,17,29,3,2,'#e8b840'); P(g,18,30,1,2,'#f8d878'); P(g,44,29,3,2,'#e8b840'); P(g,45,30,1,2,'#f8d878'); }
-  // rosy blush cheeks
-  g.fillStyle='rgba(232,138,128,0.30)'; g.fillRect(22,27,5,3); g.fillRect(37,27,5,3);
-  /* ---- 5) expressive 8x7 Stardew eyes + mood brows ---- */
-  const browC = p.hijab ? p.hijabD||hairD : hairD;
-  function drawEye(ex){
-    P(g,ex,19,8,2,'rgba(120,80,50,0.25)');            // brow bone shadow
-    P(g,ex,21,8,1,hairD);                              // upper lash arc
-    P(g,ex+1,20,6,1,hairD);
-    P(g,ex,22,8,4,'#f8f8f0');                         // sclera
-    P(g,ex+2,22,4,4,eye);                             // iris
-    P(g,ex+2,22,4,1,p.eyeHi||eye);                    // 2-tone iris top
-    P(g,ex+3,23,2,2,'#14100c');                       // pupil
-    P(g,ex+2,22,2,2,'#ffffff');                       // specular sparkle
-    P(g,ex+5,25,1,1,'#ffffffaa');
-    P(g,ex,26,8,1,skd);                               // lower lid hint
-  }
-  if(mood===2){ // annoyed: half-lidded + sharp angled brows
-    P(g,20,22,8,3,'#f8f8f0'); P(g,36,22,8,3,'#f8f8f0');
-    P(g,22,23,4,2,eye); P(g,38,23,4,2,eye); P(g,23,23,2,2,'#14100c'); P(g,39,23,2,2,'#14100c');
-    P(g,20,21,8,2,hairD); P(g,36,21,8,2,hairD);
-    P(g,20,18,8,2,browC); P(g,22,17,4,1,browC); P(g,36,18,8,2,browC); P(g,38,17,4,1,browC);
-    P(g,19,17,3,2,browC); P(g,42,19,3,2,browC);      // furrowed inner tips
-  } else {
-    drawEye(20); drawEye(36);
-    if(mood===0){ // happy raised gentle arch
-      P(g,21,15,6,2,browC); P(g,20,16,2,1,browC); P(g,27,16,1,1,browC);
-      P(g,37,15,6,2,browC); P(g,36,16,2,1,browC); P(g,37,17,1,1,browC);
-    } else { // calm neutral
-      P(g,20,16,8,2,browC); P(g,36,16,8,2,browC);
-    }
-  }
-  /* ---- 6) nose & expressive mouth ---- */
-  P(g,31,22,2,6,skinHi);                              // bridge highlight
-  P(g,30,28,4,3,skd); P(g,30,29,4,1,sk);             // rounded tip
-  P(g,29,30,1,1,'#8a5a3a'); P(g,34,30,1,1,'#8a5a3a');// nostrils
-  if(mood===0){ // warm open smile with teeth + dimples
-    P(g,26,33,12,1,'#8a4a3a'); P(g,27,34,10,2,'#f8f0e0'); P(g,28,36,8,1,'#a85a48');
-    P(g,24,32,2,2,'#8a4a3a'); P(g,38,32,2,2,'#8a4a3a'); // dimples
-    P(g,29,36,6,1,skd);
-  } else if(mood===1){ // composed line + lower lip shadow
-    P(g,27,34,10,1,'#8a4a3a'); P(g,29,35,6,1,'#a85a48'); P(g,29,36,6,1,skd);
-  } else { // tense frown
-    P(g,27,35,10,1,'#8a4a3a'); P(g,26,34,2,1,'#8a4a3a'); P(g,36,34,2,1,'#8a4a3a');
-    P(g,29,36,6,1,skd);
-  }
-  /* ---- 7) layered hair / headwear (drawn last so it frames the face) ---- */
-  if(p.ghutra){ // red-white checkered ghutra + black agal
-    P(g,14,2,36,10,'#f5ecd8'); P(g,12,6,40,10,'#f5ecd8'); P(g,10,10,8,20,'#f5ecd8'); P(g,46,10,8,20,'#f5ecd8');
-    for(let y=3;y<12;y+=3) for(let x=14+((y/3)&1)*3;x<50;x+=6) P(g,x,y,3,2,'#d84a3a');
-    for(let y=12;y<28;y+=4){ P(g,10,y,4,2,'#d84a3a'); P(g,50,y,4,2,'#d84a3a'); }
-    P(g,14,2,36,2,'#fffaf0'); P(g,12,8,6,1,'#e8dcc0'); P(g,46,8,6,1,'#e8dcc0');
-    P(g,12,0,40,4,'#1a1a1e'); P(g,14,4,36,1,'#2b2b30'); // agal band
-    P(g,16,0,10,1,'#3a3a40'); // agal sheen
-    P(g,18,12,4,14,hair); P(g,42,12,4,14,hair); // hair peeking at temples
-  } else if(p.kufi){ // embroidered kufi cap
-    P(g,18,4,28,8,'#f5ecd8'); P(g,16,8,32,4,'#f5ecd8');
-    P(g,18,6,28,2,'#c04a3a'); for(let x=20;x<44;x+=6) P(g,x,7,2,1,'#2a6a8a');
-    P(g,20,4,8,2,'#fffaf0');
-    P(g,18,12,6,6,hair); P(g,40,12,6,6,hair);
-  } else if(p.hijab){ // layered silk hijab with draped folds & gold trim
-    P(g,14,2,36,10,p.hijab); P(g,12,6,40,12,p.hijab); P(g,10,12,8,18,p.hijab); P(g,46,12,8,18,p.hijab);
-    P(g,16,3,20,3,'#ffffff28'); P(g,14,8,6,2,'#ffffff20');       // silk sheen
-    P(g,10,18,4,14,p.hijabD||p.hijab); P(g,50,18,4,14,p.hijabD||p.hijab); // fold shadows
-    P(g,8,28,10,20,p.hijab); P(g,46,28,10,20,p.hijab);           // shoulder drape
-    P(g,9,32,3,14,p.hijabD||p.hijab); P(g,52,32,3,14,p.hijabD||p.hijab);
-    P(g,12,44,40,6,p.hijab); P(g,12,44,40,2,'#ffffff18');
-    if(p.hijabTrim){ P(g,10,29,6,1,p.hijabTrim); P(g,48,29,6,1,p.hijabTrim); P(g,12,46,40,1,p.hijabTrim); }
-    P(g,20,10,24,4,sk); // re-carve face opening
-    P(g,22,8,20,4,sk);
-  } else { // full sculpted hair with volume + specular shine band
-    P(g,16,2,32,10,hair); P(g,14,6,36,8,hair);
-    P(g,14,6,4,20,hair); P(g,46,6,4,20,hair);            // side masses
-    P(g,18,4,12,3,hairHi); P(g,34,4,10,2,hairHi);        // Stardew shine band
-    P(g,16,10,4,4,hairD); P(g,44,10,4,4,hairD);          // root shadows
-    P(g,20,10,10,3,hair); P(g,36,10,8,2,hair);           // fringe strands
-    if(p.bob){ // sleek chin-length bob (Mei Chen)
-      P(g,12,10,6,26,hair); P(g,46,10,6,26,hair);
-      P(g,12,32,6,4,hairD); P(g,46,32,6,4,hairD);
-      P(g,13,12,2,18,hairHi); P(g,49,12,2,18,hairHi);
-      P(g,40,8,6,2,'#e8b840'); P(g,42,6,2,6,'#f8d878');  // gold hairpin
-      P(g,41,7,1,1,'#fff8d8');
-    } else if(p.wavy){ // Sarah: flowing wavy honey-blonde past shoulders
-      P(g,10,10,8,34,hair); P(g,46,10,8,34,hair);
-      P(g,8,20,4,22,hair); P(g,52,20,4,22,hair);
-      P(g,11,14,2,26,hairHi); P(g,51,14,2,26,hairHi);    // wave shine strands
-      P(g,14,20,2,20,hairD); P(g,48,20,2,20,hairD);
-      P(g,9,40,5,6,hair); P(g,50,40,5,6,hair);           // curled ends
-      P(g,10,42,3,2,hairHi); P(g,51,42,3,2,hairHi);
-      P(g,18,8,14,3,hairHi); P(g,32,6,12,2,hairHi);      // crown shine
-    } else { // default short cut with side bangs
-      P(g,16,10,4,8,hair); P(g,44,10,4,8,hair);
-      P(g,18,12,6,2,hairD); P(g,40,12,6,2,hairD);
-    }
-  }
-  /* ---- 8) facial hair, glasses (over everything face-level) ---- */
-  if(p.beard){ // textured multi-tone beard & jaw wrap
-    P(g,18,26,4,10,p.beard); P(g,42,26,4,10,p.beard);
-    P(g,20,34,24,5,p.beard); P(g,24,38,16,3,p.beard); P(g,28,40,8,2,p.beard);
-    P(g,20,28,2,6,p.beardD||hairD); P(g,42,28,2,6,p.beardD||hairD);
-    for(let x=22;x<42;x+=4) P(g,x,36,2,1,p.beardD||hairD); // texture
-    P(g,26,32,12,1,'#ffffff14');
-  }
-  if(p.mustache){ P(g,26,31,5,2,p.beard||hair); P(g,33,31,5,2,p.beard||hair);
-    P(g,27,32,4,1,p.beardD||hairD); P(g,33,32,4,1,p.beardD||hairD); P(g,31,31,2,1,p.beard||hair); }
-  if(p.glasses){ // refined thin spectacles + diagonal glass sheen
-    P(g,18,20,12,8,'#00000000');
-    g.strokeStyle=p.glassFrame||'#3a3a42'; g.lineWidth=1;
-    g.strokeRect(19.5,20.5,10,7); g.strokeRect(35.5,20.5,10,7);
-    P(g,29,23,7,1,p.glassFrame||'#3a3a42'); P(g,17,22,2,1,p.glassFrame||'#3a3a42'); P(g,45,22,2,1,p.glassFrame||'#3a3a42');
-    P(g,21,22,3,1,'rgba(120,220,240,0.5)'); P(g,22,21,3,1,'rgba(120,220,240,0.5)');
-    P(g,37,22,3,1,'rgba(120,220,240,0.5)'); P(g,38,21,3,1,'rgba(120,220,240,0.5)');
-  }
-  /* ---- 9) crisp pixel frame: 2px ink border + warm highlight edge ---- */
-  P(g,0,0,64,2,'#160d07'); P(g,0,62,64,2,'#160d07'); P(g,0,0,2,64,'#160d07'); P(g,62,0,2,64,'#160d07');
-  P(g,2,2,60,1,'#ffe9b844'); P(g,2,2,1,60,'#ffe9b833');
-  P(g,2,61,60,1,'#00000055'); P(g,61,2,1,60,'#00000055');
+  const [c,g]=bCanvas(96,96);
+  const PR=FACE_PROFILES[p.face||'lean'], SR=skinRamp(p);
+  // 1. backdrop
+  if(p.theme==='china') bgChina(g,p); else if(p.theme==='nasa') bgNasa(g); else bgIraq(g,p);
+  // 2. back headwear/hair behind neck & shoulders
+  drawBackHeadwearAndHair(g,p);
+  // 3. shoulders + clothes + neck
+  drawClothes(g,p);
+  drawNeck(g,p,SR);
+  // 4. wide sculpted head
+  drawHead(g,p,SR,PR);
+  // 5. facial hair BEFORE the mouth (zero checkerboard muzzle!)
+  drawFacialHair(g,p);
+  // 6. eyes & nose/mouth ON TOP — guaranteed visible on all 11 characters
+  drawEyes(g,p,mood);
+  drawNoseMouth(g,p,mood);
+  // 7. front hair & headwear (crown/bangs above y=32, never covers features)
+  drawFrontHairAndHeadwear(g,p);
+  // 8. glasses last over the eyes
+  drawGlasses(g,p);
+  // 9. crisp 2px dark inner bevel frame
+  pxRect(g,0,0,96,2,'rgba(22,13,7,0.9)'); pxRect(g,0,94,96,2,'rgba(22,13,7,0.9)');
+  pxRect(g,0,0,2,96,'rgba(22,13,7,0.9)'); pxRect(g,94,0,2,96,'rgba(22,13,7,0.9)');
+  pxRect(g,2,2,92,1,'rgba(255,232,175,0.10)'); pxRect(g,2,2,1,92,'rgba(255,232,175,0.10)');
   _portCache.set(key,c);
   return c;
 }
 // paint a baked portrait into a persistent target canvas (never blank)
 function paintPortrait(cvEl, p, mood){
   if(!cvEl||!p) return;
-  // PASS 8b: full 64x64 Stardew-resolution target — never downscale the baked art
-  if(cvEl.width<64||cvEl.height<64){ cvEl.width=64; cvEl.height=64; }
+  if(cvEl.width<96||cvEl.height<96){ cvEl.width=96; cvEl.height=96; }
   const g=cvEl.getContext('2d'); g.imageSmoothingEnabled=false;
   g.clearRect(0,0,cvEl.width,cvEl.height);
   g.drawImage(bakePortrait(p,mood),0,0,cvEl.width,cvEl.height);
-}
-function bakeAll(){
+}function bakeAll(){
   bakeGround();
   SPR.hq=[null,bakeHQ(1),bakeHQ(2),bakeHQ(3)];
   SPR.wh=[null,bakeWarehouse(1),bakeWarehouse(2),bakeWarehouse(3)];
@@ -2035,74 +2602,65 @@ function bakeAll(){
   // PASS 7: polished rocky desert props
   SPR.rockSmall=bakeRockSmall(); SPR.rockMesa=bakeRockMesa(); SPR.dscrub=bakeDesertScrub();
   SPR.acacia=bakeAcacia(); SPR.ruin=bakeRuin(); SPR.oasis=bakeOasis();
-  SPR.sarah=bakePortrait(SARAH, 0); // pre-baked for the wife button badge
+
   // PASS 8: bridge parapet + lamppost + bridge crest
   SPR.bpara=bakeBridgeParapet(); SPR.blamp=bakeBridgeLamp();
   SPR.ped=[]; for(let k=0;k<4;k++){ SPR.ped.push([bakePed(k,0),bakePed(k,1)]); }
   SPR.isoCars=[]; for(let k=0;k<4;k++) for(let dir=0;dir<4;dir++) for(let f=0;f<2;f++) SPR.isoCars.push(bakeIsoCar(k,dir,f));
   SPR.bird=[bakeBird(0),bakeBird(1)];
 }
-/* ---------- PASS 7: SARAH — the American wife (Dr. Samir's daughter, Pasadena CA) ---------- */
-const SARAH = {
-  theme:'usa', bg:'#7ab8e0', bg2:'#5a98c8',
-  skin:'#f2d0ac', skinD:'#d4ae84', skinDD:'#b0885e', skinHi:'#fce8c8',
-  hair:'#e6b85c', hairD:'#b88432', hairHi:'#f8dc88',
-  eyeCol:'#3a88a8', eyeHi:'#6ab8d8',
-  cloth:'#f0e8d8', jacket:'denim',
-  earrings:true, necklace:true, wavy:true,
-};
 const SUPPLIERS = [
   { id:'wei', name:'Wei Lin', fac:'Shenzhen SunSpool', spec:'PLA', trust:1, pat:55,
     wc:'Bambu-compatible RFID spools, fastest line in Shenzhen!',
-    portrait:{ theme:'china', bg:'#a83232', bg2:'#8a2828', skin:'#e8c8a0', skinD:'#c8a880', skinHi:'#f8e0bc',
-      hair:'#1a1a22', hairD:'#101018', hairHi:'#3a3a4a', eyeCol:'#3a2818',
-      cloth:'#3a5a8a', lapel:'#2e4a74', tie:'#20344f', collar:'#f5ecd8',
+    portrait:{ name:'WeiLin', theme:'china', scene:'arch', face:'slim', skin:'#e8c8a0', skinD:'#c8a880', skinHi:'#f8e0bc',
+      hair:'#1a1a22', hairD:'#101018', hairHi:'#3a3a4a', eyeCol:'#3a2818', eyeHi:'#8a6a40',
+      cloth:'#3a5a8a', lapel:'#2e4a74', tie:'#20344f', collar:'#f5ecd8', btEar:true,
       mustache:false, glasses:false, beard:false },
     blurb:'Cheapest bulk PLA. Impatient — don\'t lowball!' },
   { id:'mei', name:'Mei Chen', fac:'Yiwu PolyCraft Tech', spec:'PETG', trust:2, pat:75,
     wc:'Bambu-compatible RFID spools & silk PETG combos!',
-    portrait:{ theme:'china', bg:'#c05a8a', bg2:'#a84a78', skin:'#f0d0a8', skinD:'#d0b088', skinHi:'#fce4c0',
-      hair:'#2b1e26', hairD:'#1a1016', hairHi:'#4a3a44', eyeCol:'#3a2818',
-      cloth:'#e86a5a', jacket:'silk', bob:true,
+    portrait:{ name:'MeiChen', theme:'china', scene:'mosaic', face:'slim', female:true, skin:'#f0d0a8', skinD:'#d0b088', skinHi:'#fce4c0',
+      hair:'#2b1e26', hairD:'#1a1016', hairHi:'#4a3a44', eyeCol:'#4a2c20', eyeHi:'#c08858',
+      cloth:'#d84c48', jacket:'silk', bob:true,
       earrings:'jade', mustache:false, glasses:false, beard:false },
     blurb:'Loves volume deals & long-term trust.' },
   { id:'zhao', name:'Director Zhao', fac:'Ningbo CarbonWorks', spec:'CF-ABS', trust:3, pat:60,
     wc:'Industrial Bambu PAHT-CF with RFID spool tracking!',
-    portrait:{ theme:'china', bg:'#2a4a3a', bg2:'#22402f', skin:'#e0c098', skinD:'#c0a078', skinHi:'#f4dcb4',
-      hair:'#8a8a92', hairD:'#5a5a62', hairHi:'#c8c8d0', eyeCol:'#3a2818',
-      cloth:'#2b2b33', lapel:'#22222a', tie:'#c04a3a', collar:'#f5ecd8',
-      mustache:true, glasses:true, glassFrame:'#8a8a92', beard:false },
+    portrait:{ name:'Zhao', theme:'china', scene:'sky', face:'mature', skin:'#e0c098', skinD:'#c0a078', skinHi:'#f4dcb4',
+      hair:'#8a8a92', hairD:'#5a5a62', hairHi:'#c8c8d0', hairStreak:'#d8d8e0', eyeCol:'#3a2818', eyeHi:'#8a6a40',
+      cloth:'#2b2b33', lapel:'#22222a', tie:'#c04a3a', collar:'#f5ecd8', silverSweep:true,
+      mustache:true, beard:'#5a5a62', beardD:'#3a3a42', glasses:true, glassFrame:'#8a8a92' },
     blurb:'Premium CF-ABS. Strict pricing, big discounts at 3★+.' },
 ];
 const BUYER_DEFS = [
   { id:'ali', name:'Abu Ali', city:'Baghdad · Al-Sina\'a St.', type:'raw', want:'PLA', qty:[15,30], pay:1.6,
-    p:{ theme:'iraq', bg:'#7a5a34', bg2:'#6b4e2c', skin:'#d8b088', skinD:'#b89068', skinHi:'#ecc89c',
-      hair:'#2b1e16', hairD:'#1a120c', cloth:'#f5ecd8', ghutra:true,
-      beard:'#3a2c1e', beardD:'#241a10', mustache:true, glasses:false }, blurb:'Bulk raw spools. Sharp haggler!' },
+    p:{ name:'Ali', theme:'iraq', scene:'arch', face:'mature', skin:'#d8b088', skinD:'#b89068', skinHi:'#ecc89c',
+      hair:'#2b1e16', hairD:'#1a120c', cloth:'#f5ecd8', ghutra:true, ghutraCol:'#f5ecd8', ghutraCol2:'#d8ccb0', ghutraCheck:'#c04a3a',
+      jacket:'bisht', fullbeard:true, beard:'#4a4038', beardD:'#2e2822', beardSalt:true, mustache:true, glasses:false }, blurb:'Bulk raw spools. Sharp haggler!' },
   { id:'noor', name:'Dr. Noor', city:'Baghdad · Univ. FabLab', type:'raw', want:'PETG', qty:[10,25], pay:2.2,
-    p:{ theme:'iraq', bg:'#3a6a8a', bg2:'#2f5a78', skin:'#e8c8a0', skinD:'#c8a880', skinHi:'#f8e0bc',
-      hair:'#2b1e16', hairD:'#1a120c', cloth:'#e8e8f0', hijab:'#4a7ab0', hijabD:'#38608c', hijabTrim:'#d8b060',
-      collar:'#ffffff', mustache:false, glasses:true, glassFrame:'#6a4a2a', beard:false }, blurb:'Clean PETG/CF-ABS. Fair & patient.' },
+    p:{ name:'Noor', theme:'iraq', scene:'mosaic', face:'lean', female:true, skin:'#e8c8a0', skinD:'#c8a880', skinHi:'#f8e0bc',
+      hair:'#2b1e16', hairD:'#1a120c', cloth:'#e8e8f0', jacket:'lab', hijab:'#2a7a8a', hijabD:'#1f5f70', hijabTrim:'#d8b060',
+      collar:'#ffffff', eyeCol:'#3a5a48', eyeHi:'#78a888', mustache:false, glasses:true, glassFrame:'#6a4a2a', beard:false, brooch:true }, blurb:'Clean PETG/CF-ABS. Fair & patient.' },
   { id:'mustafa', name:'Mustafa', city:'Najaf Print Collective', type:'raw', want:'PLA', qty:[20,40], pay:1.4,
-    p:{ theme:'iraq', bg:'#5a7a4a', bg2:'#4a6a3e', skin:'#d8b088', skinD:'#b89068', skinHi:'#ecc89c',
-      hair:'#1a1a22', hairD:'#101018', cloth:'#8a8a72', ghutra:true,
-      beard:'#2b1e16', beardD:'#1a120c', mustache:false, glasses:false }, blurb:'Steady raw PLA buyer.' },
+    p:{ name:'Mustafa', theme:'iraq', scene:'sky', face:'lean', skin:'#d8b088', skinD:'#b89068', skinHi:'#ecc89c',
+      hair:'#1a1a22', hairD:'#101018', cloth:'#8a8a72', jacket:'util', ghutra:true, ghutraCol:'#e8e0c8', ghutraCol2:'#c8c0a0', ghutraCheck:'#7a8a4a',
+      fullbeard:true, beard:'#2b1e16', beardD:'#1a120c', eyeCol:'#3a2c18', eyeHi:'#8a7040', mustache:false, glasses:false }, blurb:'Steady raw PLA buyer.' },
   { id:'karim', name:'Karim', city:'Baghdad · Karrada Auto', type:'prod', want:'Car Trim & AC Clips', qty:[4,10], pay:34,
-    p:{ theme:'iraq', bg:'#8a4a2a', bg2:'#7a3f22', skin:'#d0a880', skinD:'#b08860', skinHi:'#e4bc90',
-      hair:'#2b1e16', hairD:'#1a120c', cloth:'#c04a3a', collar:'#2b1e16',
-      beard:'#3a2c1e', beardD:'#241a10', mustache:true, glasses:false }, blurb:'High repair-shop demand!' },
+    p:{ name:'Karim', theme:'iraq', scene:'arch', face:'strong', skin:'#d0a880', skinD:'#b08860', skinHi:'#e4bc90',
+      hair:'#2b1e16', hairD:'#1a120c', cloth:'#c04a3a', jacket:'mech', collar:'#2b1e16',
+      fullbeard:true, wavy:true, beard:'#3a2c1e', beardD:'#241a10', eyeCol:'#4a3018', eyeHi:'#a07840', mustache:true, glasses:false }, blurb:'High repair-shop demand!' },
   { id:'shilan', name:'Shilan', city:'Erbil Skyline Arch.', type:'prod', want:'Architectural Models', qty:[3,8], pay:52,
-    p:{ theme:'iraq', bg:'#8a7ab0', bg2:'#7a6aa0', skin:'#f0d0a8', skinD:'#d0b088', skinHi:'#fce4c0',
-      hair:'#2b1e16', hairD:'#1a120c', cloth:'#e8d8c0', hijab:'#c9a24f', hijabD:'#a8843a', hijabTrim:'#f8e0a0',
-      collar:'#fff0c8', mustache:false, glasses:false, beard:false }, blurb:'Pays top dollar for models!' },
+    p:{ name:'Shilan', theme:'iraq', scene:'mosaic', face:'slim', female:true, skin:'#f0d0a8', skinD:'#d0b088', skinHi:'#fce4c0',
+      bg:'#3a2d64', bg2:'#281e4a', hair:'#2b1e16', hairD:'#1a120c', cloth:'#e8d8c0', jacket:'blazer', hijab:'#c9a24f', hijabD:'#a8843a', hijabTrim:'#f8e0a0',
+      collar:'#fff0c8', eyeCol:'#4a3420', eyeHi:'#b08850', mustache:false, glasses:false, beard:false, earring:true }, blurb:'Pays top dollar for models!' },
   { id:'tariq', name:'Eng. Tariq', city:'Basra Oilfield Svcs.', type:'prod', want:'Oilfield Parts', qty:[2,6], pay:95,
-    p:{ theme:'iraq', bg:'#3a3a4a', bg2:'#2f2f3f', skin:'#c8a078', skinD:'#a88058', skinHi:'#dcb488',
-      hair:'#3a3a3a', hairD:'#242424', cloth:'#e8b830', collar:'#f5ecd8',
-      mustache:true, glasses:true, glassFrame:'#3a3a42', beard:false }, blurb:'Massive payout. Serious buyer.' },
+    p:{ name:'Tariq', theme:'iraq', scene:'mosaic', face:'strong', skin:'#c8a078', skinD:'#a88058', skinHi:'#dcb488',
+      hair:'#3a3a3a', hairD:'#242424', cloth:'#4a5a6a', jacket:'vest', collar:'#f5ecd8', hardhat:true,
+      eyeCol:'#3a3020', eyeHi:'#8a7850', mustache:true, beard:'#3a3a3a', glasses:true, glassFrame:'#3a3a42' }, blurb:'Massive payout. Serious buyer.' },
   { id:'hussain', name:'Hussain', city:'Baghdad · Mansour Souq', type:'prod', want:'Phone Stands & Cases', qty:[6,14], pay:18,
-    p:{ theme:'iraq', bg:'#4a8a6a', bg2:'#3f7a5c', skin:'#e0c098', skinD:'#c0a078', skinHi:'#f0d4ac',
-      hair:'#1a1a22', hairD:'#101018', cloth:'#f5ecd8', kufi:true,
-      beard:'#2b1e16', beardD:'#1a120c', mustache:false, glasses:false }, blurb:'High volume phone accessories!' },
+    p:{ name:'Hussain', theme:'iraq', scene:'arch', face:'lean', skin:'#e0c098', skinD:'#c0a078', skinHi:'#f0d4ac',
+      hair:'#1a1a22', hairD:'#101018', cloth:'#f5ecd8', jacket:'waist', kufi:true,
+      fullbeard:true, beard:'#2b1e16', beardD:'#1a120c', eyeCol:'#3a2818', eyeHi:'#8a6a40', mustache:false, glasses:false }, blurb:'High volume phone accessories!' },
 ];
 /* ============================================================
    CHUNK: SIM — state, economy, negotiation, events
@@ -2163,8 +2721,7 @@ const S = {
   airstrike:null, craters:[],
   // ---- Pass 3: objectives ----
   quests:{ ship:false, meds:false, deal:false, nasa:false, build:false, bonus:false },
-  // ---- Pass 7: American wife Sarah (Pasadena, CA) ----
-  wifeLove:3, wifeNextDay:3, wifeCallDay:-5, wifeAskDay:-5, wifeTotalSent:0, wifeLog:[], wifeBadge:0,
+
   // ---- Pass 8: WeChat Chinese supplier messaging ----
   wechat:{ unread:1, flashSup:null, nextPingDay:2,
     chats:{
@@ -2638,73 +3195,11 @@ function newDay(){
     if(S.threat>=90){ startAirstrike('guaranteed'); }
     else if(S.threat>=35){ const chance=Math.min(0.5,(S.threat-30)/100);
       if(Math.random()<chance) startAirstrike(); } }
-  // ---- Pass 7: Sarah's periodic wire transfer ----
-  if(S.day>=S.wifeNextDay) wifeSendMoney();
   // ---- Pass 8: proactive WeChat pings from Chinese suppliers (every 1-2 days) ----
   if(S.day>=S.wechat.nextPingDay) wechatPing();
   refreshBadges();
 }
-/* ---------- PASS 7: AMERICAN WIFE — SARAH SENDS MONEY ---------- */
-const WIFE_MSGS = [
-  a=>`Wired $${a} from Pasadena! Buy real PLA honey, not sketchy alley spools 💕`,
-  a=>`Sent $${a}! My dad called saying Lockheed almost bombed your shed again?? Be safe!!`,
-  a=>`Zelled $${a}! Sold my old Peloton, go build another 3D print farm!`,
-  a=>`Wired $${a}! Picked up an extra shift — please remember to take your meds today ❤️`,
-  a=>`Sent $${a} via Western Union! Can't wait to see Baghdad when the empire takes off!`,
-  a=>`Wired $${a}! Don't let Abu Ali hustle you out of your profits, babe!`,
-  a=>`Sent $${a}! The dog knocked over my coffee lake again — consider this your emergency fund ☕💕`,
-];
-function wifeSendMoney(){
-  const amt = 200 + Math.round(S.wifeLove*65 + Math.random()*140);
-  S.cash += amt; S.totalEarned += amt; S.wifeTotalSent += amt;
-  S.wifeNextDay = S.day + (S.wifeLove>=4 ? 2 : 2 + Math.floor(Math.random()*2));
-  const msg = WIFE_MSGS[Math.floor(Math.random()*WIFE_MSGS.length)](amt);
-  S.wifeLog.unshift(msg); if(S.wifeLog.length>8) S.wifeLog.pop();
-  S.wifeBadge++;
-  popup(bx(5,4), by(5,4)-70, `+$${amt} FROM SARAH 💕`, '#ff8ac8');
-  toast(`💕 Sarah wired you $${amt} from Pasadena!`);
-  ticker(`💕 ${msg}`);
-  log(`💕 Sarah (Pasadena): ${msg}`);
-  refreshBadges();
-  if(S.activeModal==='wife') renderWife();
-}
-function wifeAction(kind){
-  if(kind==='call'){
-    if(S.day-S.wifeCallDay<2){ toast('⏳ Sarah is at her Pilates class — call again in '+(2-(S.day-S.wifeCallDay))+' day(s)'); return; }
-    S.wifeCallDay=S.day;
-    S.wifeLove=Math.min(5,S.wifeLove+1);
-    S.grip=Math.min(100,S.grip+18);
-    S.wifeNextDay=Math.max(S.day+1,S.wifeNextDay-1);
-    const m='📞 FaceTime! Sarah showed you her failing sourdough starter and called your print farm "the good bakery" 😂 (+1♥, +18% Grip, next wire 1 day sooner!)';
-    S.wifeLog.unshift(m); if(S.wifeLog.length>8) S.wifeLog.pop();
-    log('📞 FaceTime with Sarah — +1♥ Love, +18% Reality Grip, next wire 1 day sooner!');
-    toast('📞 +1♥ Sarah loves you! Grip +18%');
-  } else if(kind==='gift'){
-    const stands=S.products['Phone Stands & Cases'];
-    if(stands>=2) S.products['Phone Stands & Cases']-=2;
-    else if(S.cash>=80) S.cash-=80;
-    else { toast('⚠️ Need 2 Phone Stands in stock (or $80) to mail a gift!'); return; }
-    S.wifeLove=Math.min(5,S.wifeLove+1.5);
-    S.favor=Math.min(5,S.favor+0.5);
-    const m='🎁 Sarah framed your 3D-printed phone stand next to her NASA dad\'s JPL trophy! "He says you\'re not completely hopeless" (+1.5♥, +0.5★ NASA Favor)';
-    S.wifeLog.unshift(m); if(S.wifeLog.length>8) S.wifeLog.pop();
-    log('🎁 Mailed a 3D-printed gift to Sarah! +1.5♥ Love, Dr. Samir puts in a good word (+0.5★ NASA Favor)');
-    toast('🎁 Sarah adores the gift! +1.5♥ & NASA Favor +0.5★');
-  } else if(kind==='ask'){
-    if(S.wifeLove<2){ toast('⚠️ Sarah needs 2♥+ Love before she\'ll risk an emergency transfer!'); return; }
-    if(S.day-S.wifeAskDay<4){ toast('⏳ Sarah already wired emergency cash recently — wait '+(4-(S.day-S.wifeAskDay))+' day(s)'); return; }
-    S.wifeAskDay=S.day;
-    S.wifeLove=Math.max(1,S.wifeLove-0.5);
-    const amt=260+Math.floor(Math.random()*121);
-    S.cash+=amt; S.totalEarned+=amt; S.wifeTotalSent+=amt;
-    const m=`💸 Emergency wire $${amt} sent! "Spending money AGAIN? ...okay but I love you" (-0.5♥)`;
-    S.wifeLog.unshift(m); if(S.wifeLog.length>8) S.wifeLog.pop();
-    popup(bx(5,4), by(5,4)-70, `+$${amt} SARAH 💸`, '#ff8ac8');
-    log(`💸 Emergency transfer from Sarah: +$${amt} (-0.5♥ Love)`);
-    toast(`💸 Sarah instantly wired $${amt}!`);
-  }
-  refreshBadges(); renderWife();
-}
+
 /* ---------- MEDS & REALITY GRIP ---------- */
 function takeMeds(){
   if(S.pills<=0){ S.cash-=45; S.pills+=3; toast('💊 Emergency pill pack purchased (-$45, +3 pills)'); }
@@ -2737,10 +3232,10 @@ function repairB(b){ const c=250;
   log(`🔧 ${BTYPES[b.t].name} repaired (-$${c}).`);
   if(S.selBuilding===b) openInspector(b); }
 /* ---------- NASA FATHER-IN-LAW ---------- */
-const FATHER = { theme:'nasa', bg:'#1c3260', bg2:'#16294e', skin:'#d8b088', skinD:'#b89068', skinHi:'#ecc89c',
-  hair:'#9a9aa2', hairD:'#6a6a74', hairHi:'#d8d8e0', eyeCol:'#4a3420',
+const FATHER = { name:'Samir', theme:'nasa', scene:'sky', face:'mature', skin:'#d8b088', skinD:'#b89068', skinHi:'#ecc89c',
+  hair:'#9a9aa2', hairD:'#6a6a74', hairHi:'#d8d8e0', eyeCol:'#4a3420', eyeHi:'#a88850', silverSweep:true,
   cloth:'#2a4a8a', jacket:'polo', collar:'#f5ecd8', nasaBadge:true,
-  mustache:true, glasses:true, glassFrame:'#8a8a92', beard:false };
+  mustache:true, beard:'#8a8a92', beardD:'#5a5a62', goatee:true, glasses:true, glassFrame:'#8a8a92' };
 function nasaQuote(){
   if(S.cloakDays>0) return `"Cloak is up, habibi! My JPL boys are blinding Lockheed's thermal feeds for ${S.cloakDays} more day(s). You're a weather station now!"`;
   if(S.threat>=70) return `"ABADAH! Lockheed's satellites think your Print Farm is a missile silo AGAIN, habibi! Bring baklava!"`;
@@ -3116,7 +3611,7 @@ function draw(time){
   ctx.fillStyle=sky; ctx.fillRect(-10,-10,W+20,H+20);
   ctx.save();
   ctx.translate(W/2,H/2); ctx.scale(cam.z,cam.z); ctx.translate(-cam.x,-cam.y);
-  const wf=Math.floor(time*3)%4;
+  const wf=Math.floor(time*3)%4; // water animation frame
   // ---- exact visible tile bounding box from the 4 screen corners (±3 tile margin) ----
   const c00=screenToTile(0,0), c10=screenToTile(W,0), c01=screenToTile(0,H), c11=screenToTile(W,H);
   // PASS 6B FIX 1: NO clamping to WORLD_MIN/MAX — the desert is LITERALLY infinite.
@@ -3134,7 +3629,12 @@ function draw(time){
     const wx=isoX(gx,gy)-TW/2, wy=isoY(gx,gy);
     let spr;
     if(isBridge(gx,gy)) spr=SPR.bridgeDeck; // PASS 8: scenic sandstone Tigris bridge deck
-    else if(isWorldWater(gx,gy)) spr=SPR.water[wf];
+    else if(isWorldWater(gx,gy)){
+      // ---- PASS 10b: stratified Tigris — royal-teal mid-channel, turquoise banks ----
+      const depth=Math.min(gy-10,16-gy); // 0 at banks, 3 mid-channel
+      spr = depth===0 ? SPR.waterBank[((gx*7+gy*13)%3+3)%3]
+          : SPR.waterDeep[((gx*7+gy*13)%3+3)%3];
+    }
     else if(isDriveway(gx,gy)) spr=SPR.paver;
     else if(((gx===5||gx===6)&&gy===-2) || ((gx===-3||gx===0)&&gy===-1) || ((gx===-1||gx===-2)&&gy===GRID-1)) spr=SPR.crosswalk;
     else if(isWorldRoad(gx,gy)) spr=SPR.asphaltB;
@@ -3152,11 +3652,46 @@ function draw(time){
       else spr=SPR.ground[((gx*7+gy*13)%3+3)%3];
     }
     ctx.drawImage(spr,wx,wy);
+    // ---- PASS 10b: animated sunlit sparkle glints over water tiles ----
+    if(isWorldWater(gx,gy) && !isBridge(gx,gy)){
+      const gf=(wf+((gx*3+gy*5)%4))%4;
+      ctx.drawImage(SPR.waterGlint[gf],wx,wy);
+    }
   }
+  // ---- PASS 10b: white-turquoise shoreline ripple foam along the sandstone
+  // embankments (NE bank gy=9 edge & SW bank gy=17 edge + west quay gx=6) ----
+  { const fa=0.35+Math.sin(time*2.2)*0.12;
+    ctx.strokeStyle='rgba(224,248,250,'+fa.toFixed(2)+')'; ctx.lineWidth=2;
+    ctx.beginPath();
+    for(let gx=7;gx<=33;gx++){
+      if(isBridge(gx,10)) continue; // bridge deck interrupts the north bank foam
+      const x0=isoX(gx,10)-TW/2, y0=isoY(gx,10);
+      ctx.moveTo(x0+6,y0+22); ctx.lineTo(x0+30,y0+30);
+      const x1=isoX(gx,17)-TW/2, y1=isoY(gx,17);
+      ctx.moveTo(x1+6,y1+2); ctx.lineTo(x1+30,y1+10);
+    }
+    for(let gy=10;gy<=16;gy++){ // west harbor quay foam (water at gx=7)
+      const x0=isoX(7,gy)-TW/2, y0=isoY(7,gy);
+      ctx.moveTo(x0+40,y0+8); ctx.lineTo(x0+56,y0+16);
+    }
+    ctx.stroke();
+    // secondary offset ripple flecks (subtle, animated phase)
+    ctx.strokeStyle='rgba(190,236,242,'+(fa*0.5).toFixed(2)+')'; ctx.lineWidth=1;
+    ctx.beginPath();
+    for(let gx=7;gx<=33;gx+=2){
+      if(isBridge(gx,10)) continue;
+      const x0=isoX(gx,10)-TW/2, y0=isoY(gx,10);
+      ctx.moveTo(x0+14,y0+26); ctx.lineTo(x0+26,y0+29);
+      const x1=isoX(gx,17)-TW/2, y1=isoY(gx,17);
+      ctx.moveTo(x1+14,y1+6); ctx.lineTo(x1+26,y1+9);
+    }
+    ctx.stroke(); }
   // ---- PASS 6B FIX 2: per-tile dashed avenue centerlines — a dash segment is drawn ONLY
   // where BOTH adjacent road tiles are asphalt (!isWorldWater), so NO dashed line can EVER
   // cross the blue Tigris or extend past the city boundary. ----
-  ctx.strokeStyle='rgba(242,226,170,.60)'; ctx.lineWidth=2; ctx.setLineDash([10,8]);
+  // PASS 10c: crisp warm cream/amber dashes (#e8d49a) run down the exact tile-center
+  // seams so the sleek dark boulevards read instantly as Baghdad avenues.
+  ctx.strokeStyle='rgba(232,212,154,.80)'; ctx.lineWidth=2; ctx.setLineDash([10,8]);
   const dashOK=(ax,ay,bx2,by2)=>isWorldRoad(ax,ay)&&!isWorldWater(ax,ay)&&isWorldRoad(bx2,by2)&&!isWorldWater(bx2,by2);
   ctx.beginPath();
   for(let gx=vbX0;gx<=vbX1;gx++) for(let gy=vbY0;gy<=vbY1;gy++){
@@ -3167,12 +3702,26 @@ function draw(time){
   }
   ctx.stroke();
   ctx.setLineDash([]);
-  // ---- PASS 8: stone arch shadows beneath the bridge deck + warm deck edge trim ----
+  // ---- PASS 10b: carved stone arch shadows + buttresses beneath the bridge deck
+  // so the Stone Tigris Bridge rises solidly out of the river ----
   for(let gy=10;gy<=16;gy++){
     const wx=isoX(19,gy)-TW/2, wy=isoY(19,gy);
-    ctx.fillStyle='rgba(20,40,60,0.30)';
+    // deep arch shadow band under the deck (downstream water line)
+    ctx.fillStyle='rgba(14,34,54,0.38)';
     ctx.beginPath(); ctx.moveTo(wx+8,wy+18); ctx.lineTo(wx+32,wy+30); ctx.lineTo(wx+56,wy+18);
-    ctx.lineTo(wx+56,wy+24); ctx.lineTo(wx+32,wy+36); ctx.lineTo(wx+8,wy+24); ctx.closePath(); ctx.fill();
+    ctx.lineTo(wx+56,wy+25); ctx.lineTo(wx+32,wy+37); ctx.lineTo(wx+8,wy+25); ctx.closePath(); ctx.fill();
+    // carved stone arch curves (dark semicircles hinting at the arch openings)
+    ctx.fillStyle='rgba(10,26,42,0.30)';
+    ctx.beginPath(); ctx.ellipse(wx+20,wy+24,7,4,0,0,7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(wx+44,wy+24,7,4,0,0,7); ctx.fill();
+    // stone buttress piers rising from the water (sunlit-left / umber-right)
+    for(const bx3 of [14,50]){
+      P(ctx,wx+bx3,wy+16,5,10,'rgba(196,172,128,0.85)');   // sunlit face
+      P(ctx,wx+bx3+5,wy+17,3,9,'rgba(140,116,80,0.85)');   // shaded face
+      P(ctx,wx+bx3,wy+15,8,2,'rgba(224,204,160,0.9)');     // pier cap
+      P(ctx,wx+bx3,wy+24,8,2,'rgba(14,34,54,0.35)');       // waterline shadow
+    }
+    // warm deck edge trim highlights
     ctx.fillStyle='rgba(240,224,188,0.5)';
     ctx.fillRect(wx+2,wy+15,4,2); ctx.fillRect(wx+58,wy+15,4,2);
   }
@@ -3188,7 +3737,7 @@ function draw(time){
     const lx=bx0-a, ly=by0-a*0.5;
     const rx=bx0+b, ry=by0-b*0.5;
     const topX=bx0-a+b, topY=by0-(a+b)*0.5;
-    ctx.fillStyle='rgba(43,30,22,'+(alpha||0.24)+')';
+    ctx.fillStyle='rgba(30,16,6,'+(alpha||0.22)+')';
     ctx.beginPath();
     ctx.moveTo(lx,ly); ctx.lineTo(bx0,by0); ctx.lineTo(rx,ry);
     ctx.lineTo(rx+k,ry+k*0.18); ctx.lineTo(topX+k,topY+k*0.18); ctx.lineTo(lx+k*0.45,ly+k*0.08);
@@ -3198,29 +3747,42 @@ function draw(time){
     return sx>-160&&sx<W+160&&sy>-180&&sy<H+160; };
   for(const b of S.buildings){ const spr=SPR[BTYPES[b.t].spr][b.lv];
     const tx=isoX(b.gx,b.gy), ty=isoY(b.gx,b.gy)+TH/2;
-    if(vis(tx,ty)) isoShadow(tx,ty,spr.ba||28,spr.bb||28,10,0.24); }
+    if(vis(tx,ty)) isoShadow(tx,ty,spr.ba||28,spr.bb||28,10,0.22); }
   if(S.decor) for(const d of S.decor){ const tx=isoX(d.gx,d.gy), ty=isoY(d.gx,d.gy)+TH/2;
     if(!vis(tx,ty)) continue;
-    if(d.t==='crate') isoShadow(tx,ty,12,12,6,0.24);
-    else { ctx.fillStyle='rgba(43,30,22,.24)'; ctx.beginPath();
-      ctx.ellipse(tx,ty+1,d.t==='palm'?13:d.t==='potpalm'?11:7,d.t==='lamp'?3:5,0,0,7); ctx.fill(); } }
-  ctx.fillStyle='rgba(43,30,22,.24)';
+    if(d.t==='crate') isoShadow(tx,ty,12,12,6,0.22);
+    else if(d.t==='palm'){ // PASS 10b: soft dappled oval shade beneath the palm canopy
+      ctx.fillStyle='rgba(30,16,6,0.22)'; ctx.beginPath();
+      ctx.ellipse(tx+4,ty+2,15,6,0,0,7); ctx.fill();
+      ctx.fillStyle='rgba(30,16,6,0.12)'; ctx.beginPath();
+      ctx.ellipse(tx+7,ty+3,10,4,0,0,7); ctx.fill();
+      P(ctx,tx-2,ty-1,4,2,'rgba(30,16,6,0.20)'); // trunk contact
+    }
+    else { ctx.fillStyle='rgba(30,16,6,.22)'; ctx.beginPath();
+      ctx.ellipse(tx,ty+1,d.t==='potpalm'?11:7,d.t==='lamp'?3:5,0,0,7); ctx.fill(); } }
+  ctx.fillStyle='rgba(30,16,6,.22)';
   for(const w of S.workers){ const p=workerPos(w); if(!p) continue;
     ctx.beginPath(); ctx.ellipse(p.x, p.y+2, 7, 3, 0, 0, 7); ctx.fill(); }
   for(const wb of WORLD_BUILDINGS){ const spr=SPR[wb.spr];
     const tx=isoX(wb.gx,wb.gy), ty=isoY(wb.gx,wb.gy)+TH/2;
-    if(vis(tx,ty)) isoShadow(tx,ty,spr.ba||26,spr.bb||26,11,0.24); }
+    if(vis(tx,ty)) isoShadow(tx,ty,spr.ba||26,spr.bb||26,11,0.22); }
   for(const wp of WORLD_PROPS){ const tx=isoX(wp.gx,wp.gy), ty=isoY(wp.gx,wp.gy)+TH/2;
     if(!vis(tx,ty)) continue;
     if(wp.t==='pier') isoShadow(tx,ty,28,10,6,0.20);
     else if(wp.t==='boat') isoShadow(tx,ty+2,22,9,5,0.18);
-    else if(wp.t==='blamp'){ ctx.fillStyle='rgba(43,30,22,.24)'; ctx.beginPath(); ctx.ellipse(tx,ty+1,5,2.5,0,0,7); ctx.fill(); }
-    else if(wp.t==='hut') isoShadow(tx,ty,24,22,9,0.24);
-    else { ctx.fillStyle='rgba(43,30,22,.22)'; ctx.beginPath();
-      ctx.ellipse(tx,ty+1,wp.t==='palm'?12:wp.t==='bush'||wp.t==='scrub'?10:wp.t==='rock'?9:7,wp.t==='streetlight'?3:4.5,0,0,7); ctx.fill(); } }
+    else if(wp.t==='blamp'){ ctx.fillStyle='rgba(30,16,6,.22)'; ctx.beginPath(); ctx.ellipse(tx,ty+1,5,2.5,0,0,7); ctx.fill(); }
+    else if(wp.t==='hut') isoShadow(tx,ty,24,22,9,0.22);
+    else if(wp.t==='palm'){ // PASS 10b: soft dappled oval shade beneath the canopy
+      ctx.fillStyle='rgba(30,16,6,0.22)'; ctx.beginPath();
+      ctx.ellipse(tx+4,ty+2,15,6,0,0,7); ctx.fill();
+      ctx.fillStyle='rgba(30,16,6,0.12)'; ctx.beginPath();
+      ctx.ellipse(tx+7,ty+3,10,4,0,0,7); ctx.fill();
+      P(ctx,tx-2,ty-1,4,2,'rgba(30,16,6,0.20)'); }
+    else { ctx.fillStyle='rgba(30,16,6,.22)'; ctx.beginPath();
+      ctx.ellipse(tx,ty+1,wp.t==='bush'||wp.t==='scrub'?10:wp.t==='rock'?9:7,wp.t==='streetlight'?3:4.5,0,0,7); ctx.fill(); } }
   // ---- PASS 7: infinite desert features — grounded Layer-2 shadows + depth-sorted Layer-3 ents ----
   const dfList=[];
-  ctx.fillStyle='rgba(43,30,22,.22)';
+  ctx.fillStyle='rgba(30,16,6,.22)';
   for(let gy=vbY0;gy<=vbY1;gy++) for(let gx=vbX0;gx<=vbX1;gx++){
     const f=desertFeature(gx,gy); if(!f) continue;
     const tx=isoX(gx,gy), ty=isoY(gx,gy)+TH/2;
@@ -3230,16 +3792,16 @@ function draw(time){
     const ry=f==='rockMesa'?9:f==='oasis'?8:f==='ruin'?6:f==='acacia'?4.5:f==='rockSmall'?5:4;
     ctx.beginPath(); ctx.ellipse(tx,ty+1,rx,ry,0,0,7); ctx.fill();
   }
-  ctx.fillStyle='rgba(43,30,22,.24)';
+  ctx.fillStyle='rgba(30,16,6,.22)';
   for(const p of S.peds){ const pp=pedPos(p);
     ctx.beginPath(); ctx.ellipse(pp.x, pp.y+2, 6, 2.8, 0, 0, 7); ctx.fill(); }
   for(const c of S.cars){ const cgx=c.axisX?c.x:c.lane, cgy=c.axisX?c.lane:c.x;
     const tx=isoX(cgx,cgy), ty=isoY(cgx,cgy)+TH/2;
-    if(vis(tx,ty)) isoShadow(tx,ty+1,c.axisX?20:11,c.axisX?11:20,6,0.24); }
+    if(vis(tx,ty)) isoShadow(tx,ty+1,c.axisX?20:11,c.axisX?11:20,6,0.22); }
   for(const t of S.trucks){ const tx=isoX(t.x,GRID-1), ty=isoY(t.x,GRID-1)+TH/2;
-    if(vis(tx,ty)) isoShadow(tx,ty+1,25,12,7,0.24); }
+    if(vis(tx,ty)) isoShadow(tx,ty+1,25,12,7,0.22); }
   if(S.barge){ const gx=GRID-4+S.barge.x*3, tx=isoX(gx,GRID+1), ty=isoY(gx,GRID+1)+TH/2;
-    if(vis(tx,ty)) isoShadow(tx,ty+2,28,15,6,0.20); }
+    if(vis(tx,ty)) isoShadow(tx,ty+2,28,15,6,0.18); }
   if(hover.gx>=0 && !S.selBuilding && S.selBuild){
     const ok=tileFree(hover.gx,hover.gy)&&S.cash>=BTYPES[S.selBuild].cost;
     ctx.strokeStyle=ok?'#8df08d':'#ff6a5a'; ctx.lineWidth=2; isoOutline(hover.gx,hover.gy);
@@ -3325,6 +3887,14 @@ function draw(time){
       if(wb.spr==='chaiShop' && Math.sin(time*3)>0){
         ctx.fillStyle='rgba(255,215,110,.18)'; ctx.beginPath();
         ctx.arc(tx+14, ty-22, 11, 0, 7); ctx.fill(); }
+      // ---- PASS 10b: warm golden finial halos on mosque & clock tower ----
+      if(wb.spr==='mosque'||wb.spr==='clockTower'){
+        const hx=tx+(wb.spr==='mosque'?25:0), hy=ty-(wb.spr==='mosque'?112:78);
+        const ha=0.14+Math.sin(time*2.4+wb.gx)*0.03;
+        ctx.fillStyle='rgba(255,215,110,'+ha+')';
+        ctx.beginPath(); ctx.ellipse(hx, hy, 10, 10, 0, 0, 7); ctx.fill();
+        ctx.fillStyle='rgba(255,235,170,'+(ha*0.7)+')';
+        ctx.beginPath(); ctx.ellipse(hx, hy, 5, 5, 0, 0, 7); ctx.fill(); }
     } else if(e.k==='wp'){
       const wp=e.o, tx=isoX(wp.gx,wp.gy), ty=isoY(wp.gx,wp.gy)+TH/2;
       if(wp.t==='palm'){ const f=((Math.floor(time*1.5+wp.gx)%2)+2)%2; ctx.drawImage(SPR.palm[f], Math.round(tx-36), Math.round(ty-101)); }
@@ -3332,13 +3902,27 @@ function draw(time){
       else if(wp.t==='scrub') ctx.drawImage(SPR.scrub, Math.round(tx-12), Math.round(ty-13));
       else if(wp.t==='rock') ctx.drawImage(SPR.rock, Math.round(tx-13), Math.round(ty-14));
       else if(wp.t==='hut') ctx.drawImage(SPR.hut, Math.round(tx-SPR.hut.ax), Math.round(ty-SPR.hut.ay));
-      else if(wp.t==='streetlight') ctx.drawImage(SPR.streetlight, Math.round(tx-9), Math.round(ty-60));
+      else if(wp.t==='streetlight'){
+        ctx.drawImage(SPR.streetlight, Math.round(tx-9), Math.round(ty-60));
+        // ---- PASS 10b: warm golden lantern halo (soft layered pixel glow) ----
+        const la=0.16+Math.sin(time*2.6+wp.gx*1.7)*0.03;
+        ctx.fillStyle='rgba(255,215,110,'+la+')';
+        ctx.beginPath(); ctx.ellipse(tx, ty-50, 12, 12, 0, 0, 7); ctx.fill();
+        ctx.fillStyle='rgba(255,235,170,'+(la*0.7)+')';
+        ctx.beginPath(); ctx.ellipse(tx, ty-50, 6, 6, 0, 0, 7); ctx.fill(); }
       else if(wp.t==='signpost') ctx.drawImage(SPR.signpost, Math.round(tx-13), Math.round(ty-36));
       else if(wp.t==='pier') ctx.drawImage(SPR.pier, Math.round(tx-SPR.pier.ax), Math.round(ty-SPR.pier.ay));
       else if(wp.t==='reed') ctx.drawImage(SPR.reed, Math.round(tx-13), Math.round(ty-18));
       else if(wp.t==='bparaNW') ctx.drawImage(SPR.bpara, Math.round(isoX(19,wp.gy)-32), Math.round(isoY(19,wp.gy)-16)); // NW outer edge: top-corner anchor
       else if(wp.t==='bparaSE') ctx.drawImage(SPR.bpara, Math.round(isoX(20,wp.gy)-32), Math.round(isoY(20,wp.gy)));   // SE outer edge: left-corner anchor
-      else if(wp.t==='blamp') ctx.drawImage(SPR.blamp, Math.round(tx-9), Math.round(ty-54));
+      else if(wp.t==='blamp'){
+        ctx.drawImage(SPR.blamp, Math.round(tx-9), Math.round(ty-54));
+        // ---- PASS 10b: glowing bridge-lamp golden halo ----
+        const la=0.16+Math.sin(time*2.2+wp.gy)*0.03;
+        ctx.fillStyle='rgba(255,215,110,'+la+')';
+        ctx.beginPath(); ctx.ellipse(tx, ty-44, 11, 11, 0, 0, 7); ctx.fill();
+        ctx.fillStyle='rgba(255,235,170,'+(la*0.7)+')';
+        ctx.beginPath(); ctx.ellipse(tx, ty-44, 5, 5, 0, 0, 7); ctx.fill(); }
       else if(wp.t==='boat'){ const f=Math.floor(time*2)%2;
         ctx.drawImage(SPR.boat[f], Math.round(tx-SPR.boat[f].ax), Math.round(ty-SPR.boat[f].ay+Math.sin(time*1.7+wp.gx)*2)); }
     } else if(e.k==='df'){
@@ -3598,10 +4182,6 @@ function refreshBadges(){
   else sp.style.display='none';
   // meds alert pulse in tier 3
   $('btnMeds').classList.toggle('alert', S.grip<40);
-  // Sarah's love-letter badge
-  const bw=$('bdgWife');
-  if(S.wifeBadge>0){ bw.style.display=''; bw.textContent=S.wifeBadge>9?'9+':S.wifeBadge; }
-  else bw.style.display='none';
 }
 function refreshHUD(){
   $('cashV').textContent='$'+S.cash.toLocaleString();
@@ -3644,7 +4224,7 @@ document.querySelectorAll('.spd[data-spd]').forEach(b=>{
 $('sndBtn').addEventListener('click',()=>{ S.muted=!S.muted; $('sndBtn').textContent=S.muted?'🔇':'🔊'; });
 $('btnMeds').addEventListener('click',()=>takeMeds());
 $('btnNasa').addEventListener('click',()=>openModal('nasa'));
-$('btnWife').addEventListener('click',()=>openModal('wife'));
+
 $('guideBtn').addEventListener('click',()=>openModal('guide'));
 $('qMin').addEventListener('click',()=>{ const qb=$('questBox');
   qb.classList.toggle('min'); $('qMin').textContent=qb.classList.contains('min')?'+':'−'; });
@@ -3728,18 +4308,18 @@ function closeInspector(){ $('inspector').classList.remove('open'); }
 
 /* ---------- modals ---------- */
 function openModal(id){
-  ['china','iraq','craft','guide','nasa','wife'].forEach(m=>$('modal-'+m).classList.remove('open'));
+  ['china','iraq','craft','guide','nasa'].forEach(m=>$('modal-'+m).classList.remove('open'));
   S.activeModal=id;
   if(id==='china'){ if(S.wechat) S.wechat.unread=0; renderChina(); }
   if(id==='iraq') renderIraq();
   if(id==='craft') renderCraft();
   if(id==='guide') renderGuide();
   if(id==='nasa') renderNasa();
-  if(id==='wife') renderWife();
+
   if(id) $('modal-'+id).classList.add('open');
 }
 function closeModal(){ S.activeModal=null;
-  ['china','iraq','craft','guide','nasa','wife'].forEach(m=>$('modal-'+m).classList.remove('open')); }
+  ['china','iraq','craft','guide','nasa'].forEach(m=>$('modal-'+m).classList.remove('open')); }
 document.querySelectorAll('.modal').forEach(m=>{
   m.addEventListener('pointerdown',e=>{ if(e.target===m) closeModal(); });
 });
@@ -3759,7 +4339,7 @@ function renderChina(){
     const unread=S.wechat.chats[s.id] && S.wechat.chats[s.id].some(m=>!m.me);
     const flash=S.wechat.flashSup===s.id;
     html+=`<div class="supcard ${sel?'sel':''}" data-s="${s.id}">
-      <canvas width="64" height="64" data-p="${i}"></canvas>
+      <canvas width="96" height="96" data-p="${i}"></canvas>
       <div class="sn">${s.name}${unread?'<span class="wc-unread"></span>':''}</div>
       <div class="wc-online"><span class="wc-dot"></span>Online</div>
       <div class="sf">${s.fac}</div>
@@ -3865,7 +4445,7 @@ function renderIraq(){
       const d=b.def;
       const stock = d.type==='raw' ? S.raw[d.want] : S.products[d.want];
       html+=`<div class="buyer" data-b="${i}">
-        <canvas width="64" height="64" data-bp="${i}"></canvas>
+        <canvas width="96" height="96" data-bp="${i}"></canvas>
         <div class="binfo"><span class="bname">${d.name}</span><span class="citybadge">${d.city}</span>
         <div>Wants: <b style="color:#ffd76e">${d.type==='raw'?b.qty+'kg '+d.want:b.qty+'× '+d.want}</b> · Your stock: <b style="color:${stock>=b.qty?'#8df08d':'#ff8a7a'}">${stock}</b></div>
         <div>Opening offer: <b style="color:#8df08d">$${b.offer}</b> <span style="color:#bfa87e">(${(b.offer*S.iqdRate).toLocaleString()} IQD)</span></div>
@@ -3883,7 +4463,7 @@ function renderIraq(){
   const stock = d.type==='raw' ? S.raw[d.want] : S.products[d.want];
   html+=`<div class="hag">
     <div style="display:flex;gap:10px;align-items:center">
-      <canvas width="64" height="64" id="bpCv" style="width:64px;height:64px;image-rendering:pixelated;border:2px solid #160d07;box-shadow:inset 1px 1px 0 rgba(255,232,175,0.12)"></canvas>
+      <canvas width="96" height="96" id="bpCv" style="width:96px;height:96px;image-rendering:pixelated"></canvas>
       <div style="flex:1">
         <b style="color:#ffd76e;font-size:14px">${d.name}</b> <span class="citybadge">${d.city}</span>
         <div style="font-size:11px;margin-top:3px">Wants <b>${d.type==='raw'?b.qty+'kg '+d.want:b.qty+'× '+d.want}</b> · Your stock: <b style="color:${stock>=b.qty?'#8df08d':'#ff8a7a'}">${stock}</b></div>
@@ -3908,41 +4488,6 @@ function renderIraq(){
     if(t==='back'){ S.iHag.buyer=null; renderIraq(); }
     else iTactic(t);
   }));
-}
-
-/* ---------- PASS 7: WIFE (SARAH) MODAL ---------- */
-function renderWife(){
-  const box=$('wifeBox');
-  const hearts='♥'.repeat(Math.floor(S.wifeLove))+(S.wifeLove%1>=0.5?'⯪':'')+'♡'.repeat(Math.max(0,5-Math.ceil(S.wifeLove)));
-  const callReady=S.day-S.wifeCallDay>=2;
-  const askReady=S.day-S.wifeAskDay>=4 && S.wifeLove>=2;
-  let logHtml='';
-  if(!S.wifeLog.length) logHtml='<div style="color:#bfa87e;font-style:italic;font-size:11px">No messages yet — Sarah texts every couple of days!</div>';
-  else for(const m of S.wifeLog) logHtml+=`<div style="padding:2px 0;border-bottom:1px dashed #5a3a2a;font-size:11px;color:#f0d8c8">💌 ${m}</div>`;
-  box.innerHTML=`<div class="mhead"><h2>💕 Video-Call Your Wife — Sarah (Pasadena, CA)</h2><button class="mx" onclick="closeModal()">✖</button></div>
-  <div class="wiferow">
-    <canvas width="64" height="64" id="wifeCv"></canvas>
-    <div style="flex:1">
-      <b style="color:#ffd8e8;font-size:14px">Sarah</b> <span class="citybadge" style="background:#8a2b52">🇺🇸 Pasadena · Barista → Future Empress Wife</span>
-      <div style="font-size:11px;color:#f0d8c8;margin-top:4px">Love: <span style="color:#ff8ac8;font-size:14px">${hearts}</span> <span style="font-size:10px;color:#c8a0a8">(${S.wifeLove.toFixed(1)}/5)</span></div>
-      <div style="font-size:11px;color:#d8b8a8;margin-top:2px">Total wired from Pasadena: <b style="color:#ffd76e">$${S.wifeTotalSent.toLocaleString()}</b></div>
-      <div style="font-size:11px;color:#e8d0c0;font-style:italic;margin-top:2px">${wifeQuote()}</div>
-    </div>
-  </div>
-  <button class="wbtn" data-w="call" ${callReady?'':'disabled'}>📞 FaceTime & Show Her the Print Farm — <b>Free</b> · +1♥ Love, +18% Grip, next wire 1 day sooner ${callReady?'':'(she is at Pilates — once per 2 days)'}</button>
-  <button class="wbtn" data-w="gift">🎁 Mail Her a 3D-Printed Gift — <b>2 Phone Stands or $80</b> · +1.5♥ Love, +0.5★ NASA Favor (her dad Dr. Samir!) ${S.products['Phone Stands & Cases']>=2?'(2 stands in stock!)':(S.cash>=80?'(or pay $80)':'(need stock or $80)')}</button>
-  <button class="wbtn" data-w="ask" ${askReady?'':'disabled'}>💸 Ask for an Emergency Wire — <b>$260–$380</b> instantly · -0.5♥ Love ${S.wifeLove<2?'(needs 2♥+ Love)':(S.day-S.wifeAskDay<4?'(already wired recently — wait '+(4-(S.day-S.wifeAskDay))+'d)':'')}</button>
-  <div style="font-size:11px;color:#ffd8e8;font-weight:bold;margin:6px 0 2px">📨 Sarah's Last Messages</div>
-  <div style="max-height:96px;overflow-y:auto;background:#33201a;border:2px solid #160d07;padding:5px 8px">${logHtml}</div>
-  <div style="font-size:10px;color:#c8a088;margin-top:5px">💡 Sarah wires cash automatically every 2–3 days — more Love = bigger & more frequent wires. Keep calling to keep her (and reality!) close.</div>`;
-  paintPortrait($('wifeCv'), SARAH, S.wifeLove>=3?0:(S.wifeLove>=1.5?1:2));
-  box.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>wifeAction(b.dataset.w)));
-}
-function wifeQuote(){
-  if(S.wifeLove>=4) return `"I told my coworkers at the coffee shop that my husband runs a 3D-PRINTING EMPIRE in Baghdad. They think I'm joking. 💕"`;
-  if(S.grip<40) return `"Baby, are you taking your meds?? Dad says Lockheed showed up on your satellite feed AGAIN. Please be safe!!"`;
-  if(S.day-S.wifeCallDay<2) return `"Just got your FaceTime — your print farm looks amazing! Talk tomorrow, money man. 😘"`;
-  return `"Thinking of you across 6,800 miles, babe. Sell some phone stands and come visit the dog! 🐶💕"`;
 }
 
 /* ---------- Craft modal ---------- */
@@ -3970,7 +4515,7 @@ function renderGuide(){
   <div class="ggrid">
     <div class="gcard"><b>💬 WeChat — China Suppliers</b>Haggle with Wei Lin, Mei Chen & Director Zhao in real-time WeChat chat. Bambu Lab Print Farms accept RFID spools — pitch the X1C + AMS quality for better quotes, then pick Sea (Umm Qasr) or Air freight.</div>
     <div class="gcard"><b>🖨️ Bambu Lab Print Farms & Deals</b>CoreXY enclosed printers with 4-spool AMS turn raw PLA / PETG / CF-ABS into Phone Stands, Car Trim & Oilfield Parts — or resell raw spools to the 7 Iraqi buyers (🇮🇶 Deals). Chai & dates boost offers!</div>
-    <div class="gcard"><b>💕 Sarah (Pasadena Wife) & 💊 Meds</b>Your wife Sarah video-calls from Pasadena and wires emergency cash — keep her Love high! Running the empire is stressful: watch your 🧠 Grip meter and take 💊 Meds or reality unravels!</div>
+    <div class="gcard"><b>💊 Stay Grounded (Meds & Grip)</b>Running the empire is stressful: watch your 🧠 Reality Grip meter as days blur by. Take 💊 Meds before it hits zero — or reality itself starts unravelling around your print farm!</div>
     <div class="gcard"><b>🚀 Lockheed Martin & NASA</b>Big power-hungry factories attract Lockheed Martin thermal airstrikes! Click 🚀 NASA to visit your father-in-law Dr. Samir — tea & baklava make his satellites "accidentally" look away.</div>
   </div>
   <button class="gstart" id="gStart">🚀 Start My Baghdad Empire!</button>`;
@@ -3985,14 +4530,14 @@ function renderNasa(){
   const teaReady = S.day-S.teaDay>=2;
   box.innerHTML=`<div class="mhead"><h2>🚀 Visit Dr. Samir — NASA JPL (Your Father-in-Law)</h2><button class="mx" onclick="closeModal()">✖</button></div>
   <div class="nasarow">
-    <canvas width="64" height="64" id="nasaCv"></canvas>
+    <canvas width="96" height="96" id="nasaCv" style="width:96px;height:96px;image-rendering:pixelated"></canvas>
     <div style="flex:1">
       <b style="color:#ffd76e;font-size:14px">Dr. Samir</b> <span class="citybadge">NASA · Jet Propulsion Lab · Telemetry</span>
       <div style="font-size:11px;color:#d8c49a;margin-top:4px">Family Favor: <span class="stars" style="font-size:14px">${fav}</span></div>
       <div style="font-size:11px;color:#bfa87e;margin-top:2px">Lockheed Threat: <b style="color:${S.threat>=70?'#ff6a5a':S.threat>=35?'#ffd76e':'#8df08d'}">${Math.round(S.threat)}%</b>
         ${S.cloakDays>0?` · 🛡️ NASA Cloak: <b style="color:#7ab8d8">${S.cloakDays} day(s)</b>`:''}</div>
       <div class="threatbar"><div style="width:${S.cloakDays>0?0:Math.round(S.threat)}%"></div></div>
-      <div style="font-size:11px;color:#e8d5ae;font-style:italic">"${nasaQuote()}"</div>
+      <div style="font-size:11px;color:#e8d5ae;font-style:italic">${nasaQuote()}</div>
     </div>
   </div>
   <button class="nbtn" data-n="tea" ${teaReady?'':'disabled'}>☕ Drink Tea & Listen to Apollo Stories — <b>Free</b> · +1★ Favor, -18% Threat, +12% Grip ${teaReady?'':'(once per 2 days)'}</button>
@@ -4024,9 +4569,9 @@ window.__TYCOON__.closeGuide = ()=>closeModal();
 window.__TYCOON__.setGrip = v => { S.grip=Math.max(0,Math.min(100,v)); refreshBadges(); };
 window.__TYCOON__.takeMeds = ()=>takeMeds();
 window.__TYCOON__.triggerAirstrike = ()=>startAirstrike('test');
-window.__TYCOON__.triggerWifeWire = ()=>wifeSendMoney();
+
 window.__TYCOON__.triggerWeChatPing = ()=>wechatPing();
-window.__TYCOON__.wifeAction = k => wifeAction(k);
+
 window.__TYCOON__.setThreat = v => { S.threat=Math.max(0,Math.min(100,v)); refreshBadges(); };
 window.__TYCOON__.selectBuild = t => { S.selBuild=t; $('buildmenu').classList.add('open'); renderBuildMenu(); };
 window.__TYCOON__.placeBuilding = (t,gx,gy) => placeBuilding(t,gx,gy);
