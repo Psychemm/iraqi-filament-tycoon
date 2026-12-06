@@ -11,7 +11,18 @@
   #app { position:relative; width:100%; height:100%; overflow:hidden;
          background:#ddb672; font-family:'Courier New',Consolas,'Lucida Console',monospace;
          user-select:none; color:#ffe9b8; }
-  #cv { position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; image-rendering:pixelated; }
+  #cv { position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; image-rendering:pixelated;
+        box-shadow: inset 0 0 36px rgba(18,10,4,0.26); }
+  /* ---------- PASS 11b: CARVED BRASS-RIVET UI POLISH — crisp 4px burnished-brass
+     corner rivets + inner gold frame on every carved-timber panel ---------- */
+  .brassriv { position:relative; }
+  .brassriv::before { content:''; position:absolute; inset:0; pointer-events:none; z-index:2;
+    background-image:
+      radial-gradient(circle at 5px 5px, #ffe9a8 0 1px, #d4aa4f 1.5px 2.5px, #6e4d29 3px, rgba(0,0,0,0) 3.5px),
+      radial-gradient(circle at calc(100% - 5px) 5px, #ffe9a8 0 1px, #d4aa4f 1.5px 2.5px, #6e4d29 3px, rgba(0,0,0,0) 3.5px),
+      radial-gradient(circle at 5px calc(100% - 5px), #ffe9a8 0 1px, #d4aa4f 1.5px 2.5px, #6e4d29 3px, rgba(0,0,0,0) 3.5px),
+      radial-gradient(circle at calc(100% - 5px) calc(100% - 5px), #ffe9a8 0 1px, #d4aa4f 1.5px 2.5px, #6e4d29 3px, rgba(0,0,0,0) 3.5px);
+    box-shadow: inset 0 0 0 1px rgba(212,170,79,0.30); }
   /* ---------- SHARED 16-BIT PIXEL FRAME ---------- */
   .pxframe { background:#2c1d12; border:2px solid #160d07;
     box-shadow: inset 2px 2px 0 rgba(255,232,175,0.22), inset -2px -2px 0 rgba(15,8,4,0.65), 0 3px 0 #160d07; }
@@ -112,6 +123,7 @@
   #buildmenu { position:absolute; left:8px; top:44px; width:252px; background:#2c1d12;
     border:2px solid #160d07; box-shadow: inset 2px 2px 0 rgba(255,232,175,0.2), inset -2px -2px 0 rgba(15,8,4,0.6), 0 3px 0 #160d07;
     padding:8px; color:#ffe9b8; z-index:25; display:none; }
+  #buildmenu.brassriv::before { z-index:0; }
   #buildmenu.open { display:block; }
   .bcard { display:flex; gap:8px; align-items:center; padding:5px; border:2px solid #160d07;
     box-shadow: inset 1px 1px 0 rgba(255,232,175,0.12);
@@ -127,6 +139,7 @@
   #inspector { position:absolute; left:8px; top:44px; width:252px; background:#2c1d12;
     border:2px solid #160d07; box-shadow: inset 2px 2px 0 rgba(255,232,175,0.2), inset -2px -2px 0 rgba(15,8,4,0.6), 0 3px 0 #160d07;
     padding:9px; color:#ffe9b8; z-index:25; display:none; }
+  #inspector.brassriv::before { z-index:0; }
   #inspector.open { display:block; }
   #inspector h3 { margin:0 0 4px; font-size:14px; color:#ffd76e; text-shadow:1px 1px 0 #160d07; }
   #inspector .idesc { font-size:11px; color:#cbb489; margin-bottom:6px; }
@@ -149,6 +162,7 @@
   .mbox { width:min(680px, 96%); max-height:min(600px, calc(100% - 116px)); overflow-y:auto; background:#2c1d12;
     border:2px solid #160d07; padding:0 0 12px;
     box-shadow: inset 2px 2px 0 rgba(255,232,175,0.2), inset -2px -2px 0 rgba(15,8,4,0.6), 0 4px 0 #160d07; }
+  .mbox.brassriv::before { position:sticky; top:0; left:0; float:left; width:0; height:0; }
   .mhead { display:flex; align-items:center; margin-bottom:8px; padding:8px 12px;
     background:#1b655c; border-bottom:3px solid #d4aa4f;
     box-shadow: inset 0 2px 0 #2fb8a8, inset 0 -2px 0 rgba(8,40,36,0.6); }
@@ -227,6 +241,7 @@
   #questBox { position:absolute; top:46px; right:8px; width:245px; background:#2c1d12;
     border:2px solid #160d07; box-shadow: inset 2px 2px 0 rgba(255,232,175,0.2), inset -2px -2px 0 rgba(15,8,4,0.6), 0 3px 0 #160d07;
     padding:7px 9px; color:#ffe9b8; z-index:24; font-size:11px; }
+  #questBox.brassriv::before { z-index:0; }
   #questBox .qh { display:flex; align-items:center; font-weight:bold; color:#ffd76e; font-size:12px;
     text-shadow:1px 1px 0 #160d07; }
   #questBox .qh span { flex:1; }
@@ -361,7 +376,7 @@
     <button class="spd" id="sndBtn" title="Sound (muted by default)">🔇</button>
     <button class="spd" id="guideBtn" title="How to play">❓ Guide</button>
   </div>
-  <div id="questBox">
+  <div id="questBox" class="brassriv">
     <div class="qh"><span>🎯 Tycoon Objectives</span><button id="qMin">−</button></div>
     <div class="qrow" id="q0">☐ Order a filament shipment from China</div>
     <div class="qrow" id="q1">☐ Take a dose of Meds</div>
@@ -387,13 +402,13 @@
     <span class="pill" id="shipPill" style="display:none;font-size:11px">🚢 <b id="shipV"></b></span>
     <span style="color:#8a7050;font-size:10px" id="spotV"></span>
   </div>
-  <div id="buildmenu"></div>
-  <div id="inspector"></div>
-  <div class="modal" id="modal-china"><div class="mbox" id="chinaBox"></div></div>
-  <div class="modal" id="modal-iraq"><div class="mbox" id="iraqBox"></div></div>
-  <div class="modal" id="modal-craft"><div class="mbox" id="craftBox"></div></div>
-  <div class="modal" id="modal-guide"><div class="mbox" id="guideBox"></div></div>
-  <div class="modal" id="modal-nasa"><div class="mbox" id="nasaBox"></div></div>
+  <div id="buildmenu" class="brassriv"></div>
+  <div id="inspector" class="brassriv"></div>
+  <div class="modal" id="modal-china"><div class="mbox brassriv" id="chinaBox"></div></div>
+  <div class="modal" id="modal-iraq"><div class="mbox brassriv" id="iraqBox"></div></div>
+  <div class="modal" id="modal-craft"><div class="mbox brassriv" id="craftBox"></div></div>
+  <div class="modal" id="modal-guide"><div class="mbox brassriv" id="guideBox"></div></div>
+  <div class="modal" id="modal-nasa"><div class="mbox brassriv" id="nasaBox"></div></div>
 
   <div id="toasts"></div>
   <div id="hint">drag: pan · wheel: zoom · WASD/arrows</div>
@@ -548,7 +563,13 @@ function bakeGround(){
   { let sd=3131;
     for(let i=0;i<14;i++){ sd=(sd*9301+49297)%233280; const x=9+(sd%46), y=5+(sd%21);
       P(cg,x,y,2,1,i%2?'#635848':'#4a4238'); } }
-  for(let i=0;i<4;i++){ P(cg,10+i*12,9+i*2,6,14,'#efe4c8'); P(cg,10+i*12,9+i*2,6,2,'#fbf4de'); }
+  // PASS 11b: proper zebra — 5 bright bars PARALLEL to the road axis (gx direction),
+  // evenly spaced across the tile; no vertical smear, no chevron shapes.
+  for(let i=0;i<5;i++){
+    const bx2=12+i*9, by2=8+i*4.5; // stepped along the gx-axis seam direction
+    isoPoly(cg,[[bx2,by2],[bx2+5,by2+2.5],[bx2+5,by2+10.5],[bx2,by2+8]],'#efe4c8');
+    isoPoly(cg,[[bx2,by2],[bx2+5,by2+2.5],[bx2+5,by2+4],[bx2,by2+1.5]],'#fbf4de');
+  }
   SPR.crosswalk=cw;
   // warm dusty plaza courtyard tile
   const pl=mkC(TW,TH), pg2=pl.getContext('2d');
@@ -616,8 +637,12 @@ function bakeGround(){
     for(let i=0;i<4;i++){ const x=8+(i*15)%40, y=8+(i*5)%14;
       P(wg,x,y,10,1,'rgba(0,0,0,0.10)'); P(wg,x+2,y+2,7,1,'rgba(255,255,255,0.08)'); }
     return w; };
-  SPR.waterDeep=[mkWater('#256a92','#215e84'), mkWater('#276e96','#236288'), mkWater('#236488','#1f5c80')];
-  SPR.waterBank=[mkWater('#3f9cc0','#3890b4'), mkWater('#42a2c4','#3b98ba'), mkWater('#3d98bc','#3690b2')];
+  // PASS 11a: royal Mesopotamian lapis-teal mid-channel + sunlit turquoise shallows
+  SPR.waterDeep=[mkWater('#236b8e','#1f6284'), mkWater('#216888','#1d5a7c'), mkWater('#1f6486','#1b5676')];
+  SPR.waterBank=[mkWater('#3ea4ba','#389cb2'), mkWater('#41a8be','#3ba0b6'), mkWater('#3aa0b6','#3498ae')];
+  // ---- PASS 11b: road centerlines & curb shadows are now drawn as crisp vector
+  // strokes directly in drawWorld() — the old SPR.roadDashX/Y, roadCurb & roadStop
+  // overlays are REMOVED forever (they caused the white "ladder rung" bug!). ----
   // sparkle glint overlay frames (transparent, blitted over water tiles)
   SPR.waterGlint=[];
   for(let f=0;f<4;f++){
@@ -812,16 +837,29 @@ function bakeHQ(lv){
   const cx=64, cy=126, a=30, b=30, h=38;
   // stone plinth (slightly wider prism)
   isoPrism(g,cx,cy+4,a+4,b+4,5,'#c9b28a','#b89e74','#8a744e',PAL.out);
-  // main sandstone body
+  // main sandstone body — PASS 11a: richer two-tone carved limestone courses
   isoPrism(g,cx,cy,a,b,h,PAL.sand,'#e0bd7e','#b08a4e',PAL.out);
   isoCoursesL(g,cx,cy,a,h,7,'#cfa968'); isoCoursesR(g,cx,cy,b,h,7,'#9a7840');
   isoDitherL(g,cx,cy,a,h,26,'#e8cc92'); isoDitherR(g,cx,cy,b,h,16,'#c8a468');
-  // recessed parapet on the roof diamond
+  for(let u=0.05;u<1;u+=0.14){ isoQuadL(g,cx,cy,a,u,u+0.05,20,26,'#d6b274'); // carved limestone band (upper wall)
+    isoQuadL(g,cx,cy,a,u+0.05,u+0.09,20,26,'#e6c88c'); }
+  // PASS 11a: ornate turquoise-and-gold Abbasid pointed-arch blind colonnade (upper left face)
+  for(let i=0;i<4;i++){ const uc=0.14+i*0.24;
+    isoQuadL(g,cx,cy,a,uc-0.05,uc+0.05,17,20,'#8a6a3e');       // arch recess shadow
+    isoQuadL(g,cx,cy,a,uc-0.035,uc+0.035,17,19,'#1f8a80');     // turquoise arch panel
+    isoQuadL(g,cx,cy,a,uc-0.015,uc+0.015,18.4,19.4,'#ffd98a'); // warm glowing window core
+    isoQuadL(g,cx,cy,a,uc-0.055,uc+0.055,20,20.8,'#c9a24f'); } // gold keystone lintel
+  // recessed parapet on the roof diamond + PASS 11a: crisp stone crenellations
   isoRoofDiamond(g,cx,cy-h,a-3,b-3,h,'#a8854e');
   isoPrism(g,cx,cy-h+1.5,a-3,b-3,4,'#d4ae6c','#c9b28a','#9a8258',null);
   isoRoofDiamond(g,cx,cy-h+5.5,a-6,b-6,h-4,'#b89e74');
-  // recessed turquoise dome + crescent finial centered on roof
+  for(let i=0;i<5;i++){ const t=0.08+i*0.2;
+    isoQuadL(g,cx,cy-h+1.5,a-3,t,t+0.09,4,7,'#c9b28a');        // front-left merlons
+    isoQuadR(g,cx,cy-h+1.5,b-3,t,t+0.09,4,7,'#9a8258'); }      // front-right merlons
+  // PASS 11a: gleaming ribbed turquoise tiled dome + golden crescent spire
   isoDome(g,cx,cy-h+4,22,16,PAL.teal,PAL.tealL,PAL.tealD);
+  for(let i=-2;i<=2;i++) isoQuadL(g,cx,cy-h+4,22,0.5+i*0.14-0.02,0.5+i*0.14+0.02,2,13,'rgba(20,90,84,0.35)'); // tile ribs
+  P(g,cx-1,cy-h-16,2,5,PAL.gold); P(g,cx-3,cy-h-19,6,3,'#ffd98a'); P(g,cx-2,cy-h-18,4,2,PAL.gold); // crescent spire
   // arched Iraqi doorway on the LEFT-front face
   isoArchL(g,cx,cy,a,0.5,16,26,PAL.woodD,PAL.wood);
   isoQuadL(g,cx,cy,a,0.47,0.53,10,12,PAL.gold); // door handle
@@ -872,6 +910,15 @@ function bakeWarehouse(lv){
     isoQuadL(g,cx,cy,a,u0+0.035,u0+0.065,z0+2,z0+3.5,'#2b1e16');
   }
   isoQuadL(g,cx,cy,a,0.1,0.72,22,23.5,'#c9a24f'); // bay light strip
+  // ---- PASS 11a: deeper recessed bay shadow lip + amber/black safety bollards ----
+  isoQuadL(g,cx,cy,a,0.1,0.72,21.4,22,'#1a120c');
+  for(const bu of [0.06,0.76]){ isoQuadL(g,cx,cy,a,bu,bu+0.035,0,4,'#e8a820');
+    isoQuadL(g,cx,cy,a,bu,bu+0.035,1.6,2.4,'#1a1a22'); P(g,cx-a+(bu*2)*a*0.5,cy-(bu*2)*a*0.25-4,3,2,'#ffd040'); }
+  // ---- PASS 11a: miniature rooftop turbine vent pods ----
+  for(const tv of [[cx-16,cy-h-2],[cx-2,cy-h+4]]){
+    isoPrism(g,tv[0],tv[1],3,3,4,'#8a929c','#b8c0c8','#5a626c',null);
+    isoPrism(g,tv[0],tv[1]-4,4,3,3,'#c8d0d8','#e4eaf0','#8a929c',PAL.out);
+    P(g,tv[0]-3,tv[1]-8,7,2,'#5a626c'); }
   // teal signage band on the upper left fascia
   isoQuadL(g,cx,cy,a,0.08,0.9,24,30,PAL.tealD);
   isoQuadL(g,cx,cy,a,0.08,0.9,29,30,'#2fb8a8');
@@ -899,19 +946,35 @@ function bakeWarehouse(lv){
 function bakePrintFarm(lv){
   const [c,g]=bCanvas(128,116);
   const cx=56, cy=100, a=30, b=28, h=30;
-  isoPrism(g,cx,cy,a,b,h,'#d8c8a8','#d8c8a8','#a89878',PAL.out);
-  isoDitherL(g,cx,cy,a,h,22,'#ecdfc2'); isoDitherR(g,cx,cy,b,h,14,'#b8a888');
-  isoCoursesL(g,cx,cy,a,h,8,'#c8b898');
-  // flat roof + 2 crisp angled isometric blue solar panels across the roof diamond
-  isoRoofDiamond(g,cx,cy-h,a-2,b-2,h,'#7a6a52');
-  for(let i=0;i<2;i++){
-    const sx=cx-14+i*14, sy=cy-h-12-i*2;
-    isoPrism(g,sx+8,sy+4,9,7,3,'#3a6ea8','#2a4a7a','#1a3458',PAL.out);
-    P(g,sx+2,sy-2,6,1,'#7ab8f0');
-  }
+  // ---- PASS 11a: rich dark charcoal anodized-aluminum hero shell ----
+  isoPrism(g,cx,cy,a,b,h,'#3b424c','#3b424c','#282d35',PAL.out);
+  isoDitherL(g,cx,cy,a,h,20,'#454d58'); isoDitherR(g,cx,cy,b,h,12,'#22262d');
+  for(let u=0.06;u<1;u+=0.12) isoQuadL(g,cx,cy,a,u,u+0.008,1,h-2,'#2c313a'); // panel seams
+  // flat roof + PASS 11a: bright-white 4-spool AMS bank with colorful filament rolls
+  isoRoofDiamond(g,cx,cy-h,a-2,b-2,h,'#22262d');
+  isoRoofDiamond(g,cx,cy-h+2,a-4,b-4,h-2,'#2b3038');
+  { const bx=cx-2, by=cy-h+2; // rooftop AMS unit (crisp white box, smoked glass front)
+    isoPrism(g,bx,by,10,7,8,'#e4e8ec','#f4f7fa','#b8c0c8',PAL.out);
+    isoQuadL(g,bx,by,10,0.08,0.92,1.5,6.5,'#2b2f36');            // smoked glass band
+    const RS=['#e8483c','#39d3f0','#f0a030','#8df04a'];
+    for(let s2=0;s2<4;s2++){ const su=0.14+s2*0.19;
+      isoQuadL(g,bx,by,10,su,su+0.12,2.2,5.6,RS[s2]);
+      isoQuadL(g,bx,by,10,su+0.04,su+0.08,3.2,4.6,'#2b2f36'); }
+    isoQuadL(g,bx,by,10,0.08,0.92,1.5,6.5,'rgba(61,90,106,0.28)'); // glass film
+    isoQuadL(g,bx,by,10,0.08,0.92,6.5,7.4,'#f8fafc'); }           // lid highlight
+  // brushed-steel exhaust fan discs on the right wall
+  isoQuadR(g,cx,cy,b,0.12,0.3,18,26,'#525a66');
+  isoQuadR(g,cx,cy,b,0.15,0.27,19.5,24.5,'#8a929c');
+  isoQuadR(g,cx,cy,b,0.19,0.23,21,23,'#3a4048');
+  isoQuadR(g,cx,cy,b,0.62,0.8,18,26,'#525a66');
+  isoQuadR(g,cx,cy,b,0.65,0.77,19.5,24.5,'#8a929c');
+  isoQuadR(g,cx,cy,b,0.69,0.73,21,23,'#3a4048');
   // ---- PASS 8: BAMBU LAB storefront — 3 enclosed CoreXY printers behind smoked glass ----
+  // PASS 11a: crisp recessed smoked-glass bay windows with mint-cyan LED build plates
   isoQuadL(g,cx,cy,a,0.08,0.78,4,22,PAL.out);
-  isoQuadL(g,cx,cy,a,0.1,0.76,5,21,'#232a33'); // dark interior cavity
+  isoQuadL(g,cx,cy,a,0.1,0.76,5,21,'#181c22'); // deep dark interior cavity
+  isoQuadL(g,cx,cy,a,0.08,0.78,4,4.8,'#2ef08a'); // lime LED cove strip under the header
+  isoQuadL(g,cx,cy,a,0.08,0.78,21.2,22,'#2ef08a');
   const AMS_SPOOLS=['#39d3f0','#f0a030','#c050e0','#ffd76e'];
   for(let i=0;i<3;i++){ const u0=0.13+i*0.215;
     // matte graphite CoreXY frame (P1S / X1-Carbon)
@@ -922,10 +985,11 @@ function bakePrintFarm(lv){
     // bright internal LED strip glow
     isoQuadL(g,cx,cy,a,u0+0.02,u0+0.14,6,6.8,'#eafff0');
     isoQuadL(g,cx,cy,a,u0+0.02,u0+0.14,6.8,7.6,'rgba(140,255,180,0.5)');
-    // textured PEI build plate + glowing cyan/lime print in progress
+    // textured PEI build plate + PASS 11a: bright mint-cyan LED plate glow
     isoQuadL(g,cx,cy,a,u0+0.03,u0+0.13,8.2,9,'#8a929c');
-    isoQuadL(g,cx,cy,a,u0+0.055,u0+0.105,9,12.5,i===1?'#8df08d':'#39d3f0');
-    isoQuadL(g,cx,cy,a,u0+0.07,u0+0.09,12.5,13.4,i===1?'#c8ffc8':'#a8ecff');
+    isoQuadL(g,cx,cy,a,u0+0.055,u0+0.105,9,12.5,i===1?'#2ef08a':'#4de6f5');
+    isoQuadL(g,cx,cy,a,u0+0.07,u0+0.09,12.5,13.4,i===1?'#a8ffd0':'#b8f4ff');
+    isoQuadL(g,cx,cy,a,u0+0.02,u0+0.14,7.6,8.2,i===1?'rgba(46,240,138,0.35)':'rgba(77,230,245,0.35)');
     // gantry rail + toolhead
     isoQuadL(g,cx,cy,a,u0+0.02,u0+0.14,14,14.7,'#8a929c');
     isoQuadL(g,cx,cy,a,u0+0.075,u0+0.095,13.4,14.4,'#e4e8ec');
@@ -1055,10 +1119,21 @@ function bakePower(lv){
     return setIsoAnchor(c,56,98,28,26);
   }
   const cx=50, cy=100, a=26, b=24, h=26;
-  isoPrism(g,cx,cy,a,b,h,'#8a7a5a','#b8a060','#8a7440',PAL.out);
-  for(let u=0.05;u<1;u+=0.09) isoQuadL(g,cx,cy,a,u,u+0.012,1,h-2,'#a08848');
-  isoDitherL(g,cx,cy,a,h,16,'#d0b878');
-  isoRoofDiamond(g,cx,cy-h,a-2,b-2,h,'#6a5a40');
+  // ---- PASS 11a: richer dark industrial shell + crisp cooling fins ----
+  isoPrism(g,cx,cy,a,b,h,'#6a5f4c','#8a7a5a','#5a5040',PAL.out);
+  for(let u=0.05;u<1;u+=0.09) isoQuadL(g,cx,cy,a,u,u+0.012,1,h-2,'#7a6a48');
+  for(let u=0.08;u<0.95;u+=0.11){ isoQuadL(g,cx,cy,a,u,u+0.03,h-9,h-2,'#3a3a42'); // dark cooling fins
+    isoQuadL(g,cx,cy,a,u+0.03,u+0.038,h-9,h-2,'#55555e'); }
+  isoDitherL(g,cx,cy,a,h,16,'#a89468');
+  isoRoofDiamond(g,cx,cy-h,a-2,b-2,h,'#5a5040');
+  // ---- PASS 11a: cylindrical diesel fuel drum beside the shed (right-front) ----
+  { const dx=cx+a-4, dy=cy-(a-4)*0.5+10;
+    isoPrism(g,dx,dy,5,5,10,'#3a6a4a','#4a7a5a','#2a4a34',PAL.out);
+    isoQuadL(g,dx,dy,5,0.1,0.9,2.5,3.2,'#1a3a26');
+    isoQuadL(g,dx,dy,5,0.1,0.9,6.5,7.2,'#1a3a26');
+    P(g,dx-4,dy-13,9,2,'#5a8a6a'); }
+  // ---- PASS 11a: glowing green status LED on the control panel corner ----
+  P(g,cx-a+2,cy-(a)*0.5+8,3,3,'#2ef08a'); P(g,cx-a+3,cy-(a)*0.5+9,1,1,'#c8ffe0');
   // louvered vent grille on the LEFT face
   isoQuadL(g,cx,cy,a,0.08,0.4,6,18,PAL.out);
   for(let i=0;i<4;i++) isoQuadL(g,cx,cy,a,0.1,0.38,7+i*3,8.5+i*3,'#5a5a62');
@@ -1068,10 +1143,11 @@ function bakePower(lv){
   isoQuadR(g,cx,cy,b,0.3,0.65,10,12,PAL.orange);
   isoQuadR(g,cx,cy,b,0.3,0.5,13,14.5,'#f0c060');
   isoQuadR(g,cx,cy,b,0.55,0.62,7,9,'#8df08d');
-  // tall metal exhaust pipe + smoke puffs
-  isoPrism(g,cx+8,cy-h+4,3,3,18,PAL.metalL,PAL.metalD,'#4a5660',null);
-  P(g,cx+6,cy-h-18,8,4,PAL.metal);
-  P(g,cx+12,cy-h-24,7,6,'#c8c8c8'); P(g,cx+18,cy-h-30,8,6,'#d8d8d8');
+  // ---- PASS 11a: copper exhaust pipe with animated smoke puffs (drawn live in Layer 3) ----
+  isoPrism(g,cx+8,cy-h+4,3,3,18,'#b07038','#c88848','#8a5428',null);
+  isoQuadL(g,cx+8,cy-h+4,3,0.1,0.5,0,18,'#d8a060'); // copper sheen
+  P(g,cx+6,cy-h-18,8,4,'#8a5428');
+  if(lv<3){ P(g,cx+12,cy-h-24,7,6,'rgba(200,200,200,0.55)'); P(g,cx+18,cy-h-30,8,6,'rgba(216,216,216,0.4)'); }
   if(lv>=2){ // rooftop solar cells
     isoPoly(g,[[cx-16,cy-h+2],[cx+2,cy-h-7],[cx+8,cy-h-3],[cx-10,cy-h+6]],'#2a4a7a');
     isoPoly(g,[[cx-16,cy-h+2],[cx+2,cy-h-7],[cx+3,cy-h-5],[cx-15,cy-h+3.5]],'#4a7ab0');
@@ -1236,9 +1312,12 @@ function bakeHouseA(){ // 2-story Shanasheel townhouse (a=28,b=26,h=46)
   const [c,g]=bCanvas(120,128);
   const cx=56, cy=118, a=28, b=26, h=46;
   isoPrism(g,cx,cy+3,a+3,b+3,4,'#c9b28a','#b89e74','#8a744e',PAL.out);
-  isoPrism(g,cx,cy,a,b,h,PAL.sand,'#e0bd7e','#b08a4e',PAL.out);
-  isoCoursesL(g,cx,cy,a,h,8,'#cfa968'); isoCoursesR(g,cx,cy,b,h,8,'#9a7840');
-  isoDitherL(g,cx,cy,a,h,22,'#e8cc92');
+  // PASS 11b: rich golden-ochre plaster with soft Mesopotamian mint-teal trim
+  isoPrism(g,cx,cy,a,b,h,'#e2b054','#eaba60','#b28038',PAL.out);
+  isoCoursesL(g,cx,cy,a,h,8,'#cc9844'); isoCoursesR(g,cx,cy,b,h,8,'#98682c');
+  isoDitherL(g,cx,cy,a,h,22,'#f0c878');
+  isoQuadL(g,cx,cy,a,0,1,44,46,'#2a9d8f'); isoQuadR(g,cx,cy,b,0,1,44,46,'#1f7268'); // mint-teal cornice trim
+  isoQuadL(g,cx,cy,a,0,1,45.4,46,'#4fc4b5'); // sunlit mint highlight
   // protruding dark carved cedarwood shanasheel lattice bay overhanging the LEFT face (2nd floor)
   const bx=cx-a-4, by=cy-(a+4)*0.5;
   isoPrism(g,bx,by,12,10,16,'#5a3a1a','#4a3018','#3a2812',PAL.out);
@@ -1269,9 +1348,12 @@ function bakeHouseB(){ // terracotta courtyard home (a=26,b=26,h=40)
   const [c,g]=bCanvas(116,112);
   const cx=54, cy=102, a=26, b=26, h=40;
   isoPrism(g,cx,cy+3,a+3,b+3,4,'#c9b28a','#b89e74','#8a744e',PAL.out);
-  isoPrism(g,cx,cy,a,b,h,'#c87848','#c87848','#9a5830',PAL.out);
-  isoDitherL(g,cx,cy,a,h,20,'#d88a58');
-  isoCoursesL(g,cx,cy,a,h,9,'#a86038'); isoCoursesR(g,cx,cy,b,h,9,'#8a4a28');
+  // PASS 11b: deep warm terracotta sandstone with cream string course + mint-teal door frame
+  isoPrism(g,cx,cy,a,b,h,'#c96f42','#d07a4a','#9c5228',PAL.out);
+  isoDitherL(g,cx,cy,a,h,20,'#dc9058');
+  isoCoursesL(g,cx,cy,a,h,9,'#a85c34'); isoCoursesR(g,cx,cy,b,h,9,'#884824');
+  isoQuadL(g,cx,cy,a,0,1,20,21.5,'#e8d4ac'); isoQuadR(g,cx,cy,b,0,1,20,21.5,'#c8b088'); // cream string course
+  isoQuadL(g,cx,cy,a,0.42,0.58,0,19,'#1f7268'); // mint-teal door surround
   // turquoise shutters on both faces
   isoArchWinL(g,cx,cy,a,0.25,9,22,11); isoArchWinL(g,cx,cy,a,0.75,9,22,11);
   isoArchWinL(g,cx,cy,a,0.25,9,7,11);  isoArchWinL(g,cx,cy,a,0.75,9,7,11);
@@ -1296,9 +1378,11 @@ function bakeHouseC(){ // cream corner townhouse (a=28,b=24,h=44)
   const [c,g]=bCanvas(116,116);
   const cx=56, cy=106, a=28, b=24, h=44;
   isoPrism(g,cx,cy+3,a+3,b+3,4,'#c9b28a','#b89e74','#8a744e',PAL.out);
-  isoPrism(g,cx,cy,a,b,h,'#e8dcc0','#e8dcc0','#c8b898',PAL.out);
-  isoDitherL(g,cx,cy,a,h,22,'#f5ecd8'); isoDitherR(g,cx,cy,b,h,14,'#d8c8a8');
-  isoCoursesL(g,cx,cy,a,h,9,'#d8c8a8');
+  // PASS 11b: sunlit cream plaster with warm sand-wash shading + golden base band
+  isoPrism(g,cx,cy,a,b,h,'#ecd8ac','#f2e0b8','#c8a878',PAL.out);
+  isoDitherL(g,cx,cy,a,h,22,'#f8ecc8'); isoDitherR(g,cx,cy,b,h,14,'#d8bc90');
+  isoCoursesL(g,cx,cy,a,h,9,'#d8bc90');
+  isoQuadL(g,cx,cy,a,0,1,0,3,'#c9a24f'); isoQuadR(g,cx,cy,b,0,1,0,3,'#a8853e'); // golden base band
   // teal arched trim band
   isoQuadL(g,cx,cy,a,0,1,22,24,PAL.tealD);
   isoQuadL(g,cx,cy,a,0,1,23.5,24,'#2fb8a8');
@@ -1323,9 +1407,12 @@ function bakeAptBlock(){ // tall 3-story Baghdad apartment (a=32,b=30,h=66)
   const [c,g]=bCanvas(136,150);
   const cx=62, cy=140, a=30, b=28, h=66;
   isoPrism(g,cx,cy+3,a+3,b+3,4,'#c9b28a','#b89e74','#8a744e',PAL.out);
-  isoPrism(g,cx,cy,a,b,h,'#d4ae6c','#d4ae6c','#a8854e',PAL.out);
-  isoDitherL(g,cx,cy,a,h,30,'#e8cc92'); isoDitherR(g,cx,cy,b,h,20,'#c09858');
-  isoCoursesL(g,cx,cy,a,h,11,'#c09858'); isoCoursesR(g,cx,cy,b,h,11,'#987840');
+  // PASS 11b: warm sunlit cream-ochre high-rise with mint-teal spandrel bands per floor
+  isoPrism(g,cx,cy,a,b,h,'#dcb878','#e4c284','#b08a4c',PAL.out);
+  isoDitherL(g,cx,cy,a,h,30,'#eccf94'); isoDitherR(g,cx,cy,b,h,20,'#c49a58');
+  isoCoursesL(g,cx,cy,a,h,11,'#c49a58'); isoCoursesR(g,cx,cy,b,h,11,'#9c7c40');
+  for(let f=0;f<3;f++){ const z0=4+f*20; // mint-teal floor spandrel bands
+    isoQuadL(g,cx,cy,a,0,1,z0,z0+2,'#2a9d8f'); isoQuadR(g,cx,cy,b,0,1,z0,z0+2,'#1f7268'); }
   // stacked balconies + glowing warm windows on BOTH faces (3 floors)
   for(let f=0;f<3;f++){ const z0=6+f*20;
     isoArchWinL(g,cx,cy,a,0.18,8,z0+6,10); isoArchWinL(g,cx,cy,a,0.5,8,z0+6,10); isoArchWinL(g,cx,cy,a,0.82,8,z0+6,10);
@@ -1350,9 +1437,10 @@ function bakeChaiShop(){ // chai-khana tea house (a=30,b=26,h=30)
   const [c,g]=bCanvas(124,108);
   const cx=58, cy=98, a=30, b=26, h=30;
   isoPrism(g,cx,cy+3,a+3,b+3,4,'#c9b28a','#b89e74','#8a744e',PAL.out);
-  isoPrism(g,cx,cy,a,b,h,'#d8c090','#d8c090','#a89060',PAL.out);
-  isoDitherL(g,cx,cy,a,h,20,'#e8d4a8');
-  isoCoursesL(g,cx,cy,a,h,9,'#c8b080');
+  // PASS 11b: deep terracotta tea-house walls — glowing amber windows POP against them
+  isoPrism(g,cx,cy,a,b,h,'#c07048','#cc7c50','#94502c',PAL.out);
+  isoDitherL(g,cx,cy,a,h,20,'#d88c5c');
+  isoCoursesL(g,cx,cy,a,h,9,'#a05830');
   // teal-and-cream striped iso awning
   isoAwningL(g,cx,cy,a,0,1,h+2,h-4,'#2a9d8f','#f5ecd8');
   isoAwningR(g,cx,cy,b,0,1,h+2,h-4,'#1f7268','#d8ccb0');
@@ -1385,9 +1473,10 @@ function bakeCornerShop(){ // Al-Sina'a electronics/bakery (a=28,b=26,h=32)
   const [c,g]=bCanvas(120,104);
   const cx=56, cy=94, a=28, b=26, h=32;
   isoPrism(g,cx,cy+3,a+3,b+3,4,'#c9b28a','#b89e74','#8a744e',PAL.out);
-  isoPrism(g,cx,cy,a,b,h,'#b06038','#b06038','#84462a',PAL.out);
-  isoCoursesL(g,cx,cy,a,h,6,'#8a4a28'); isoCoursesR(g,cx,cy,b,h,6,'#6e3a20');
-  isoDitherL(g,cx,cy,a,h,18,'#c47048');
+  // PASS 11b: golden-ochre corner shop with deep cedar-red trim
+  isoPrism(g,cx,cy,a,b,h,'#d8a850','#e0b25c','#a87c34',PAL.out);
+  isoCoursesL(g,cx,cy,a,h,6,'#b88c3c'); isoCoursesR(g,cx,cy,b,h,6,'#8c6626');
+  isoDitherL(g,cx,cy,a,h,18,'#e8c070');
   // teal trim + glowing display windows on both faces
   isoQuadL(g,cx,cy,a,0,1,h-4,h-1,PAL.tealD);
   isoQuadL(g,cx,cy,a,0,1,h-2,h-1,'#2fb8a8');
@@ -1448,25 +1537,41 @@ function bakeMosque(){ // grand mosque & minaret (a=34,b=34,h=44, minaret h=96)
   isoPrism(g,mx,my,7,7,96,'#c89058','#c89058','#a06838',PAL.out);
   for(let z=8;z<92;z+=10){ isoQuadL(g,mx,my,7,0,1,z,z+1,'#a87040');
     isoQuadL(g,mx,my,7,0.2,0.5,z+3,z+6,'#e0b078'); isoQuadL(g,mx,my,7,0.55,0.85,z+3,z+6,'#e0b078'); }
+  // PASS 11b: turquoise-and-gold mosaic tile band circling the minaret shaft
+  isoQuadL(g,mx,my,7,0,1,66,70,'#1f7268'); isoQuadL(g,mx,my,7,0,1,69,70,'#4fc4b5');
+  for(let i=0;i<3;i++) isoQuadL(g,mx,my,7,0.12+i*0.3,0.2+i*0.3,67,69,'#ffd76e');
   isoPrism(g,mx,my-96+2,9,9,4,'#b07848','#c89058','#a06838',null); // balcony ring
   isoPrism(g,mx,my-96,5,5,12,'#c89058','#d8a068','#a06838',null);
   isoDome(g,mx,my-108,10,8,PAL.teal,PAL.tealL,PAL.tealD);
+  for(let i=0;i<3;i++) isoQuadL(g,mx,my-108,10,0.3+i*0.16-0.02,0.3+i*0.16+0.02,1,6,'rgba(255,215,110,0.5)'); // gold mosaic ribs
   // main prayer hall
   isoPrism(g,cx,cy+3,a+3,b+3,4,'#c9b28a','#b89e74','#8a744e',PAL.out);
-  isoPrism(g,cx,cy,a,b,h,'#e0c898','#e0c898','#b09868',PAL.out);
-  isoDitherL(g,cx,cy,a,h,26,'#f0dcb0'); isoDitherR(g,cx,cy,b,h,16,'#c8b080');
-  isoCoursesL(g,cx,cy,a,h,9,'#d0b888'); isoCoursesR(g,cx,cy,b,h,9,'#a89060');
+  // PASS 11b: warm sunlit cream prayer hall with golden-ochre base course
+  isoPrism(g,cx,cy,a,b,h,'#e4cc9c','#ecd6a8','#b49a64',PAL.out);
+  isoDitherL(g,cx,cy,a,h,26,'#f4e2b8'); isoDitherR(g,cx,cy,b,h,16,'#ccb488');
+  isoCoursesL(g,cx,cy,a,h,9,'#d4bc8c'); isoCoursesR(g,cx,cy,b,h,9,'#ac9464');
+  isoQuadL(g,cx,cy,a,0,1,0,3,'#c9a24f'); isoQuadR(g,cx,cy,b,0,1,0,3,'#a8853e');
   // ornate arched entrance courtyard on the left face
   isoArchL(g,cx,cy,a,0.5,20,32,PAL.tealD,'#3a2a18');
   isoQuadL(g,cx,cy,a,0.32,0.68,26,28,PAL.gold);
-  // arched windows on both faces
+  // arched windows on both faces — PASS 11b: warm golden glowing interiors
   isoArchWinL(g,cx,cy,a,0.16,9,10,14); isoArchWinL(g,cx,cy,a,0.84,9,10,14);
   isoArchWinR(g,cx,cy,b,0.25,9,10,14); isoArchWinR(g,cx,cy,b,0.75,9,10,14);
+  for(const [wc,wb2,wh2] of [[a,0.16,10],[a,0.84,10],[b,0.25,9],[b,0.75,9]]){
+    const hw=wc===a?isoQuadL:isoQuadR; // warm amber glow core inside each arch
+    hw(g,cx,cy,wc,wh2-3,wh2+3,12,20,'#e8a840'); hw(g,cx,cy,wc,wh2-2,wh2+2,13,18,'#ffd76e'); }
   // ribbed turquoise dome centered on the roof diamond + crescent
   isoRoofDiamond(g,cx,cy-h,a-2,b-2,h,'#c8b080');
   isoDome(g,cx,cy-h+2,30,26,PAL.teal,PAL.tealL,PAL.tealD);
+  // PASS 11b: intricate turquoise-and-gold mosaic ribs radiating over the dome
+  for(let i=-3;i<=3;i++){ isoQuadL(g,cx,cy-h+2,30,0.5+i*0.085-0.014,0.5+i*0.085+0.014,2,20,'rgba(15,80,74,0.42)');
+    isoQuadL(g,cx,cy-h+2,30,0.5+i*0.085+0.016,0.5+i*0.085+0.026,2,20,'rgba(255,215,110,0.30)'); }
+  for(let z=4;z<20;z+=5) isoQuadL(g,cx,cy-h+2,30,0.22,0.78,z,z+1,'rgba(15,80,74,0.22)'); // horizontal mosaic courses
   // tile band around dome base
   for(let i=0;i<6;i++) isoQuadL(g,cx,cy,a,0.15+i*0.13,0.2+i*0.13,h-4,h-1,'#4fc4b5');
+  // PASS 11b: rooftop water tank + AC unit + laundry line beside the dome
+  isoPrism(g,cx-a+8,cy-(a-8)*0.5+2,4,3,7,'#5a8ad0','#3a6ab0','#2a4a80',PAL.out);
+  isoPrism(g,cx-a+2,cy-(a-2)*0.5+6,3,3,5,PAL.metalL,PAL.metal,PAL.metalD,null);
   return setIsoAnchor(c,cx,cy,a,b); }
 function bakeClockTower(){ // Baghdad Palm Fountain / Clock Tower landmark (a=22,b=22,h=72)
   const [c,g]=bCanvas(96,140);
@@ -1775,26 +1880,61 @@ function bakeIsoBarge(frame){
   isoQuadL(g,cx+2,cy+4,9,0.1,0.9,2,7,'#4fc4b5');
   isoPrism(g,cx+16,cy+10,7,6,8,'#e8b830','#e8b830','#c09020',PAL.out);
   isoQuadL(g,cx+16,cy+10,7,0.15,0.85,2,6,PAL.glass);
+  // ---- PASS 11a: warm woven reed shade canopy over the midship cargo ----
+  P(g,cx-8,cy-16,2,12,'#4a3320'); P(g,cx+8,cy-8,2,12,'#4a3320');
+  isoPoly(g,[[cx-12,cy-14],[cx+6,cy-5],[cx+12,cy-8],[cx-6,cy-17]],'#c8a058');
+  for(let i=0;i<6;i++) isoPoly(g,[[cx-11+i*3,cy-14.4+i*1.5],[cx-10.2+i*3,cy-14.7+i*1.5],[cx-4.2+i*3,cy-8.7+i*1.5],[cx-5+i*3,cy-8.4+i*1.5]],'#a87f40');
+  isoPoly(g,[[cx-12,cy-14],[cx+6,cy-5],[cx+6,cy-4],[cx-12,cy-13]],'#8a6a34');
   // wheelhouse + mast
   isoPrism(g,cx-24,cy+2,7,6,14,'#f5ecd8','#f5ecd8','#d8ccb0',PAL.out);
   isoQuadL(g,cx-24,cy+2,7,0.1,0.9,7,12,PAL.glassD);
   P(g,cx-24,cy-20,2,8,'#5a4028'); P(g,cx-26,cy-20,6,2,frame?PAL.gold:PAL.red);
-  // wake foam
+  // tiny warm glowing bow lantern
+  P(g,cx+26,cy-6,2,6,'#4a3320'); P(g,cx+27,cy-8,4,4,'#2a1c0e');
+  P(g,cx+28,cy-7,2,2,'#ffd050');
+  // gentle animated white V-wake ripples
   const fx=frame?0:2;
-  P(g,4,44,10+fx,2,'#cfe8f0'); P(g,10,47,14-fx,2,'#b8d8e8'); P(g,92,44,10,2,'#cfe8f0');
+  P(g,4,44,10+fx,2,'rgba(207,232,240,0.9)'); P(g,10,47,14-fx,1,'rgba(184,216,232,0.7)');
+  P(g,92,44,10-fx,2,'rgba(207,232,240,0.9)'); P(g,94,47,8+fx,1,'rgba(184,216,232,0.7)');
   return setIsoAnchor(c,cx,cy,30,16);
 }
 /* ---------- PASS 5: TRUE-ISO MASHOOF BOAT ---------- */
 function bakeIsoBoat(frame){
   const [c,g]=bCanvas(72,34);
   const cx=34, cy=26;
-  isoPrism(g,cx,cy,18,9,5,'#7a5a38','#8a6a40','#5a4028',PAL.out);
-  isoQuadL(g,cx,cy,18,0.05,0.95,3,5,'#9a7a50');
-  // woven cargo cover
-  isoPrism(g,cx-4,cy-1,8,6,6,'#c8a868','#d8b878','#a8854e',null);
-  isoQuadL(g,cx-4,cy-1,8,0.1,0.9,1,4,'#b89858');
-  P(g,cx+8,cy-12,2,7,'#5a4028'); P(g,cx+6,cy-12,6,2,frame?PAL.red:PAL.gold);
-  const fx=frame?0:2; P(g,2,28,8+fx,2,'#cfe8f0'); P(g,58,28,10-fx,2,'#b8d8e8');
+  // ---- PASS 11b: graceful curved dark-cedar Mashoof hull — long low reed-black boat
+  // with upswept pointed prows at BOTH ends and a crisp white waterline stripe ----
+  isoPrism(g,cx,cy,17,8,5,'#5a3c22','#6b4a2c','#463018',PAL.out);
+  isoQuadL(g,cx,cy,17,0.05,0.95,3,5,'#7a5636');           // sunlit cedar sheer stripe
+  isoQuadL(g,cx,cy,17,0.05,0.95,1.6,2.4,'#3a2814');       // waterline tar band
+  isoQuadL(g,cx,cy,17,0.06,0.94,2.4,3,'#e8e2d2');         // crisp pale waterline stripe
+  // gracefully upswept pointed prow tips (SW & NE ends) rising above the sheer
+  P(g,cx-14,cy+1,5,5,'#4a3320'); P(g,cx-13,cy-2,4,4,'#5a3f26'); P(g,cx-12,cy-4,3,3,'#6b4a2c');
+  P(g,cx+9,cy-4,5,5,'#4a3320'); P(g,cx+10,cy-7,4,4,'#5a3f26'); P(g,cx+11,cy-9,3,3,'#6b4a2c');
+  // PASS 11b: woven reed (mashoof) shade canopy — arched barrel roof over the midship,
+  // every boat gets one; crisp woven-reed ribbing + deep shadow underneath.
+  { const c0=cx-8, c1=cx+6, cyTop=cy-16;
+    isoPoly(g,[[c0,cy-6],[c1,cy+1],[c1,cy+3],[c0,cy-4]],'#3a2814'); // canopy shadow lip under mat
+    P(g,c0+1,cy-6,2,8,'#4a3320'); P(g,c1-3,cy-1,2,8,'#4a3320');    // canopy posts
+    // arched reed mat: stepped barrel curve from SW post to NE post
+    isoPoly(g,[[c0,cy-8],[c0+3,cy-13],[c1-4,cy-8],[c1,cy-3],[c1,cy-1],[c1-4,cy-6],[c0+3,cy-11],[c0,cy-6]],'#c8a058');
+    for(let i=0;i<=6;i++){ // woven reed ribs along the arch
+      const t=i/6, rx=c0+t*(c1-c0), ry=cy-8-Math.sin(t*Math.PI)*5;
+      P(g,rx,ry,2,3,i%2?'#a87f40':'#d8b068'); }
+    isoPoly(g,[[c0,cy-8],[c0+3,cy-13],[c1-4,cy-8],[c1,cy-3]],'rgba(255,240,200,0.25)'); // sunlit crown sheen
+  }
+  if(frame){
+    isoPrism(g,cx-2,cy-1,7,5,5,'#c8a868','#d8b878','#a8854e',null); // bundled cargo hold
+    isoQuadL(g,cx-2,cy-1,7,0.1,0.9,1,3,'#b89858');
+    P(g,cx-3,cy-2,9,1,'#8a6a34');
+  }
+  // tiny warm glowing bow lantern on a bent staff
+  P(g,cx+10,cy-11,2,7,'#4a3320'); P(g,cx+11,cy-13,4,4,'#2a1c0e');
+  P(g,cx+12,cy-12,2,2,'#ffd050'); P(g,cx+12.5,cy-11.5,1,1,'#fff0b0');
+  // gentle animated white V-wake ripples trailing astern
+  const fx=frame?0:2;
+  P(g,2,27,8+fx,2,'rgba(207,232,240,0.9)'); P(g,6,29,10-fx,1,'rgba(184,216,232,0.7)');
+  P(g,56,27,10-fx,2,'rgba(207,232,240,0.9)'); P(g,58,29,8+fx,1,'rgba(184,216,232,0.7)');
   return setIsoAnchor(c,cx,cy,24,10);
 }
 /* ---------- PASS 5: TRUE-ISO WOODEN PIER ---------- */
@@ -2534,6 +2674,29 @@ function drawGlasses(g,p){
   pxRect(g,43,39,9,1,fr);              // delicate bridge x=43..51
   pxLine(g,29,38,25,36,fr); pxLine(g,66,38,70,36,fr); // temples to the ears
 }
+/* ---- PASS 11b: 11/10 studio rim-light pass — a crisp 1px colored edge traced along
+   the shadow-side (right) silhouette of headwear/hair, cheek & shoulder, tinted to
+   match each character's scene: amber-gold (Baghdad), crimson-gold (China),
+   electric starlight (Dr. Samir / NASA). ---- */
+function drawRimLight(g,p,PR){
+  const rim = p.theme==='china' ? '#ffaa70' : p.theme==='nasa' ? '#80d4ff' : '#ffd880';
+  const img=g.getImageData(0,0,96,96), d=img.data;
+  const A=(x,y)=> (x<0||x>95||y<0||y>95) ? 0 : d[(y*96+x)*4+3];
+  const rc=parseInt(rim.slice(1,3),16), gc2=parseInt(rim.slice(3,5),16), bc=parseInt(rim.slice(5,7),16);
+  const put=(x,y)=>{ if(x<2||x>93||y<2||y>93) return;
+    const i=(y*96+x)*4;
+    d[i]=Math.round(d[i]*0.30+rc*0.70); d[i+1]=Math.round(d[i+1]*0.30+gc2*0.70);
+    d[i+2]=Math.round(d[i+2]*0.30+bc*0.70); d[i+3]=255; };
+  for(let y=12;y<96;y++){
+    let xr=-1;
+    for(let x=93;x>=10;x--){ if(A(x,y)>40){ xr=x; break; } }
+    if(xr<0) continue;
+    // only trace pixels that are opaque AND have background visible to their right
+    if(A(xr+1,y)>40) continue;
+    if(A(xr,y)>40) put(xr,y);
+  }
+  g.putImageData(img,0,0);
+}
 /* ---- orchestrator: STRICT 9-STAGE LAYERING ---- */
 function bakePortrait(p,mood){
   mood=mood||0;
@@ -2559,6 +2722,9 @@ function bakePortrait(p,mood){
   drawFrontHairAndHeadwear(g,p);
   // 8. glasses last over the eyes
   drawGlasses(g,p);
+  // 8b. PASS 11b: crisp 1px colored studio rim-light along the shadow-side (right)
+  // cheek, shoulder & hair/headwear edge — every bust gleams with rich 3D depth!
+  drawRimLight(g,p,PR);
   // 9. crisp 2px dark inner bevel frame
   pxRect(g,0,0,96,2,'rgba(22,13,7,0.9)'); pxRect(g,0,94,96,2,'rgba(22,13,7,0.9)');
   pxRect(g,0,0,2,96,'rgba(22,13,7,0.9)'); pxRect(g,94,0,2,96,'rgba(22,13,7,0.9)');
@@ -2573,8 +2739,96 @@ function paintPortrait(cvEl, p, mood){
   const g=cvEl.getContext('2d'); g.imageSmoothingEnabled=false;
   g.clearRect(0,0,cvEl.width,cvEl.height);
   g.drawImage(bakePortrait(p,mood),0,0,cvEl.width,cvEl.height);
-}function bakeAll(){
+}
+/* ---------- PASS 11a: LUSH COMPOUND COURTYARD PROPS (non-blocking decor) ---------- */
+function bakeFountain(frame){ // sparkling turquoise-tiled courtyard fountain
+  const [c,g]=bCanvas(56,52);
+  const cx=28, cy=44;
+  // octagonal turquoise-tiled basin (iso prism + inner water diamond)
+  isoPrism(g,cx,cy,14,11,7,'#d8c49a','#e2d0a8','#b09a70',PAL.out);
+  isoQuadL(g,cx,cy,14,0.05,0.95,1,3,'#2a9d8f'); // turquoise tile band
+  for(let i=0;i<5;i++) isoQuadL(g,cx,cy,14,0.1+i*0.18,0.13+i*0.18,1,3,'#1f7268');
+  isoRoofDiamond(g,cx,cy-7+1,11,8,7,'#3ea4ba'); // water surface
+  isoRoofDiamond(g,cx,cy-7+1.6,8,6,7,'#4db6cc');
+  // central brass spout column + animated droplets
+  P(g,cx-2,cy-22,4,14,'#c9a24f'); P(g,cx-1,cy-22,1,14,'#ffe090');
+  P(g,cx-4,cy-24,8,3,'#c9a24f');
+  const f=frame?0:1;
+  P(g,cx-7-f,cy-19+f*2,2,3,'rgba(160,230,245,0.9)'); P(g,cx+5+f,cy-18+f,2,3,'rgba(160,230,245,0.9)');
+  P(g,cx-9-f,cy-13+f*3,2,2,'rgba(200,244,250,0.8)'); P(g,cx+7+f,cy-12+f*2,2,2,'rgba(200,244,250,0.8)');
+  P(g,cx-1,cy-27+f,2,3,'#cfeef8'); // top jet sparkle
+  // rim highlight + water sparkle flecks
+  P(g,cx-10,cy-8,20,1,'rgba(255,244,210,0.5)');
+  P(g,cx-5+(f?2:0),cy-10,2,1,'rgba(255,255,255,0.85)'); P(g,cx+3-(f?2:0),cy-9,2,1,'rgba(255,255,255,0.7)');
+  return setIsoAnchor(c,cx,cy,14,11);
+}
+function bakePlanter(mag){ // bougainvillea / cypress planter box
+  const [c,g]=bCanvas(40,44);
+  const cx=20, cy=38;
+  isoPrism(g,cx,cy,9,7,8,'#b06a38','#c07a44','#8a5228',PAL.out); // terracotta box
+  isoQuadL(g,cx,cy,9,0.08,0.92,1.5,3,'#6b4a28');
+  if(mag){ // lush magenta bougainvillea cascade
+    P(g,cx-8,cy-20,16,10,'#2a6a34'); P(g,cx-6,cy-24,12,6,'#357a40');
+    let s=mag?91:17;
+    for(let i=0;i<16;i++){ s=(s*9301+49297)%233280; const x=cx-9+(s%18), y=cy-24+(s%13);
+      P(g,x,y,2,2,i%3?'#e83c9a':'#ff6ac0'); }
+    P(g,cx-10,cy-14,3,5,'#d8348e'); P(g,cx+8,cy-15,3,6,'#e83c9a'); // cascading sprays
+    P(g,cx-2,cy-26,4,2,'#357a40');
+  } else { // slender emerald cypress
+    for(let y=0;y<26;y++){ const w2=y<4?6-y : y>20? (y-20) : 4;
+      P(g,cx-w2/2,cy-8-y,w2,1,y%5<2?'#1f6a3a':'#2a8a4a'); }
+    P(g,cx-1,cy-34,2,3,'#2a8a4a');
+  }
+  return setIsoAnchor(c,cx,cy,9,7);
+}
+function bakeChaiRug(){ // cozy Iraqi chai rug + tiny brass tea table
+  const [c,g]=bCanvas(48,30);
+  // woven kilim rug (iso diamond, crimson + gold bands)
+  isoPoly(g,[[24,6],[44,16],[24,26],[4,16]],'#a83232');
+  isoPoly(g,[[24,8],[41,16.5],[24,24.5],[7,16.5]],'#c04040');
+  isoPoly(g,[[24,10],[37,16.5],[24,23],[11,16.5]],'#8a2828');
+  for(let i=0;i<4;i++){ P(g,20+i*2,13+i,2,2,'#e8b830'); P(g,26-i*2,13+i,2,2,'#e8b830'); }
+  P(g,23,15,3,3,'#f0d060');
+  // tiny brass tea table + steaming glass
+  P(g,30,8,2,8,'#8a6a34'); P(g,27,6,8,2,'#c9a24f'); P(g,28,5,6,1,'#ffe090');
+  P(g,30,1,3,4,'rgba(220,240,245,0.9)'); P(g,30,0,3,1,'#c06a20');
+  P(g,33,-2,1,3,'rgba(255,255,255,0.5)'); // steam wisp
+  return setIsoAnchor(c,24,16,20,10);
+}
+function bakeSpoolPallet(){ // stacked multicolored Bambu filament spool pallet
+  const [c,g]=bCanvas(48,40);
+  const cx=24, cy=32;
+  isoPrism(g,cx,cy,11,8,3,'#a07848','#b08858','#7a5a30',PAL.out); // wooden pallet
+  for(let u=0.15;u<0.9;u+=0.25) isoQuadL(g,cx,cy,11,u,u+0.06,0.5,3,'#6b4a28');
+  const SC=['#e8483c','#39d3f0','#f0a030','#8df04a','#c050e0','#ffd76e'];
+  // two stacked rows of vivid spools lying on their sides
+  for(let r=0;r<2;r++) for(let i=0;i<3;i++){
+    const sx=cx-9+i*7+(r?3:0), sy=cy-8-r*7;
+    P(g,sx,sy,6,6,'#2b2f36'); P(g,sx+1,sy+1,4,4,SC[(r*3+i)%6]);
+    P(g,sx+2,sy+2,2,2,'#2b2f36'); P(g,sx,sy,6,1,'rgba(255,255,255,0.25)'); }
+  return setIsoAnchor(c,cx,cy,11,8);
+}
+function bakeBench(){ // warm sandstone corniche bench with terracotta potted palms
+  const [c,g]=bCanvas(52,40);
+  const cx=26, cy=32;
+  // sandstone bench slab (iso prism) + carved legs
+  isoPrism(g,cx,cy,13,6,5,'#d8c49a','#e2d0a8','#b09a70',PAL.out);
+  isoQuadL(g,cx,cy,13,0.05,0.95,1,2,'#a8946a'); // seat shadow lip
+  P(g,cx-11,cy-2,4,5,'#b09a70'); P(g,cx+8,cy+2,4,5,'#8a7450');
+  // two tiny potted palms flanking the bench
+  for(const side of [-1,1]){ const px=cx+side*15;
+    isoPrism(g,px,cy+side*3,4,3,4,'#b06a38','#c07a44','#8a5228',null);
+    for(let i=0;i<5;i++){ const a2=-1+i*0.5;
+      P(g,px+a2*2.4,cy+side*3-8-Math.abs(a2),3,2,i%2?'#2a8a4a':'#35a05a'); }
+    P(g,px-1,cy+side*3-10,3,3,'#2a8a4a'); }
+  return setIsoAnchor(c,cx,cy,13,6);
+}
+function bakeAll(){
   bakeGround();
+  SPR.fountain=[bakeFountain(0),bakeFountain(1)];
+  SPR.planterMag=bakePlanter(1); SPR.planterCyp=bakePlanter(0);
+  SPR.chaiRug=bakeChaiRug(); SPR.spoolPallet=bakeSpoolPallet();
+  SPR.bench=bakeBench();
   SPR.hq=[null,bakeHQ(1),bakeHQ(2),bakeHQ(3)];
   SPR.wh=[null,bakeWarehouse(1),bakeWarehouse(2),bakeWarehouse(3)];
   SPR.pf=[null,bakePrintFarm(1),bakePrintFarm(2),bakePrintFarm(3)];
@@ -2754,7 +3008,14 @@ function starterCompound(){
   S.decor=[ {t:'palm',gx:10,gy:1},{t:'palm',gx:1,gy:9},{t:'palm',gx:9,gy:0},
             {t:'crate',gx:7,gy:5},{t:'crate',gx:9,gy:5},
             {t:'lamp',gx:4,gy:5},{t:'lamp',gx:8,gy:5},{t:'lamp',gx:1,gy:7},
-            {t:'potpalm',gx:4,gy:6},{t:'potpalm',gx:9,gy:2},{t:'potpalm',gx:6,gy:8} ];
+            {t:'potpalm',gx:4,gy:6},{t:'potpalm',gx:9,gy:2},{t:'potpalm',gx:6,gy:8},
+            // ---- PASS 11b: lush living courtyard props (purely visual, never block placement) ----
+            {t:'fountain',gx:5,gy:6},                             // sparkling fountain right in front of the HQ
+            {t:'chai',gx:4,gy:4},                                 // cozy chai rug & brass tea table beside the HQ
+            {t:'spools',gx:9,gy:4},                               // Bambu filament spool pallets by the warehouse
+            {t:'planterM',gx:1,gy:0},{t:'planterC',gx:3,gy:0},    // bougainvillea & cypress along the north wall
+            {t:'planterM',gx:11,gy:3},{t:'planterC',gx:11,gy:6},  // east wall garden
+            {t:'planterM',gx:0,gy:4},{t:'planterC',gx:0,gy:8} ];  // west wall garden
   genBuyers(); genBuyers();
 }
 /* ---------- PASS 6: WORLD MAP — MASSIVE 80x80 Baghdad metropolis + endless desert ---------- */
@@ -2929,6 +3190,11 @@ WORLD_PROPS.push({ t:'blamp', gx:19, gy:17 }, { t:'blamp', gx:20, gy:9 });
 // ---- PASS 8: riverside reed/palm clusters along the south bank (gy=17) ----
 for(const [rx2,ry2] of [[8,17],[11,17],[14,17],[23,17],[26,17],[29,17],[32,17],[17,18],[22,18]])
   WORLD_PROPS.push({ t:'reed', gx:rx2, gy:ry2 });
+// ---- PASS 11a: warm sandstone corniche benches & potted palms along the waterfront ----
+for(const bx4 of [10,16,25,31]) WORLD_PROPS.push({ t:'bench', gx:bx4, gy:9 });
+for(const bx4 of [10,26,31]) WORLD_PROPS.push({ t:'bench', gx:bx4, gy:17 });
+for(const px4 of [8,13,27,33]) WORLD_PROPS.push({ t:'potpalm', gx:px4, gy:9 });
+for(const px4 of [12,24,29]) WORLD_PROPS.push({ t:'potpalm', gx:px4, gy:17 });
 /* ---------- PASS 6: MASSIVE METROPOLIS GENERATION (deterministic mulberry32) ---------- */
 function mulberry32(a){ return function(){ a|=0; a=(a+0x6D2B79F5)|0; let t=Math.imul(a^(a>>>15),1|a);
   t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }; }
@@ -3039,7 +3305,16 @@ function desertFeature(gx,gy){
 }
 function isWater(gx,gy){ return isWorldWater(gx,gy); }
 function isRoad(gx,gy){ return isWorldRoad(gx,gy); }
-function isPaver(gx,gy){ return Math.abs(gx-5.5)<=2 && Math.abs(gy-4.5)<=2; }
+// PASS 11a: lush courtyard — central plaza + mosaic walkways from the Arched Gate to HQ,
+// branching toward the Bambu Print Farm, Warehouse & Muwallida. Purely visual!
+function isPaver(gx,gy){
+  if(Math.abs(gx-5.5)<=2 && Math.abs(gy-4.5)<=2) return true;      // central plaza
+  if(gx===5||gx===6) return gy>=0&&gy<=6;                          // gate→HQ walkway
+  if(gy===5&&gx>=2&&gx<=8) return true;                           // plaza→print farm branch
+  if(gy===3&&gx>=5&&gx<=9) return true;                           // plaza→warehouse branch
+  if(gx===8&&gy>=3&&gy<=8) return true;                           // warehouse→muwallida spine
+  return false;
+}
 function tileFree(gx,gy){
   if(gx<0||gy<0||gx>=GRID||gy>=GRID) return false;
   if(isWater(gx,gy)||isRoad(gx,gy)) return false;
@@ -3586,6 +3861,9 @@ function updateBirds(dt){
 }
 
 /* ---------- DRAW ---------- */
+/* ---- PASS 11b: Baghdad golden-hour warmth factor — peaks softly during late
+   afternoon, 0 during crisp morning/midday. Recomputed every frame in draw(). ---- */
+let SUNSET=0;
 let lastT=0;
 function frame(ts){
   const dt=Math.min(0.05,(ts-lastT)/1000||0.016); lastT=ts;
@@ -3597,6 +3875,8 @@ function draw(time){
   if(!W||!H) return;
   ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.imageSmoothingEnabled=false;
+  // ---- PASS 11b: gentle day-phase golden-hour warmth (0 = crisp morning, 1 = magic hour) ----
+  SUNSET = Math.max(0, Math.sin((S.dayT/DAY_LEN)*Math.PI*2 - Math.PI*0.7));
   // screen shake during airstrike impact
   let shx=0, shy=0;
   if(S.airstrike){ if(S.airstrike.phase==='impact') shx=(Math.random()-0.5)*7;
@@ -3652,6 +3932,30 @@ function draw(time){
       else spr=SPR.ground[((gx*7+gy*13)%3+3)%3];
     }
     ctx.drawImage(spr,wx,wy);
+    // ---- PASS 11b: RAZOR-CLEAN 2-lane isometric road markings — ONE golden dashed
+    // centerline strictly on the true seam between the two parallel lanes of each
+    // straight 2-lane road (NEVER intersections), plus whisper-subtle dark-sandstone
+    // curb shadows on the outer sidewalk edges. ZERO white ladder rungs, ZERO teeth! ----
+    if(isWorldRoad(gx,gy)&&!isWorldWater(gx,gy)){
+      const rNW=isWorldRoad(gx,gy-1)&&!isWorldWater(gx,gy-1);
+      const rSW=isWorldRoad(gx-1,gy)&&!isWorldWater(gx-1,gy);
+      const rNE=isWorldRoad(gx,gy+1)&&!isWorldWater(gx,gy+1);
+      const rSE=isWorldRoad(gx+1,gy)&&!isWorldWater(gx+1,gy);
+      // NW lane of a straight +gx avenue (road runs along gx): dash on the SW-edge seam
+      if(rNE&&!rNW&&rSW&&rSE){
+        ctx.strokeStyle='#ecd06c'; ctx.lineWidth=2; ctx.lineCap='round';
+        ctx.beginPath(); ctx.moveTo(wx+8,wy+20); ctx.lineTo(wx+24,wy+28); ctx.stroke();
+      }
+      // NE lane of a straight +gy avenue (road runs along gy): dash on the SE-edge seam
+      if(rSE&&!rSW&&rNW&&rNE){
+        ctx.strokeStyle='#ecd06c'; ctx.lineWidth=2; ctx.lineCap='round';
+        ctx.beginPath(); ctx.moveTo(wx+56,wy+20); ctx.lineTo(wx+40,wy+28); ctx.stroke();
+      }
+      // subtle 1px dark-sandstone curb shadow ONLY along the outer sidewalk edges
+      ctx.strokeStyle='rgba(28,18,10,0.35)'; ctx.lineWidth=1; ctx.lineCap='butt';
+      if(!rNW){ ctx.beginPath(); ctx.moveTo(wx+32,wy); ctx.lineTo(wx+64,wy+16); ctx.stroke(); }
+      if(!rSW){ ctx.beginPath(); ctx.moveTo(wx,wy+16); ctx.lineTo(wx+32,wy); ctx.stroke(); }
+    }
     // ---- PASS 10b: animated sunlit sparkle glints over water tiles ----
     if(isWorldWater(gx,gy) && !isBridge(gx,gy)){
       const gf=(wf+((gx*3+gy*5)%4))%4;
@@ -3660,15 +3964,42 @@ function draw(time){
   }
   // ---- PASS 10b: white-turquoise shoreline ripple foam along the sandstone
   // embankments (NE bank gy=9 edge & SW bank gy=17 edge + west quay gx=6) ----
+  // ---- PASS 11a: animated horizontal shimmering sunlit wave ripples drifting
+  // smoothly downstream (SE) across the whole living Tigris channel ----
+  { ctx.lineWidth=2; ctx.lineCap='round';
+    for(let row=0;row<3;row++){ // three shimmer bands across mid-channel
+      const gyR=11.5+row*1.6;
+      const drift=(time*0.9+row*2.3)%3; // downstream drift phase
+      const ra=0.16+Math.sin(time*1.8+row*1.4)*0.07;
+      ctx.strokeStyle='rgba(190,236,246,'+ra.toFixed(2)+')';
+      ctx.beginPath();
+      for(let k=-1;k<10;k++){
+        const gx0=8+((k*3+Math.floor(drift))%27);
+        const fx0=(drift%1)*3;
+        const x0=isoX(gx0+fx0,gyR)-TW/2+10, y0=isoY(gx0+fx0,gyR)+TH/2-4;
+        ctx.moveTo(x0,y0); ctx.lineTo(x0+22,y0+11);
+      }
+      ctx.stroke();
+      ctx.strokeStyle='rgba(120,190,214,'+(ra*0.6).toFixed(2)+')';
+      ctx.beginPath();
+      for(let k=0;k<9;k++){
+        const gx0=9+((k*3+Math.floor(drift)+1)%26);
+        const fx0=((drift+0.5)%1)*3;
+        const x0=isoX(gx0+fx0,gyR+0.7)-TW/2+12, y0=isoY(gx0+fx0,gyR+0.7)+TH/2-2;
+        ctx.moveTo(x0,y0); ctx.lineTo(x0+16,y0+8);
+      }
+      ctx.stroke(); } }
+  // ---- PASS 11a: crisp animated white-cyan shoreline foam gently lapping the banks ----
   { const fa=0.35+Math.sin(time*2.2)*0.12;
     ctx.strokeStyle='rgba(224,248,250,'+fa.toFixed(2)+')'; ctx.lineWidth=2;
     ctx.beginPath();
     for(let gx=7;gx<=33;gx++){
       if(isBridge(gx,10)) continue; // bridge deck interrupts the north bank foam
+      const bob=Math.sin(time*2.6+gx*0.9)*1.5; // gentle lapping bob
       const x0=isoX(gx,10)-TW/2, y0=isoY(gx,10);
-      ctx.moveTo(x0+6,y0+22); ctx.lineTo(x0+30,y0+30);
+      ctx.moveTo(x0+6,y0+22+bob); ctx.lineTo(x0+30,y0+30+bob);
       const x1=isoX(gx,17)-TW/2, y1=isoY(gx,17);
-      ctx.moveTo(x1+6,y1+2); ctx.lineTo(x1+30,y1+10);
+      ctx.moveTo(x1+6,y1+2-bob); ctx.lineTo(x1+30,y1+10-bob);
     }
     for(let gy=10;gy<=16;gy++){ // west harbor quay foam (water at gx=7)
       const x0=isoX(7,gy)-TW/2, y0=isoY(7,gy);
@@ -3686,26 +4017,34 @@ function draw(time){
       ctx.moveTo(x1+14,y1+6); ctx.lineTo(x1+26,y1+9);
     }
     ctx.stroke(); }
-  // ---- PASS 6B FIX 2: per-tile dashed avenue centerlines — a dash segment is drawn ONLY
-  // where BOTH adjacent road tiles are asphalt (!isWorldWater), so NO dashed line can EVER
-  // cross the blue Tigris or extend past the city boundary. ----
-  // PASS 10c: crisp warm cream/amber dashes (#e8d49a) run down the exact tile-center
-  // seams so the sleek dark boulevards read instantly as Baghdad avenues.
-  ctx.strokeStyle='rgba(232,212,154,.80)'; ctx.lineWidth=2; ctx.setLineDash([10,8]);
-  const dashOK=(ax,ay,bx2,by2)=>isWorldRoad(ax,ay)&&!isWorldWater(ax,ay)&&isWorldRoad(bx2,by2)&&!isWorldWater(bx2,by2);
-  ctx.beginPath();
-  for(let gx=vbX0;gx<=vbX1;gx++) for(let gy=vbY0;gy<=vbY1;gy++){
-    // gx-avenue: seam between (gx,gy) and (gx,gy+1) — both must be asphalt
-    if(dashOK(gx,gy,gx,gy+1)){ ctx.moveTo(isoX(gx,gy+0.5), isoY(gx,gy+0.5)); ctx.lineTo(isoX(gx+1,gy+1), isoY(gx+1,gy+1)); }
-    // gy-avenue: seam between (gx,gy) and (gx+1,gy) — both must be asphalt
-    if(dashOK(gx,gy,gx+1,gy)){ ctx.moveTo(isoX(gx+0.5,gy), isoY(gx+0.5,gy)); ctx.lineTo(isoX(gx+1,gy+1), isoY(gx+1,gy+1)); }
-  }
-  ctx.stroke();
-  ctx.setLineDash([]);
+  // ---- PASS 11a: avenue centerlines now drawn per-tile in the ground loop above
+  // (single-axis SPR.roadDashOv strips) — the old dual-axis batch path is REMOVED
+  // forever, eliminating the V-chevron artifact across every intersection. ----
   // ---- PASS 10b: carved stone arch shadows + buttresses beneath the bridge deck
   // so the Stone Tigris Bridge rises solidly out of the river ----
   for(let gy=10;gy<=16;gy++){
     const wx=isoX(19,gy)-TW/2, wy=isoY(19,gy);
+    // ---- PASS 11a: carved sandstone arch vaults + shadowed piers on the SE (downstream)
+    // face of the bridge, descending INTO the Tigris with water reflections beneath ----
+    { const sx=isoX(20,gy)-TW/2, sy=isoY(20,gy); // SE tile of the bridge pair
+      // dark vaulted arch openings carved into the sandstone substructure
+      for(const ax2 of [10,34]){
+        ctx.fillStyle='rgba(12,28,44,0.55)';
+        ctx.beginPath(); ctx.moveTo(sx+ax2,sy+22); ctx.lineTo(sx+ax2,sy+14);
+        ctx.quadraticCurveTo(sx+ax2+7,sy+6,sx+ax2+14,sy+14); ctx.lineTo(sx+ax2+14,sy+22);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle='rgba(226,206,164,0.7)'; ctx.lineWidth=2;
+        ctx.beginPath(); ctx.moveTo(sx+ax2-1,sy+22); ctx.lineTo(sx+ax2-1,sy+14);
+        ctx.quadraticCurveTo(sx+ax2+7,sy+5,sx+ax2+15,sy+14); ctx.lineTo(sx+ax2+15,sy+22);
+        ctx.stroke(); }
+      // shadowed stone pier between the arches + warm reflection ripples in the water
+      P(ctx,sx+26,sy+16,8,10,'rgba(150,126,88,0.8)');
+      P(ctx,sx+26,sy+15,8,2,'rgba(210,188,144,0.85)');
+      const rp=0.3+Math.sin(time*2.4+gy)*0.12;
+      ctx.strokeStyle='rgba(214,238,244,'+rp.toFixed(2)+')'; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.moveTo(sx+8,sy+28); ctx.lineTo(sx+24,sy+36); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(sx+34,sy+30); ctx.lineTo(sx+52,sy+39); ctx.stroke();
+    }
     // deep arch shadow band under the deck (downstream water line)
     ctx.fillStyle='rgba(14,34,54,0.38)';
     ctx.beginPath(); ctx.moveTo(wx+8,wy+18); ctx.lineTo(wx+32,wy+30); ctx.lineTo(wx+56,wy+18);
@@ -3751,6 +4090,9 @@ function draw(time){
   if(S.decor) for(const d of S.decor){ const tx=isoX(d.gx,d.gy), ty=isoY(d.gx,d.gy)+TH/2;
     if(!vis(tx,ty)) continue;
     if(d.t==='crate') isoShadow(tx,ty,12,12,6,0.22);
+    else if(d.t==='fountain') isoShadow(tx,ty,14,11,7,0.20);
+    else if(d.t==='spools') isoShadow(tx,ty,11,8,5,0.20);
+    else if(d.t==='chai') isoShadow(tx,ty,18,9,4,0.12);
     else if(d.t==='palm'){ // PASS 10b: soft dappled oval shade beneath the palm canopy
       ctx.fillStyle='rgba(30,16,6,0.22)'; ctx.beginPath();
       ctx.ellipse(tx+4,ty+2,15,6,0,0,7); ctx.fill();
@@ -3865,7 +4207,16 @@ function draw(time){
           ctx.drawImage(BRAND_IMG,sx,sy,14,14);
         }
       }
+      // ---- PASS 11b: NO brand plaque on the Print Farm — the sleek dark-charcoal shell,
+      // bright white 4-spool AMS & lime-green BAMBU fascia shine 100% unobstructed! ----
       if(b.t==='pf'&&Math.sin(time*6+b.id)>0){ ctx.fillStyle='#8df08d'; ctx.fillRect(tx-14,ty-22,3,3); }
+      // ---- PASS 11a: Muwallida copper exhaust — smooth animated rising smoke puffs ----
+      if(b.t==='pw'&&b.lv<3){ const ph=(time*0.7+b.id*0.3)%1;
+        const pux=tx+2, puy=ty-42-ph*16, pa=(1-ph)*0.45;
+        ctx.fillStyle='rgba(216,216,216,'+pa.toFixed(2)+')';
+        ctx.beginPath(); ctx.arc(pux,puy,3+ph*3,0,7); ctx.fill();
+        ctx.fillStyle='rgba(200,200,200,'+(pa*0.7).toFixed(2)+')';
+        ctx.beginPath(); ctx.arc(pux+3,puy-6,2+ph*2.4,0,7); ctx.fill(); }
       if(b.damaged){ const f=Math.floor(time*10)%2;
         const fy=ty-(B_ROOF[b.t]||32);
         ctx.fillStyle=f?'#f0a030':'#ff6a2a'; ctx.fillRect(tx-4,fy,8,6);
@@ -3876,6 +4227,13 @@ function draw(time){
       if(d.t==='palm'){ const f=Math.floor(time*1.5+d.gx)%2; ctx.drawImage(SPR.palm[f], Math.round(tx-36), Math.round(ty-101)); }
       else if(d.t==='lamp') ctx.drawImage(SPR.lamp, Math.round(tx-10), Math.round(ty-52));
       else if(d.t==='potpalm') ctx.drawImage(SPR.potpalm, Math.round(tx-18), Math.round(ty-40));
+      // ---- PASS 11a: lush courtyard props ----
+      else if(d.t==='fountain'){ const f=Math.floor(time*4)%2;
+        ctx.drawImage(SPR.fountain[f], Math.round(tx-SPR.fountain[f].ax), Math.round(ty-SPR.fountain[f].ay)); }
+      else if(d.t==='chai') ctx.drawImage(SPR.chaiRug, Math.round(tx-SPR.chaiRug.ax), Math.round(ty-SPR.chaiRug.ay));
+      else if(d.t==='spools') ctx.drawImage(SPR.spoolPallet, Math.round(tx-SPR.spoolPallet.ax), Math.round(ty-SPR.spoolPallet.ay));
+      else if(d.t==='planterM') ctx.drawImage(SPR.planterMag, Math.round(tx-SPR.planterMag.ax), Math.round(ty-SPR.planterMag.ay));
+      else if(d.t==='planterC') ctx.drawImage(SPR.planterCyp, Math.round(tx-SPR.planterCyp.ax), Math.round(ty-SPR.planterCyp.ay));
       else ctx.drawImage(SPR.crate, Math.round(tx-SPR.crate.ax), Math.round(ty-SPR.crate.ay));
     } else if(e.k==='w'){
       const w=e.o, p=e.p; const f=Math.floor(time*8)%2;
@@ -3890,7 +4248,7 @@ function draw(time){
       // ---- PASS 10b: warm golden finial halos on mosque & clock tower ----
       if(wb.spr==='mosque'||wb.spr==='clockTower'){
         const hx=tx+(wb.spr==='mosque'?25:0), hy=ty-(wb.spr==='mosque'?112:78);
-        const ha=0.14+Math.sin(time*2.4+wb.gx)*0.03;
+        const ha=0.14+Math.sin(time*2.4+wb.gx)*0.03+SUNSET*0.07; // PASS 11b golden-hour boost
         ctx.fillStyle='rgba(255,215,110,'+ha+')';
         ctx.beginPath(); ctx.ellipse(hx, hy, 10, 10, 0, 0, 7); ctx.fill();
         ctx.fillStyle='rgba(255,235,170,'+(ha*0.7)+')';
@@ -3904,21 +4262,24 @@ function draw(time){
       else if(wp.t==='hut') ctx.drawImage(SPR.hut, Math.round(tx-SPR.hut.ax), Math.round(ty-SPR.hut.ay));
       else if(wp.t==='streetlight'){
         ctx.drawImage(SPR.streetlight, Math.round(tx-9), Math.round(ty-60));
-        // ---- PASS 10b: warm golden lantern halo (soft layered pixel glow) ----
-        const la=0.16+Math.sin(time*2.6+wp.gx*1.7)*0.03;
+        // ---- PASS 10b: warm golden lantern halo (soft layered pixel glow)
+        // PASS 11b: halos brighten gently during golden hour ----
+        const la=0.16+Math.sin(time*2.6+wp.gx*1.7)*0.03+SUNSET*0.09;
         ctx.fillStyle='rgba(255,215,110,'+la+')';
         ctx.beginPath(); ctx.ellipse(tx, ty-50, 12, 12, 0, 0, 7); ctx.fill();
         ctx.fillStyle='rgba(255,235,170,'+(la*0.7)+')';
         ctx.beginPath(); ctx.ellipse(tx, ty-50, 6, 6, 0, 0, 7); ctx.fill(); }
       else if(wp.t==='signpost') ctx.drawImage(SPR.signpost, Math.round(tx-13), Math.round(ty-36));
+      else if(wp.t==='bench') ctx.drawImage(SPR.bench, Math.round(tx-SPR.bench.ax), Math.round(ty-SPR.bench.ay));
+      else if(wp.t==='potpalm') ctx.drawImage(SPR.potpalm, Math.round(tx-18), Math.round(ty-40));
       else if(wp.t==='pier') ctx.drawImage(SPR.pier, Math.round(tx-SPR.pier.ax), Math.round(ty-SPR.pier.ay));
       else if(wp.t==='reed') ctx.drawImage(SPR.reed, Math.round(tx-13), Math.round(ty-18));
       else if(wp.t==='bparaNW') ctx.drawImage(SPR.bpara, Math.round(isoX(19,wp.gy)-32), Math.round(isoY(19,wp.gy)-16)); // NW outer edge: top-corner anchor
       else if(wp.t==='bparaSE') ctx.drawImage(SPR.bpara, Math.round(isoX(20,wp.gy)-32), Math.round(isoY(20,wp.gy)));   // SE outer edge: left-corner anchor
       else if(wp.t==='blamp'){
         ctx.drawImage(SPR.blamp, Math.round(tx-9), Math.round(ty-54));
-        // ---- PASS 10b: glowing bridge-lamp golden halo ----
-        const la=0.16+Math.sin(time*2.2+wp.gy)*0.03;
+        // ---- PASS 10b: glowing bridge-lamp golden halo (PASS 11b: golden-hour boost) ----
+        const la=0.16+Math.sin(time*2.2+wp.gy)*0.03+SUNSET*0.09;
         ctx.fillStyle='rgba(255,215,110,'+la+')';
         ctx.beginPath(); ctx.ellipse(tx, ty-44, 11, 11, 0, 0, 7); ctx.fill();
         ctx.fillStyle='rgba(255,235,170,'+(la*0.7)+')';
@@ -4039,6 +4400,12 @@ function draw(time){
         ctx.fillStyle='rgba(70,60,55,.55)';
         for(let i=0;i<5;i++) ctx.fillRect(tx-30+i*14, ty-40-it*60-(i%2)*10, 12, 12);
       } } }
+  // ---- PASS 11b: whisper-light golden-amber sun wash during golden hour — the city
+  // stays bright, crisp & sunlit while gaining warm late-afternoon cinematic magic ----
+  if(SUNSET>0.01 && tier<2){
+    ctx.fillStyle='rgba(255,168,76,'+(SUNSET*0.11).toFixed(3)+')';
+    ctx.fillRect(-TW,-TH,TW*3,TH*3);
+  }
   ctx.restore(); // world transform
   /* ===== SCREEN-SPACE OVERLAYS ===== */
   ctx.fillStyle='rgba(255,200,80,'+(tier===2?0.01:0.04+Math.sin(time)*0.015)+')';
