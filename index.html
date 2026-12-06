@@ -6,124 +6,179 @@
 <title>Iraqi Filament Tycoon — Baghdad 3D-Print Empire</title>
 <style>
   html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#241a10; }
-  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  #app { position:relative; width:100%; height:100%; border-radius:0; overflow:hidden;
-         background:#e8c98a; font-family:'Segoe UI',Tahoma,Arial,sans-serif; user-select:none; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; border-radius:0 !important; }
+  #app { position:relative; width:100%; height:660px; overflow:hidden;
+         background:#ddb672; font-family:'Courier New',Consolas,'Lucida Console',monospace;
+         user-select:none; color:#ffe9b8; }
   #cv { position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; image-rendering:pixelated; }
-  /* ---------- TOP HUD ---------- */
+  /* ---------- SHARED 16-BIT PIXEL FRAME ---------- */
+  .pxframe { background:#2c1d12; border:2px solid #160d07;
+    box-shadow: inset 2px 2px 0 rgba(255,232,175,0.22), inset -2px -2px 0 rgba(15,8,4,0.65), 0 3px 0 #160d07; }
+  /* ---------- TOP HUD (carved timber + brass trim) ---------- */
   #topbar { position:absolute; top:0; left:0; right:0; display:flex; align-items:center; gap:6px;
-    padding:7px 10px; background:linear-gradient(#3a2a1c,#2b1e16); border-bottom:2px solid #c9a24f;
-    color:#ffe9b8; font-size:13px; z-index:20; flex-wrap:nowrap; overflow:hidden; }
-  .pill { display:inline-flex; align-items:center; gap:3px; background:#1d140d; border:1px solid #6b5335;
-    border-radius:10px; padding:2px 7px; white-space:nowrap; }
+    padding:7px 10px; color:#ffe9b8; font-size:13px; z-index:20; flex-wrap:nowrap; overflow:hidden;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,220,150,0.045) 0 2px, rgba(0,0,0,0) 2px 6px),
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.12) 0 1px, rgba(0,0,0,0) 1px 4px),
+      linear-gradient(#4a3320, #33221466 0, #2c1d12);
+    border-bottom:3px solid #d4aa4f; box-shadow:0 2px 0 #160d07, inset 0 -2px 0 rgba(15,8,4,0.5); }
+  .pill { display:inline-flex; align-items:center; gap:3px; background:#1d120a;
+    border:2px solid #160d07; box-shadow: inset 1px 1px 0 rgba(255,232,175,0.14), inset -1px -1px 0 rgba(0,0,0,0.5);
+    padding:2px 7px; white-space:nowrap; text-shadow:1px 1px 0 #160d07; }
   .pill b { color:#fff; }
-  .dot { width:8px; height:8px; border-radius:2px; display:inline-block; }
+  .dot { width:8px; height:8px; display:inline-block; border:1px solid #160d07; }
   #cashPill b { color:#8df08d; } #iqdPill { color:#d8c49a; font-size:10px; }
-  #rankPill { color:#ffd76e; border-color:#c9a24f; }
+  #rankPill { color:#ffd76e; border-color:#d4aa4f; }
   .spacer { flex:1; }
-  .spd { background:#4a3524; color:#ffe9b8; border:1px solid #6b5335; border-radius:6px; padding:2px 7px;
-    cursor:pointer; font-size:12px; }
-  .spd.on { background:#c9a24f; color:#241a10; font-weight:bold; }
+  .spd { background:#6e4d29; color:#ffe9b8; border:2px solid #160d07;
+    box-shadow: inset 1px 1px 0 rgba(255,232,175,0.3), inset -1px -1px 0 rgba(15,8,4,0.6), 0 2px 0 #160d07;
+    padding:2px 7px; cursor:pointer; font-size:12px; font-weight:bold; text-shadow:1px 1px 0 #160d07;
+    font-family:inherit; }
+  .spd:hover { background:#7f5c33; }
+  .spd:active { transform:translateY(2px); box-shadow: inset 1px 1px 0 rgba(15,8,4,0.6), 0 0 0 #160d07; }
+  .spd.on { background:#d4aa4f; color:#241a10; text-shadow:1px 1px 0 rgba(255,240,200,0.5); }
   /* ---------- BOTTOM BAR ---------- */
-  #botbar { position:absolute; bottom:0; left:0; right:0; display:flex; gap:6px; padding:6px 8px;
-    background:linear-gradient(#2b1e16,#1d140d); border-top:2px solid #c9a24f; z-index:20; align-items:center; }
-  .abtn { position:relative; background:linear-gradient(#7a5a34,#5a4024); color:#ffe9b8; border:1px solid #c9a24f;
-    border-radius:10px; padding:10px 15px; cursor:pointer; font-size:14px; font-weight:700; min-height:42px;
-    white-space:nowrap; transition:transform .12s, box-shadow .12s; }
-  .abtn:hover { background:linear-gradient(#8f6b3e,#6b4e2c); transform:translateY(-2px); box-shadow:0 3px 8px rgba(0,0,0,.4); }
-  .abtn.meds { border-color:#39d3f0; background:linear-gradient(#1e5a6a,#143c4a); color:#c8f4ff; }
-  .abtn.meds:hover { background:linear-gradient(#2a7488,#1c5266); }
+  #botbar { position:absolute; bottom:0; left:0; right:0; display:flex; gap:6px; padding:6px 8px; z-index:20;
+    align-items:center;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,220,150,0.045) 0 2px, rgba(0,0,0,0) 2px 6px),
+      linear-gradient(#33221a, #241710);
+    border-top:3px solid #d4aa4f; box-shadow:0 -2px 0 #160d07, inset 0 2px 0 rgba(15,8,4,0.5); }
+  .abtn { position:relative; background:#6e4d29; color:#ffe9b8; border:2px solid #160d07;
+    padding:9px 14px; cursor:pointer; font-size:13px; font-weight:800; letter-spacing:0.4px;
+    text-transform:uppercase; min-height:42px; white-space:nowrap; font-family:inherit;
+    text-shadow:1px 1px 0 #160d07;
+    box-shadow: inset 2px 2px 0 rgba(255,232,175,0.28), inset -2px -2px 0 rgba(15,8,4,0.65), 0 3px 0 #160d07; }
+  .abtn:hover { background:#7f5c33; }
+  .abtn:active { transform:translateY(2px);
+    box-shadow: inset 2px 2px 0 rgba(15,8,4,0.65), inset -1px -1px 0 rgba(255,232,175,0.2), 0 1px 0 #160d07; }
+  .abtn.meds { background:#1d6f7a; color:#c8f4ff; border-color:#160d07;
+    box-shadow: inset 2px 2px 0 rgba(77,230,245,0.35), inset -2px -2px 0 rgba(8,30,36,0.7), 0 3px 0 #160d07; }
+  .abtn.meds:hover { background:#25808d; }
   .abtn.meds.alert { animation:medspulse .7s infinite; border-color:#ff4ad8; }
-  @keyframes medspulse { 0%,100%{ box-shadow:0 0 0 0 rgba(255,74,216,.7);} 50%{ box-shadow:0 0 12px 4px rgba(255,74,216,.55);} }
-  .abtn.nasa { border-color:#6a9ae8; background:linear-gradient(#2a4a8a,#1c3260); color:#d8e8ff; }
-  .abtn.nasa:hover { background:linear-gradient(#3a5ea8,#26427a); }
-  .abtn .bdg { position:absolute; top:-7px; right:-7px; background:#d33; color:#fff; border-radius:9px;
-    font-size:10px; padding:1px 5px; border:1px solid #fff; font-weight:bold; }
+  @keyframes medspulse { 0%,100%{ box-shadow:0 0 0 0 rgba(255,74,216,.7), inset 2px 2px 0 rgba(77,230,245,.35);} 50%{ box-shadow:0 0 12px 4px rgba(255,74,216,.55), inset 2px 2px 0 rgba(77,230,245,.35);} }
+  .abtn.nasa { background:#234688; color:#d8e8ff;
+    box-shadow: inset 2px 2px 0 rgba(110,164,245,0.35), inset -2px -2px 0 rgba(10,20,45,0.7), 0 3px 0 #160d07; }
+  .abtn.nasa:hover { background:#2c55a0; }
+  .abtn .bdg { position:absolute; top:-8px; right:-8px; background:#c03028; color:#fff;
+    font-size:10px; padding:1px 5px; border:2px solid #160d07; box-shadow:1px 1px 0 #160d07; font-weight:bold; }
   #tickerWrap { position:absolute; bottom:62px; left:8px; width:min(430px, 60%); z-index:19; }
-  #tickerLog { max-height:110px; overflow-y:auto; background:rgba(20,13,8,.88); border:1px solid #6b5335;
-    border-radius:8px; padding:5px 8px; color:#e8d5ae; font-size:11px; display:none; }
+  #tickerLog { max-height:110px; overflow-y:auto; background:rgba(22,13,7,.92); border:2px solid #160d07;
+    box-shadow: inset 1px 1px 0 rgba(255,232,175,0.12), 0 2px 0 #160d07;
+    padding:5px 8px; color:#e8d5ae; font-size:11px; display:none; }
   #tickerLog.open { display:block; }
   #tickerLog div { padding:1px 0; border-bottom:1px dashed #3a2c1e; }
-  #tickerNow { background:rgba(20,13,8,.75); border:1px solid #6b5335; border-radius:8px; padding:3px 8px;
-    color:#ffd76e; font-size:11px; margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #tickerNow { background:rgba(22,13,7,.85); border:2px solid #160d07; box-shadow:0 2px 0 #160d07;
+    padding:3px 8px; color:#ffd76e; font-size:11px; margin-bottom:4px; white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis; text-shadow:1px 1px 0 #160d07; }
   /* ---------- BUILD MENU ---------- */
-  #buildmenu { position:absolute; left:8px; top:44px; width:250px; background:rgba(28,19,11,.94);
-    border:2px solid #c9a24f; border-radius:10px; padding:8px; color:#ffe9b8; z-index:25; display:none; }
+  #buildmenu { position:absolute; left:8px; top:44px; width:252px; background:#2c1d12;
+    border:2px solid #160d07; box-shadow: inset 2px 2px 0 rgba(255,232,175,0.2), inset -2px -2px 0 rgba(15,8,4,0.6), 0 3px 0 #160d07;
+    padding:8px; color:#ffe9b8; z-index:25; display:none; }
   #buildmenu.open { display:block; }
-  .bcard { display:flex; gap:8px; align-items:center; padding:5px; border:1px solid #4a3524; border-radius:8px;
-    margin-bottom:5px; cursor:pointer; background:#241a10; }
-  .bcard:hover { border-color:#ffd76e; }
+  .bcard { display:flex; gap:8px; align-items:center; padding:5px; border:2px solid #160d07;
+    box-shadow: inset 1px 1px 0 rgba(255,232,175,0.12);
+    margin-bottom:5px; cursor:pointer; background:#3f2a1a; }
+  .bcard:hover { border-color:#d4aa4f; }
   .bcard.sel { border-color:#8df08d; background:#22301c; }
   .bcard.dis { opacity:.45; cursor:not-allowed; }
   .bcard .bi { width:34px; height:34px; image-rendering:pixelated; flex:none; }
-  .bcard .bn { font-size:12px; font-weight:bold; } .bcard .bc { font-size:10px; color:#c9a24f; }
+  .bcard .bn { font-size:12px; font-weight:bold; text-shadow:1px 1px 0 #160d07; }
+  .bcard .bc { font-size:10px; color:#d4aa4f; }
   .bcard .bd { font-size:10px; color:#bfa87e; }
   /* ---------- INSPECTOR ---------- */
-  #inspector { position:absolute; left:8px; top:44px; width:250px; background:rgba(28,19,11,.94);
-    border:2px solid #c9a24f; border-radius:10px; padding:9px; color:#ffe9b8; z-index:25; display:none; }
+  #inspector { position:absolute; left:8px; top:44px; width:252px; background:#2c1d12;
+    border:2px solid #160d07; box-shadow: inset 2px 2px 0 rgba(255,232,175,0.2), inset -2px -2px 0 rgba(15,8,4,0.6), 0 3px 0 #160d07;
+    padding:9px; color:#ffe9b8; z-index:25; display:none; }
   #inspector.open { display:block; }
-  #inspector h3 { margin:0 0 4px; font-size:14px; color:#ffd76e; }
+  #inspector h3 { margin:0 0 4px; font-size:14px; color:#ffd76e; text-shadow:1px 1px 0 #160d07; }
   #inspector .idesc { font-size:11px; color:#cbb489; margin-bottom:6px; }
-  .ibtn { display:block; width:100%; margin:4px 0; padding:6px; border-radius:7px; border:1px solid #c9a24f;
-    background:linear-gradient(#7a5a34,#5a4024); color:#ffe9b8; cursor:pointer; font-size:12px; text-align:left; }
-  .ibtn:hover { background:linear-gradient(#8f6b3e,#6b4e2c); }
-  .ibtn.danger { border-color:#a55; background:linear-gradient(#6a2c22,#4a1e18); }
+  .ibtn { display:block; width:100%; box-sizing:border-box; margin:4px 0; padding:6px; border:2px solid #160d07;
+    white-space:normal; word-break:normal;
+    box-shadow: inset 1px 1px 0 rgba(255,232,175,0.25), inset -1px -1px 0 rgba(15,8,4,0.6), 0 2px 0 #160d07;
+    background:#6e4d29; color:#ffe9b8; cursor:pointer; font-size:12px; text-align:left; font-family:inherit;
+    font-weight:bold; text-shadow:1px 1px 0 #160d07; }
+  .ibtn:hover { background:#7f5c33; }
+  .ibtn:active { transform:translateY(2px); box-shadow: inset 1px 1px 0 rgba(15,8,4,0.6), 0 0 0 #160d07; }
+  .ibtn.danger { background:#6a2c22; border-color:#160d07; }
   .ibtn:disabled { opacity:.45; cursor:not-allowed; }
-  select.rsel { width:100%; background:#241a10; color:#ffe9b8; border:1px solid #6b5335; border-radius:6px;
-    padding:4px; font-size:11px; margin:3px 0; }
+  select.rsel { width:100%; background:#1d120a; color:#ffe9b8; border:2px solid #160d07;
+    box-shadow: inset 1px 1px 0 rgba(255,232,175,0.12);
+    padding:4px; font-size:11px; margin:3px 0; font-family:inherit; }
   /* ---------- MODALS ---------- */
-  .modal { position:absolute; inset:0; background:rgba(10,6,3,.62); z-index:40; display:none;
+  .modal { position:absolute; inset:0; background:rgba(10,6,3,.66); z-index:40; display:none;
     align-items:center; justify-content:center; }
   .modal.open { display:flex; }
-  .mbox { width:min(680px, 96%); max-height:calc(100% - 64px); overflow-y:auto; background:linear-gradient(#33241663, #241a10), #241a10;
-    background:#2b1e16; border:2px solid #c9a24f; border-radius:12px; padding:12px 14px; color:#ffe9b8; }
-  .mhead { display:flex; align-items:center; margin-bottom:8px; }
-  .mhead h2 { margin:0; font-size:17px; color:#ffd76e; flex:1; }
-  .mx { background:#5a4024; border:1px solid #c9a24f; color:#ffe9b8; border-radius:7px; cursor:pointer;
-    font-size:14px; padding:2px 9px; }
+  .mbox { width:min(680px, 96%); max-height:calc(100% - 64px); overflow-y:auto; background:#2c1d12;
+    border:2px solid #160d07; padding:0 0 12px;
+    box-shadow: inset 2px 2px 0 rgba(255,232,175,0.2), inset -2px -2px 0 rgba(15,8,4,0.6), 0 4px 0 #160d07; }
+  .mhead { display:flex; align-items:center; margin-bottom:8px; padding:8px 12px;
+    background:#1b655c; border-bottom:3px solid #d4aa4f;
+    box-shadow: inset 0 2px 0 #2fb8a8, inset 0 -2px 0 rgba(8,40,36,0.6); }
+  /* pixel-modal body padding (banner spans full mbox width) */
+  .mbox > :not(.mhead) { margin-left:14px; margin-right:14px; }
+  .mbox > .mhead { margin-top:0; }
+  .mhead h2 { margin:0; font-size:16px; color:#ffd76e; flex:1; text-transform:uppercase;
+    letter-spacing:1px; text-shadow:2px 2px 0 #0c3a34; }
+  .mx { background:#8a3226; border:2px solid #160d07; color:#ffe9b8; cursor:pointer;
+    font-size:13px; font-weight:bold; padding:2px 8px; font-family:inherit;
+    box-shadow: inset 1px 1px 0 rgba(255,180,150,0.3), 0 2px 0 #160d07; }
+  .mx:active { transform:translateY(2px); box-shadow:0 0 0 #160d07; }
+  .mbody { padding:0 14px; }
   .suprow { display:flex; gap:6px; margin-bottom:8px; }
-  .supcard { flex:1; background:#241a10; border:1px solid #4a3524; border-radius:9px; padding:6px; cursor:pointer;
-    text-align:center; }
-  .supcard.sel { border-color:#ffd76e; background:#33241a; box-shadow:0 0 8px #c9a24f55; }
+  .supcard { flex:1; background:#3f2a1a; border:2px solid #160d07; padding:6px; cursor:pointer; text-align:center; }
+  .supcard.sel { border-color:#ffd76e; background:#4a3320; box-shadow:0 0 8px #d4aa4f55; }
   .supcard canvas { image-rendering:pixelated; width:56px; height:56px; }
-  .supcard .sn { font-size:11px; font-weight:bold; } .supcard .sf { font-size:9px; color:#bfa87e; }
+  .supcard .sn { font-size:11px; font-weight:bold; text-shadow:1px 1px 0 #160d07; }
+  .supcard .sf { font-size:9px; color:#bfa87e; }
   .stars { color:#ffd76e; font-size:11px; letter-spacing:1px; }
   .optrow { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0; align-items:center; }
-  .opt { background:#241a10; border:1px solid #6b5335; border-radius:7px; padding:4px 9px; cursor:pointer;
-    font-size:12px; color:#ffe9b8; }
+  .opt { background:#3f2a1a; border:2px solid #160d07; padding:4px 9px; cursor:pointer;
+    font-size:12px; color:#ffe9b8; font-family:inherit; font-weight:bold; text-shadow:1px 1px 0 #160d07; }
   .opt.sel { border-color:#8df08d; background:#22301c; color:#c8ffc8; }
   .opt:disabled { opacity:.4; cursor:not-allowed; }
-  .hag { background:#1d140d; border:1px solid #6b5335; border-radius:9px; padding:8px; margin-top:6px; }
+  .hag { background:#1d120a; border:2px solid #160d07; box-shadow: inset 1px 1px 0 rgba(255,232,175,0.1);
+    padding:8px; margin-top:6px; }
   .hagrow { display:flex; justify-content:space-between; font-size:12px; padding:2px 0; }
-  .pbar { height:10px; background:#000; border:1px solid #6b5335; border-radius:5px; overflow:hidden; margin:3px 0 7px; }
-  .pbar > div { height:100%; background:linear-gradient(90deg,#d33,#fc3,#8df08d); transition:width .25s; }
-  input[type=range] { width:100%; accent-color:#c9a24f; }
+  .pbar { height:12px; background:#120a05; border:2px solid #160d07;
+    box-shadow: inset 1px 1px 0 rgba(0,0,0,0.6); overflow:hidden; margin:3px 0 7px; }
+  .pbar > div { height:100%;
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 6px, rgba(18,10,5,0.55) 6px 8px),
+      linear-gradient(90deg,#d33,#fc3,#8df08d);
+    transition:width .25s; }
+  input[type=range] { width:100%; accent-color:#d4aa4f; }
   .tacrow { display:flex; gap:5px; flex-wrap:wrap; margin-top:6px; }
-  .tac { background:linear-gradient(#7a5a34,#5a4024); border:1px solid #c9a24f; border-radius:7px;
-    color:#ffe9b8; padding:5px 8px; cursor:pointer; font-size:11px; }
-  .tac:hover { background:linear-gradient(#8f6b3e,#6b4e2c); }
+  .tac { background:#6e4d29; border:2px solid #160d07;
+    box-shadow: inset 1px 1px 0 rgba(255,232,175,0.25), 0 2px 0 #160d07;
+    color:#ffe9b8; padding:5px 8px; cursor:pointer; font-size:11px; font-family:inherit;
+    font-weight:bold; text-shadow:1px 1px 0 #160d07; }
+  .tac:hover { background:#7f5c33; }
+  .tac:active { transform:translateY(2px); box-shadow:0 0 0 #160d07; }
   .tac:disabled { opacity:.4; cursor:not-allowed; }
-  .tac.green { border-color:#8df08d; background:linear-gradient(#3a6a34,#2a4a24); }
-  .tac.red { border-color:#d88; background:linear-gradient(#6a2c22,#4a1e18); }
-  .buyer { display:flex; gap:8px; background:#241a10; border:1px solid #4a3524; border-radius:9px;
+  .tac.green { background:#3a6a34; border-color:#160d07; }
+  .tac.red { background:#6a2c22; border-color:#160d07; }
+  .buyer { display:flex; gap:8px; background:#3f2a1a; border:2px solid #160d07;
     padding:7px; margin-bottom:6px; cursor:pointer; align-items:center; }
-  .buyer:hover { border-color:#ffd76e; }
+  .buyer:hover { border-color:#d4aa4f; }
   .buyer canvas { image-rendering:pixelated; width:48px; height:48px; flex:none; }
   .buyer .binfo { flex:1; font-size:11px; }
-  .buyer .bname { font-weight:bold; font-size:12px; color:#ffd76e; }
-  .citybadge { background:#1d4a2a; border:1px solid #4a8a5a; color:#a8e8b8; border-radius:6px;
-    font-size:9px; padding:1px 5px; margin-left:4px; }
+  .buyer .bname { font-weight:bold; font-size:12px; color:#ffd76e; text-shadow:1px 1px 0 #160d07; }
+  .citybadge { background:#1d4a2a; border:2px solid #160d07; color:#a8e8b8;
+    font-size:9px; padding:1px 5px; margin-left:4px; font-weight:bold; }
   .expbar { font-size:10px; color:#bfa87e; }
   .logline { color:#8df08d; font-size:11px; margin-top:5px; min-height:14px; }
   .craftgrid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
-  .craftcell { background:#241a10; border:1px solid #4a3524; border-radius:8px; padding:7px; font-size:11px; }
+  .craftcell { background:#3f2a1a; border:2px solid #160d07; padding:7px; font-size:11px; }
   .craftcell b { color:#ffd76e; }
   #toasts { position:absolute; top:212px; right:8px; z-index:35; display:flex; flex-direction:column; gap:5px; }
-  .toast { background:rgba(28,19,11,.92); border:1px solid #c9a24f; border-radius:8px; padding:6px 10px;
-    color:#ffe9b8; font-size:12px; animation:tin .3s; max-width:280px; }
+  .toast { background:#2c1d12; border:2px solid #160d07;
+    box-shadow: inset 1px 1px 0 rgba(255,232,175,0.2), 0 2px 0 #160d07;
+    padding:6px 10px; color:#ffe9b8; font-size:12px; animation:tin .3s; max-width:280px;
+    font-weight:bold; text-shadow:1px 1px 0 #160d07; }
   @keyframes tin { from { transform:translateX(30px); opacity:0; } to { transform:none; opacity:1; } }
-  #hint { position:absolute; bottom:62px; right:8px; color:#5a4024; font-size:10px; z-index:15;
-    background:rgba(255,233,184,.55); border-radius:6px; padding:2px 6px; }
+  #hint { position:absolute; bottom:62px; right:8px; color:#3a2a18; font-size:10px; z-index:15;
+    background:rgba(255,233,184,.6); border:2px solid #160d07; padding:2px 6px; font-weight:bold; }
   /* ---------- GRIP / THREAT PILLS ---------- */
   #gripPill b.gOK{color:#8df08d} #gripPill b.gWarn{color:#ffd76e} #gripPill b.gBad{color:#ff4ad8; animation:gflash .5s infinite}
   @keyframes gflash{ 0%,100%{opacity:1} 50%{opacity:.35} }
@@ -131,46 +186,64 @@
   @keyframes pshake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-1.5px)} 75%{transform:translateX(1.5px)} }
   #thrPill b.tOK{color:#8df08d} #thrPill b.tWarn{color:#ffd76e} #thrPill b.tBad{color:#ff6a5a} #thrPill b.tCloak{color:#7ab8ff}
   /* ---------- QUEST TRACKER ---------- */
-  #questBox { position:absolute; top:46px; right:8px; width:245px; background:rgba(28,19,11,.93);
-    border:2px solid #c9a24f; border-radius:10px; padding:7px 9px; color:#ffe9b8; z-index:24; font-size:11px; }
-  #questBox .qh { display:flex; align-items:center; font-weight:bold; color:#ffd76e; font-size:12px; }
+  #questBox { position:absolute; top:46px; right:8px; width:245px; background:#2c1d12;
+    border:2px solid #160d07; box-shadow: inset 2px 2px 0 rgba(255,232,175,0.2), inset -2px -2px 0 rgba(15,8,4,0.6), 0 3px 0 #160d07;
+    padding:7px 9px; color:#ffe9b8; z-index:24; font-size:11px; }
+  #questBox .qh { display:flex; align-items:center; font-weight:bold; color:#ffd76e; font-size:12px;
+    text-shadow:1px 1px 0 #160d07; }
   #questBox .qh span { flex:1; }
-  #qMin { background:#4a3524; border:1px solid #c9a24f; color:#ffe9b8; border-radius:5px; cursor:pointer;
-    font-size:11px; padding:0 7px; font-weight:bold; }
+  #qMin { background:#6e4d29; border:2px solid #160d07; color:#ffe9b8; cursor:pointer;
+    font-size:11px; padding:0 7px; font-weight:bold; font-family:inherit;
+    box-shadow: inset 1px 1px 0 rgba(255,232,175,0.25), 0 2px 0 #160d07; }
   #questBox .qrow { padding:2px 0; border-bottom:1px dashed #3a2c1e; color:#d8c49a; }
   #questBox .qrow.done { color:#8df08d; }
   #questBox.min .qrow, #questBox.min .qfoot { display:none; }
-  #questBox .qfoot { font-size:10px; color:#c9a24f; margin-top:3px; }
+  #questBox .qfoot { font-size:10px; color:#d4aa4f; margin-top:3px; }
   /* ---------- GUIDE MODAL ---------- */
   .ggrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0; }
-  .gcard { background:#241a10; border:1px solid #4a3524; border-radius:10px; padding:9px 10px; font-size:11px; color:#d8c49a; }
-  .gcard b { color:#ffd76e; font-size:12.5px; display:block; margin-bottom:3px; }
-  .gstart { display:block; width:100%; margin-top:4px; padding:12px; font-size:16px; font-weight:800; border-radius:10px;
-    border:2px solid #8df08d; background:linear-gradient(#3a8a34,#2a5e24); color:#e8ffe0; cursor:pointer; }
-  .gstart:hover { background:linear-gradient(#4aa044,#347030); }
+  .gcard { background:#3f2a1a; border:2px solid #160d07; box-shadow: inset 1px 1px 0 rgba(255,232,175,0.12);
+    padding:9px 10px; font-size:11px; color:#d8c49a; }
+  .gcard b { color:#ffd76e; font-size:12.5px; display:block; margin-bottom:3px; text-shadow:1px 1px 0 #160d07; }
+  .gstart { display:block; width:100%; box-sizing:border-box; margin-top:4px; padding:12px; font-size:16px; font-weight:800;
+    white-space:normal; word-break:normal;
+    border:2px solid #160d07; background:#3a8a34; color:#e8ffe0; cursor:pointer; font-family:inherit;
+    text-transform:uppercase; letter-spacing:1px; text-shadow:1px 1px 0 #160d07;
+    box-shadow: inset 2px 2px 0 rgba(180,255,160,0.35), inset -2px -2px 0 rgba(15,40,12,0.6), 0 3px 0 #160d07; }
+  .gstart:hover { background:#4aa044; }
+  .gstart:active { transform:translateY(2px); box-shadow: inset 2px 2px 0 rgba(15,40,12,0.6), 0 1px 0 #160d07; }
   /* ---------- NASA MODAL ---------- */
-  .nasarow { display:flex; gap:10px; align-items:center; background:#241a10; border:1px solid #4a3524;
-    border-radius:10px; padding:9px; margin-bottom:8px; }
-  .nasarow canvas { image-rendering:pixelated; width:84px; height:84px; flex:none; border:1px solid #6b5335; border-radius:8px; }
-  .nbtn { display:block; width:100%; margin:6px 0; padding:9px 12px; border-radius:9px; border:1px solid #6a9ae8;
-    background:linear-gradient(#2a4a8a,#1c3260); color:#d8e8ff; cursor:pointer; font-size:13px; text-align:left; }
-  .nbtn:hover { background:linear-gradient(#3a5ea8,#26427a); }
+  .nasarow { display:flex; gap:10px; align-items:center; background:#3f2a1a; border:2px solid #160d07;
+    padding:9px; margin-bottom:8px; }
+  .nasarow canvas { image-rendering:pixelated; width:84px; height:84px; flex:none;
+    border:2px solid #160d07; box-shadow: inset 1px 1px 0 rgba(255,232,175,0.12); }
+  .nbtn { display:block; width:100%; box-sizing:border-box; margin:6px 0; padding:9px 12px; border:2px solid #160d07;
+    white-space:normal; word-break:normal;
+    background:#234688; color:#d8e8ff; cursor:pointer; font-size:13px; text-align:left; font-family:inherit;
+    font-weight:bold; text-shadow:1px 1px 0 #101c38;
+    box-shadow: inset 2px 2px 0 rgba(110,164,245,0.3), inset -2px -2px 0 rgba(10,20,45,0.6), 0 3px 0 #160d07; }
+  .nbtn:hover { background:#2c55a0; }
+  .nbtn:active { transform:translateY(2px); box-shadow: inset 2px 2px 0 rgba(10,20,45,0.6), 0 1px 0 #160d07; }
   .nbtn:disabled { opacity:.45; cursor:not-allowed; }
-  .threatbar { height:12px; background:#000; border:1px solid #6b5335; border-radius:6px; overflow:hidden; margin:4px 0 8px; }
-  .threatbar > div { height:100%; background:linear-gradient(90deg,#8df08d,#ffd76e,#ff5a4a); transition:width .3s; }
+  .threatbar { height:14px; background:#120a05; border:2px solid #160d07;
+    box-shadow: inset 1px 1px 0 rgba(0,0,0,0.6); overflow:hidden; margin:4px 0 8px; }
+  .threatbar > div { height:100%;
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,0) 0 6px, rgba(18,10,5,0.55) 6px 8px),
+      linear-gradient(90deg,#8df08d,#ffd76e,#ff5a4a);
+    transition:width .3s; }
   @media (max-width:980px){ #iqdPill, #rankPill{ display:none; } }
   @media (max-width:860px){
-    #topbar{ gap:3px; padding:5px 6px; font-size:11px; }
-    .pill{ padding:2px 5px; gap:2px; }
-    .spd{ padding:2px 5px; font-size:11px; }
-    #guideBtn{ padding:2px 6px; }
-    .abtn{ padding:6px 9px; font-size:12px; min-height:34px; font-weight:600; }
+    #topbar{ gap:2px; padding:5px 4px; font-size:11px; flex-wrap:nowrap; }
+    .pill{ padding:2px 4px; gap:2px; }
+    .spd{ padding:2px 4px; font-size:11px; white-space:nowrap; }
+    #guideBtn{ padding:2px 5px; white-space:nowrap; }
+    .abtn{ padding:6px 9px; font-size:11px; min-height:34px; font-weight:700; letter-spacing:0; }
     #questBox{ width:205px; font-size:10px; }
     .ggrid{ grid-template-columns:1fr; gap:5px; }
     .gcard{ padding:6px 8px; font-size:10px; }
     .gstart{ padding:9px; font-size:14px; }
-  }
-</style>
+    #botbar{ gap:4px; padding:5px 6px; }
+  }</style>
 </head>
 <body>
 <div id="app">
@@ -330,6 +403,17 @@ function bakeGround(){
   pg2.moveTo(32,29); pg2.lineTo(4,16); pg2.moveTo(60,16); pg2.lineTo(32,3); pg2.stroke();
   for(let i=0;i<6;i++){ P(pg2,10+(i*17)%44,7+(i*11)%18,2,1,'#b08a52'); }
   SPR.plaza=pl;
+  // ---- PASS 6: sun-drenched endless desert sand tiles (wind ripples, pebbles, dither) ----
+  SPR.desert=[];
+  for(let v=0;v<3;v++){
+    const d=mkC(TW,TH), dg=d.getContext('2d');
+    isoDiamond(dg, v===1?'#e2be7c':v===2?'#d8b26e':'#ddb672', v===1?'#d4ae68':'#d0a860');
+    let s3=9001+v*131;
+    for(let i=0;i<12;i++){ s3=(s3*9301+49297)%233280; const x=6+(s3%50), y=5+(s3%22);
+      P(dg,x,y,4,1,'#c8a058'); P(dg,x+1,y+1,2,1,'#e8c884'); } // wind ripple pairs
+    for(let i=0;i<5;i++){ s3=(s3*9301+49297)%233280; P(dg,8+(s3%48),6+(s3%20),2,1,'#b8935a'); }
+    SPR.desert.push(d);
+  }
   // desert outskirts sand with tufts & pebbles
   SPR.outerSand=[];
   for(let v=0;v<2;v++){
@@ -1167,6 +1251,25 @@ function bakeSignpost(){ const [c,g]=bCanvas(26,40);
   P(g,2,4,20,7,PAL.tealD); P(g,2,4,20,2,'#2fb8a8'); P(g,5,6,12,3,PAL.gold);
   P(g,6,14,16,6,'#8a6238'); P(g,8,16,10,2,'#d8c49a');
   return c; }
+function bakeHut(){ // PASS 6: mud-brick outskirt hut (a=24,b=22,h=26) + domed roof
+  const [c,g]=bCanvas(56,58); const cx=28, cy=40, a=24, b=22, h=24;
+  isoPrism(g,cx,cy,a,b,h,'#c8a468','#b08c50','#96743c',null);
+  isoRoofDiamond(g,cx,cy-h+3,a,b,'#d8b478');
+  // arched doorway + tiny window
+  P(g,cx-4,cy-h+10,7,10,'#3a2a18'); P(g,cx-4,cy-h+9,7,2,'#241a10');
+  P(g,cx+7,cy-h+12,4,4,'#241a10'); P(g,cx+8,cy-h+13,2,2,'#5a8aa0');
+  // roof parapet + reed matting stripes
+  P(g,cx-a+2,cy-h+4,a*2-4,2,'#a8854e');
+  for(let i=0;i<4;i++) P(g,cx-10+i*6,cy-h+6,3,1,'#b8945a');
+  return setIsoAnchor(c,cx,cy,a,b); }
+function bakeScrub(){ const [c,g]=bCanvas(24,16);
+  P(g,4,8,16,6,'#7a8a4a'); P(g,6,5,12,5,'#8a9a58'); P(g,2,10,6,4,'#6a7a3e'); P(g,16,10,6,4,'#6a7a3e');
+  P(g,8,6,4,2,'#a0b068'); P(g,13,8,3,1,'#a0b068'); P(g,10,12,4,2,'#556432');
+  return c; }
+function bakeRock(){ const [c,g]=bCanvas(26,18);
+  P(g,4,8,18,8,'#9a8a72'); P(g,6,4,14,6,'#b0a088'); P(g,3,11,6,5,'#8a7a62'); P(g,17,10,7,6,'#8a7a62');
+  P(g,8,5,6,2,'#c8b89a'); P(g,14,7,3,1,'#c8b89a'); P(g,6,13,5,2,'#6e604c'); P(g,16,13,5,2,'#6e604c');
+  return c; }
 function bakePed(kind,frame){ // 16x26 pedestrian, 2 walk frames
   const [c,g]=bCanvas(16,26);
   const lo=frame?1:0;
@@ -1476,6 +1579,7 @@ function bakeAll(){
   SPR.bazaarRow=bakeBazaarRow(); SPR.mosque=bakeMosque(); SPR.clockTower=bakeClockTower();
   SPR.bush=bakeBush(); SPR.boat=[bakeIsoBoat(0),bakeIsoBoat(1)];
   SPR.pier=bakeIsoPier(); SPR.streetlight=bakeStreetlight(); SPR.signpost=bakeSignpost();
+  SPR.hut=bakeHut(); SPR.scrub=bakeScrub(); SPR.rock=bakeRock();
   SPR.ped=[]; for(let k=0;k<4;k++){ SPR.ped.push([bakePed(k,0),bakePed(k,1)]); }
   SPR.isoCars=[]; for(let k=0;k<4;k++) for(let dir=0;dir<4;dir++) for(let f=0;f<2;f++) SPR.isoCars.push(bakeIsoCar(k,dir,f));
   SPR.bird=[bakeBird(0),bakeBird(1)];
@@ -1595,23 +1699,37 @@ function starterCompound(){
             {t:'potpalm',gx:4,gy:6},{t:'potpalm',gx:9,gy:2},{t:'potpalm',gx:6,gy:8} ];
   genBuyers(); genBuyers();
 }
-/* ---------- PASS 5: WORLD MAP — dense 36x36 Baghdad metropolis ---------- */
-const WORLD_MIN=-12, WORLD_MAX=23; // ground renders -12..23 (36x36 tiles)
+/* ---------- PASS 6: WORLD MAP — MASSIVE 80x80 Baghdad metropolis + endless desert ---------- */
+const WORLD_MIN=-34, WORLD_MAX=45; // ground renders -34..45 (80x80 tiles, viewport-culled)
+const CITY_MIN=-22, CITY_MAX=33;   // dense Baghdad city zone (-22..33 = 56x56!)
+function isCity(gx,gy){ return gx>=CITY_MIN&&gx<=CITY_MAX&&gy>=CITY_MIN&&gy<=CITY_MAX; }
 function isWorldWater(gx,gy){
-  // Tigris flows wide & diagonal across the south-east
-  if(gx>=7 && gy>=10 && gx-gy<=9) return true;
+  // Tigris flows wide & diagonal across the ENTIRE world, off the SE edge forever
+  if(gx>=7 && gy>=10 && gx-gy<=11 && gy-gx<=12) return true;
   return false;
 }
-function isMainRoad(gx,gy){ return (gy===GRID-1||gy===GRID) && gx>=WORLD_MIN && gx<=6; }        // inner front boulevard
-function isFeederRoad(gx,gy){ return (gy===-1||gy===-2) && gx>=WORLD_MIN && gx<=23; }           // inner north street
-function isFarNorthRoad(gx,gy){ return (gy===-7||gy===-8) && gx>=WORLD_MIN && gx<=23; }         // far north avenue
-function isFarSouthRoad(gx,gy){ return (gy===17||gy===18) && gx>=WORLD_MIN && gx<=5; }          // far south-west avenue
-function isCrossRoad(gx,gy){ return (gx===-1||gx===-2) && gy>=WORLD_MIN && gy<=23; }            // inner west avenue
-function isFarWestRoad(gx,gy){ return (gx===-7||gx===-8) && gy>=WORLD_MIN && gy<=23; }          // far west avenue
-function isEastRoad(gx,gy){ return (gx===13||gx===14) && gy>=WORLD_MIN && gy<=9; }              // inner east street
+// river-adjacent helper (for embankments & riverfront jetties)
+function isRiverAdjLand(gx,gy){
+  return isWorldWater(gx+1,gy)||isWorldWater(gx,gy+1)||isWorldWater(gx-1,gy)||isWorldWater(gx,gy-1);
+}
+// PASS 6B FIX 1: every avenue terminates cleanly at the city boundary (-22..33) and
+// NEVER crosses the Tigris — asphalt stops dead at the riverbank instead of shooting across water/desert!
+function inCityBounds(gx,gy){ return gx>=CITY_MIN&&gx<=CITY_MAX&&gy>=CITY_MIN&&gy<=CITY_MAX&&!isWorldWater(gx,gy); }
+function isMainRoad(gx,gy){ return (gy===GRID-1||gy===GRID) && gx>=CITY_MIN && gx<=6 && !isWorldWater(gx,gy); }        // inner front boulevard
+function isFeederRoad(gx,gy){ return (gy===-1||gy===-2) && gx>=CITY_MIN && gx<=23 && !isWorldWater(gx,gy); }           // inner north street
+function isFarNorthRoad(gx,gy){ return (gy===-7||gy===-8) && gx>=CITY_MIN && gx<=23 && !isWorldWater(gx,gy); }         // far north avenue
+function isFarSouthRoad(gx,gy){ return (gy===17||gy===18) && gx>=CITY_MIN && gx<=5 && !isWorldWater(gx,gy); }          // far south-west avenue
+function isCrossRoad(gx,gy){ return (gx===-1||gx===-2) && gy>=CITY_MIN && gy<=23 && !isWorldWater(gx,gy); }            // inner west avenue
+function isFarWestRoad(gx,gy){ return (gx===-7||gx===-8) && gy>=CITY_MIN && gy<=23 && !isWorldWater(gx,gy); }          // far west avenue
+function isEastRoad(gx,gy){ return (gx===13||gx===14) && gy>=CITY_MIN && gy<=9 && !isWorldWater(gx,gy); }              // inner east street
 function isDriveway(gx,gy){ return (gx===5||gx===6) && (gy===-1||gy===0); }
+// PASS 6B: east-bank avenues (gy=12..13, 18..19, 24..25, 32..33) exist ONLY east of the Tigris (gx 22..33)
+function isEastAveX(gx,gy){ return ((gy===12||gy===13)&&gx>=22) || ((gy===18||gy===19)&&gx>=26)
+  || ((gy===24||gy===25)&&gx>=20) || ((gy===32||gy===33)&&gx>=20); }
+function isEastAveY(gx,gy){ return (gx===26||gx===27||gx===32||gx===33) && gy>=CITY_MIN && gy<=CITY_MAX; }
 function isWorldRoad(gx,gy){ return isMainRoad(gx,gy)||isFeederRoad(gx,gy)||isFarNorthRoad(gx,gy)||isFarSouthRoad(gx,gy)
-  ||isCrossRoad(gx,gy)||isFarWestRoad(gx,gy)||isEastRoad(gx,gy)||isDriveway(gx,gy); }
+  ||isCrossRoad(gx,gy)||isFarWestRoad(gx,gy)||isEastRoad(gx,gy)||isDriveway(gx,gy)
+  ||(inCityBounds(gx,gy)&&(isEastAveX(gx,gy)||isEastAveY(gx,gy))); }
 function isPlazaTile(gx,gy){
   if(gx<0||gy<0||gx>=GRID||gy>=GRID) return false;
   return isPaver(gx,gy);
@@ -1673,10 +1791,12 @@ const WORLD_BUILDINGS = [
   { spr:'chaiShop',   gx: 0, gy:20, door:[ 0,19] },
   { spr:'houseA',     gx: 3, gy:20, door:[ 3,19] },
 ];
-// continuous riverbank stone embankment along EVERY land tile bordering the Tigris
+// continuous riverbank stone embankments along BOTH banks of the full-length Tigris
 const WORLD_EMBANK = [];
-for(let gx=7;gx<=18;gx++){ if(!isWorldWater(gx,9) && isWorldWater(gx,10)) WORLD_EMBANK.push({gx,gy:9,side:'SW'}); }
-for(let gy=10;gy<=23;gy++){ if(!isWorldWater(6,gy) && isWorldWater(7,gy)) WORLD_EMBANK.push({gx:6,gy,side:'SE'}); }
+for(let gx=7;gx<=45;gx++){ if(!isWorldWater(gx,9) && isWorldWater(gx,10)) WORLD_EMBANK.push({gx,gy:9,side:'SW'}); }
+for(let gy=10;gy<=45;gy++){ if(!isWorldWater(6,gy) && isWorldWater(7,gy)) WORLD_EMBANK.push({gx:6,gy,side:'SE'}); }
+for(let gy=10;gy<=45;gy++){ if(!isWorldWater(21,gy) && isWorldWater(20,gy)) WORLD_EMBANK.push({gx:21,gy,side:'NE'}); }
+for(let gx=21;gx<=45;gx++){ if(!isWorldWater(gx,20) && isWorldWater(gx,19)) WORLD_EMBANK.push({gx,gy:20,side:'NW'}); }
 // dense street life — every lamp, bush, palm & sign sits strictly on sidewalks/blocks, NEVER in asphalt!
 const WORLD_PROPS = [
   // riverside palm clusters + jetties + mashoof boats
@@ -1713,6 +1833,109 @@ const WORLD_PROPS = [
   { t:'streetlight', gx:12, gy: 2 }, { t:'streetlight', gx:15, gy: 0 }, { t:'streetlight', gx:15, gy: 5 },
   { t:'palm', gx:15, gy:-6 }, { t:'palm', gx:18, gy: 0 },
 ];
+/* ---------- PASS 6: MASSIVE METROPOLIS GENERATION (deterministic mulberry32) ---------- */
+function mulberry32(a){ return function(){ a|=0; a=(a+0x6D2B79F5)|0; let t=Math.imul(a^(a>>>15),1|a);
+  t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }; }
+const wGenOcc = new Set();
+for(const wb of WORLD_BUILDINGS){ wGenOcc.add(wb.gx+','+wb.gy); for(const d of wb.door) wGenOcc.add(d[0]+','+d[1]); }
+for(const wp of WORLD_PROPS){ wGenOcc.add(wp.gx+','+wp.gy); if(wp.t==='pier'||wp.t==='boat') wGenOcc.add('W'+wp.gx+','+wp.gy); }
+function wFree(gx,gy){
+  if(isWorldRoad(gx,gy)||isWorldWater(gx,gy)) return false;
+  if(gx>=0&&gy>=0&&gx<GRID&&gy<GRID) return false;
+  if(wGenOcc.has(gx+','+gy)) return false;
+  return true;
+}
+function wOcc(gx,gy){ wGenOcc.add(gx+','+gy); }
+// curated inner-city zone skipped by generation (hand-crafted blocks already live here)
+function inInnerZone(gx,gy){ return gx>=-11&&gx<=20&&gy>=-11&&gy<=21; }
+(function genMegacity(){
+  const rng = mulberry32(19790717);
+  const pick = arr => arr[Math.floor(rng()*arr.length)];
+  const HOUSES = ['houseA','houseB','houseC','aptBlock','cornerShop','chaiShop','bazaarRow'];
+  // ---- 1) PASS 6B FIX 3: breathable outer-city buildings — 2-tile spacing on most tiles
+  // (1-tile courtyard/sidewalk gaps just like the inner city), plus a strict 1-tile water
+  // clearance ring so ZERO buildings ever sit half-submerged on the riverbank! ----
+  const waterClear=(gx,gy)=>!isWorldWater(gx,gy)&&!isWorldWater(gx-1,gy)&&!isWorldWater(gx,gy+1)
+    &&!isWorldWater(gx+1,gy)&&!isWorldWater(gx,gy-1);
+  const genBlds=[];
+  for(let gy=CITY_MIN; gy<=CITY_MAX; gy++) for(let gx=CITY_MIN; gx<=CITY_MAX; gx++){
+    if(inInnerZone(gx,gy) || !wFree(gx,gy)) continue;
+    if(!waterClear(gx,gy)) continue; // riverbank stays 100% clear of buildings
+    // 2-tile checkerboard step: ~78% of tiles skip, leaving 1-tile breathing gaps
+    if(((gx+gy)&1)===0 && rng()<0.78) continue;
+    if(rng() < 0.10) continue; // extra organic thinning
+    const spr = rng()<0.12 ? 'aptBlock' : pick(HOUSES);
+    genBlds.push({ spr, gx, gy, door:[gx, gy+1] });
+    wOcc(gx,gy);
+  }
+  for(const b of genBlds) WORLD_BUILDINGS.push(b);
+  // ---- 1b) courtyard date palms & bushes filling the open 1-tile gaps between outer blocks ----
+  for(let gy=CITY_MIN; gy<=CITY_MAX; gy++) for(let gx=CITY_MIN; gx<=CITY_MAX; gx++){
+    if(inInnerZone(gx,gy) || !wFree(gx,gy)) continue;
+    if(!waterClear(gx,gy)) continue;
+    // only a tile that is itself empty AND touches a generated building (a true courtyard gap)
+    let touches=false;
+    for(let dy=-1;dy<=1&&!touches;dy++) for(let dx=-1;dx<=1&&!touches;dx++)
+      if(wGenOcc.has((gx+dx)+','+(gy+dy))) touches=true;
+    if(!touches) continue;
+    if(rng()<0.16){ WORLD_PROPS.push({ t: rng()<0.55?'palm':'bush', gx, gy }); wOcc(gx,gy); }
+  }
+  // ---- 2) outer neighborhood landmarks: mosque domes & clock-tower plazas ----
+  const LANDMARKS = [[-18,-18],[-16,28],[28,-16],[30,26],[-20,8],[8,-19],[26,8],[-8,30],[30,-4],[-19,-4]];
+  for(const [lx,ly] of LANDMARKS){
+    if(!wFree(lx,ly)) continue;
+    WORLD_BUILDINGS.push({ spr: rng()<0.6?'mosque':'clockTower', gx:lx, gy:ly, door:[lx,ly+1] });
+    wOcc(lx,ly);
+  }
+  // ---- 3) 140+ outer props: lamps/palms/bushes/signs on free city tiles ----
+  let placed = 0, tries = 0;
+  while(placed < 150 && tries < 4000){
+    tries++;
+    const gx = CITY_MIN + Math.floor(rng()*(CITY_MAX-CITY_MIN+1));
+    const gy = CITY_MIN + Math.floor(rng()*(CITY_MAX-CITY_MIN+1));
+    if(!wFree(gx,gy)) continue;
+    const r = rng();
+    const t = r<0.34 ? 'streetlight' : r<0.62 ? 'palm' : r<0.86 ? 'bush' : 'signpost';
+    WORLD_PROPS.push({ t, gx, gy }); wOcc(gx,gy); placed++;
+  }
+  // ---- 4) riverside jetties + mashoof boats along BOTH banks of the great river ----
+  for(let gy=11; gy<=44; gy+=3){
+    // SW bank (land at gx=6 bordering water at gx=7)
+    if(wFree(6,gy) && !wGenOcc.has('W6,'+gy)){
+      WORLD_PROPS.push({ t:'pier', gx:6, gy }); wOcc(6,gy); wGenOcc.add('W6,'+gy);
+      const bgy = gy+1;
+      if(isWorldWater(7,bgy)){ WORLD_PROPS.push({ t:'boat', gx:7, gy:bgy }); wGenOcc.add('W7,'+bgy); }
+    }
+    // NE bank (land at gx=21 bordering water at gx=20)
+    if(wFree(21,gy) && !wGenOcc.has('W21,'+gy)){
+      WORLD_PROPS.push({ t:'pier', gx:21, gy }); wOcc(21,gy); wGenOcc.add('W21,'+gy);
+      const bgy = gy+1;
+      if(isWorldWater(20,bgy)){ WORLD_PROPS.push({ t:'boat', gx:20, gy:bgy }); wGenOcc.add('W20,'+bgy); }
+    }
+  }
+  // ---- 5) city→desert transition ring: mud-brick outskirt huts & scrub ----
+  for(let i=0;i<26;i++){
+    const side = Math.floor(rng()*4);
+    let gx, gy;
+    if(side===0){ gx=CITY_MIN+Math.floor(rng()*10); gy=CITY_MIN+Math.floor(rng()*4); }
+    else if(side===1){ gx=CITY_MAX-9+Math.floor(rng()*10); gy=CITY_MIN+Math.floor(rng()*4); }
+    else if(side===2){ gx=CITY_MIN+Math.floor(rng()*4); gy=CITY_MAX-9+Math.floor(rng()*10); }
+    else { gx=CITY_MIN+Math.floor(rng()*4); gy=CITY_MIN+Math.floor(rng()*4); }
+    if(!wFree(gx,gy)) continue;
+    WORLD_PROPS.push({ t: rng()<0.5?'hut':'scrub', gx, gy }); wOcc(gx,gy);
+  }
+  // ---- 6) endless desert: lone palm oases, scrub & rocks in the sand ring ----
+  for(let i=0;i<46;i++){
+    const gx = WORLD_MIN + Math.floor(rng()*(WORLD_MAX-WORLD_MIN+1));
+    const gy = WORLD_MIN + Math.floor(rng()*(WORLD_MAX-WORLD_MIN+1));
+    if(isCity(gx,gy)) continue;
+    if(isWorldWater(gx,gy)||isWorldRoad(gx,gy)) continue;
+    if(wGenOcc.has(gx+','+gy)) continue;
+    const r = rng();
+    WORLD_PROPS.push({ t: r<0.3?'palm' : r<0.7?'scrub' : 'rock', gx, gy });
+    wGenOcc.add(gx+','+gy);
+  }
+})();
 function isWater(gx,gy){ return isWorldWater(gx,gy); }
 function isRoad(gx,gy){ return isWorldRoad(gx,gy); }
 function isPaver(gx,gy){ return Math.abs(gx-5.5)<=2 && Math.abs(gy-4.5)<=2; }
@@ -2123,16 +2346,22 @@ function workerPos(w){
 /* ---------- PASS 5: LIVING METROPOLIS SIM (peds, multi-avenue traffic) ---------- */
 const CHAI_SPOT=[5,-2], GATE_SPOT=[5.5,-0.5], SQ_SPOT=[5.5,1.2];
 const DOOR_SPOTS = WORLD_BUILDINGS.map(b=>b.door);
-// avenue centerlines (between tile pairs)
-const AVENUE_GY = [-8,-2,GRID-1,17]; // top-row index of each 2-tile gx-avenue (lanes: row & row+1)
-const AVENUE_GX = [-8,-2,13];        // left-col index of each 2-tile gy-avenue (lanes: col & col+1)
+// avenue centerlines (between tile pairs) — PASS 6: extended across the 56x56 megacity
+const AVENUE_GY = [-19,-13,-7,-1,GRID-1,18,24,12,18,24,32]; // top-row index of each 2-tile gx-avenue
+const AVENUE_GX = [-19,-13,-7,-1,14,20,26,32];              // left-col index of each 2-tile gy-avenue
 function laneBoundsX(gy){
-  if(gy>=10) return [WORLD_MIN+0.5, 5.2]; // stops cleanly on asphalt before Tigris bank (gx=6)
-  return [WORLD_MIN+0.5, 22.2];
+  if(gy===12) return [22.8, 32.2];   // east-bank avenue: only across the Tigris (gx 22..33)
+  if(gy===18) return [26.8, 32.2];   // east-bank avenue: only across the Tigris (gx 26..33)
+  if(gy>=10) return [-20.5, 5.2];    // west-of-river: stops cleanly on asphalt before Tigris bank (gx=6)
+  if(gy>=24) return [-20.5, 4.2];    // west-of-river: stops before river (gx=5)
+  return [-20.5, 32.2];              // full cross-city avenue
 }
 function laneBoundsY(gx){
-  if(gx>=12) return [WORLD_MIN+0.5, 8.4]; // east street stops cleanly before Tigris bank (gy=9)
-  return [WORLD_MIN+0.5, 22.2];
+  if(gx>=12) return [-20.5, 8.4];    // east street stops cleanly before Tigris bank (gy=9)
+  if(gx>=26) return [-20.5, 23.2];   // east-bank avenue: only gy<=24
+  if(gx>=20) return [-20.5, 11.2];   // east-bank avenue: only gy<=12
+  if(gx>=14) return [-20.5, 9.2];    // inner east street: gy<=9
+  return [-20.5, 32.2];              // full cross-city avenue
 }
 function pickRoute(){
   const r=Math.random();
@@ -2150,7 +2379,7 @@ function pickRoute(){
 }
 function spawnPeds(){
   S.peds=[];
-  for(let i=0;i<22;i++){
+  for(let i=0;i<28;i++){
     const p={ kind:i%4, path:pickRoute(), pi:0, t:0, pause:Math.random()*3, x:0, y:0 };
     const a=p.path[0]; p.x=a[0]; p.y=a[1];
     S.peds.push(p);
@@ -2172,8 +2401,8 @@ function updatePeds(dt){
 function pedPos(p){ return { x:isoX(p.x,p.y), y:isoY(p.x,p.y)+TH/2 }; }
 function spawnCars(){
   S.cars=[];
-  const kinds=[0,1,2,3,0,2,1,0,3,2,1,0];
-  for(let i=0;i<12;i++){
+  const kinds=[0,1,2,3,0,2,1,0,3,2,1,0,2,3,0,1,2,0,3,1,2,3,0,1];
+  for(let i=0;i<24;i++){
     const axisX = i%2===0;
     const dir = (i%4<2)?1:-1;
     const base = axisX ? AVENUE_GY[(i>>1)%AVENUE_GY.length] : AVENUE_GX[(i>>1)%AVENUE_GX.length];
@@ -2219,21 +2448,31 @@ function draw(time){
   if(S.airstrike){ if(S.airstrike.phase==='impact') shx=(Math.random()-0.5)*7;
     else shx=Math.sin(time*40)*1.2; shy=shx*0.5; }
   ctx.translate(shx,shy);
-  /* ===== LAYER 1: SKY + VIEWPORT-CULLED 36x36 GROUND ===== */
+  /* ===== LAYER 1: ENDLESS DESERT SKY + VIEWPORT-CULLED 80x80 MEGACITY GROUND ===== */
   const tier = S.grip<40?2 : S.grip<70?1 : 0;
   const sky=ctx.createLinearGradient(0,0,0,H);
-  if(tier===2){ sky.addColorStop(0,'#3a1050'); sky.addColorStop(0.5,'#6a1a70'); sky.addColorStop(1,'#4a1660'); }
-  else if(tier===1){ sky.addColorStop(0,'#f0d2b0'); sky.addColorStop(0.5,'#e8c0a8'); sky.addColorStop(1,'#d8b490'); }
-  else { sky.addColorStop(0,'#f5dfa8'); sky.addColorStop(0.5,'#e8c98a'); sky.addColorStop(1,'#d8b478'); }
+  if(tier===2){ sky.addColorStop(0,'#3a1050'); sky.addColorStop(0.5,'#5c1a68'); sky.addColorStop(1,'#4a1660'); }
+  else if(tier===1){ sky.addColorStop(0,'#e2be7c'); sky.addColorStop(0.5,'#dcb472'); sky.addColorStop(1,'#d6ae68'); }
+  else { sky.addColorStop(0,'#e2be7c'); sky.addColorStop(0.5,'#dcb472'); sky.addColorStop(1,'#d6ae68'); }
   ctx.fillStyle=sky; ctx.fillRect(-10,-10,W+20,H+20);
   ctx.save();
   ctx.translate(W/2,H/2); ctx.scale(cam.z,cam.z); ctx.translate(-cam.x,-cam.y);
   const wf=Math.floor(time*3)%4;
-  // ---- dense 36x36 ground with fast bounding-box culling ----
-  for(let gy=WORLD_MIN;gy<=WORLD_MAX;gy++) for(let gx=WORLD_MIN;gx<=WORLD_MAX;gx++){
+  // ---- exact visible tile bounding box from the 4 screen corners (±3 tile margin) ----
+  const c00=screenToTile(0,0), c10=screenToTile(W,0), c01=screenToTile(0,H), c11=screenToTile(W,H);
+  // PASS 6B FIX 1: NO clamping to WORLD_MIN/MAX — the desert is LITERALLY infinite.
+  // Tiles are drawn across the ENTIRE visible viewport (±3 tile margin), so there is
+  // ZERO map-edge seam at every pan & zoom, forever.
+  const vbX0=Math.min(c00.gx,c10.gx,c01.gx,c11.gx)-3;
+  const vbX1=Math.max(c00.gx,c10.gx,c01.gx,c11.gx)+3;
+  const vbY0=Math.min(c00.gy,c10.gy,c01.gy,c11.gy)-3;
+  const vbY1=Math.max(c00.gy,c10.gy,c01.gy,c11.gy)+3;
+  // ---- fast plaza/road proximity lookup (precomputed neighbor sets) ----
+  const nearStreet=(gx,gy)=>isWorldRoad(gx,gy+1)||isWorldRoad(gx,gy-1)||isWorldRoad(gx+1,gy)||isWorldRoad(gx-1,gy);
+  const nearBldg=(gx,gy)=>{ for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++) if(wGenOcc.has((gx+dx)+','+(gy+dy))) return true; return false; };
+  // ---- dense megacity ground: only ~350 visible tiles drawn per frame ----
+  for(let gy=vbY0;gy<=vbY1;gy++) for(let gx=vbX0;gx<=vbX1;gx++){
     const wx=isoX(gx,gy)-TW/2, wy=isoY(gx,gy);
-    const sx=(wx-cam.x)*cam.z+W/2, sy=(wy-cam.y)*cam.z+H/2;
-    if(sx<-90||sx>W+90||sy<-60||sy>H+60) continue;
     let spr;
     if(isWorldWater(gx,gy)) spr=SPR.water[wf];
     else if(isDriveway(gx,gy)) spr=SPR.paver;
@@ -2243,25 +2482,30 @@ function draw(time){
       if(isPaver(gx,gy)) spr=SPR.paver;
       else spr=SPR.ground[((gx*7+gy*13)%3+3)%3];
     }
+    else if(!isCity(gx,gy)){
+      // ---- Zone C: seamless endless Mesopotamian desert sand ----
+      spr=SPR.desert[((gx*7+gy*13)%3+3)%3];
+    }
     else {
-      const nearStreet = isMainRoad(gx,gy+1)||isMainRoad(gx,gy-1)||isFeederRoad(gx,gy+1)||isFeederRoad(gx,gy-1)
-        ||isFarNorthRoad(gx,gy+1)||isFarNorthRoad(gx,gy-1)||isFarSouthRoad(gx,gy+1)||isFarSouthRoad(gx,gy-1)
-        ||isCrossRoad(gx+1,gy)||isCrossRoad(gx-1,gy)||isFarWestRoad(gx+1,gy)||isFarWestRoad(gx-1,gy)
-        ||isEastRoad(gx+1,gy)||isEastRoad(gx-1,gy);
-      if(nearStreet) spr=SPR.sidewalk;
-      else if(WORLD_BUILDINGS.some(b=>Math.abs(b.gx-gx)<=1&&Math.abs(b.gy-gy)<=1)) spr=SPR.plaza;
+      if(nearStreet(gx,gy)) spr=SPR.sidewalk;
+      else if(nearBldg(gx,gy)) spr=SPR.plaza;
       else spr=SPR.ground[((gx*7+gy*13)%3+3)%3];
     }
     ctx.drawImage(spr,wx,wy);
   }
-  // ---- exact avenue centerlines along the shared border between each 2-tile road pair ----
+  // ---- PASS 6B FIX 2: per-tile dashed avenue centerlines — a dash segment is drawn ONLY
+  // where BOTH adjacent road tiles are asphalt (!isWorldWater), so NO dashed line can EVER
+  // cross the blue Tigris or extend past the city boundary. ----
   ctx.strokeStyle='rgba(242,226,170,.60)'; ctx.lineWidth=2; ctx.setLineDash([10,8]);
-  for(const [x0,x1,seamY] of [[WORLD_MIN,7,GRID],[WORLD_MIN,24,-1],[WORLD_MIN,24,-7],[WORLD_MIN,6,18]]){
-    ctx.beginPath(); ctx.moveTo(isoX(x0,seamY), isoY(x0,seamY)); ctx.lineTo(isoX(x1,seamY), isoY(x1,seamY)); ctx.stroke();
+  const dashOK=(ax,ay,bx2,by2)=>isWorldRoad(ax,ay)&&!isWorldWater(ax,ay)&&isWorldRoad(bx2,by2)&&!isWorldWater(bx2,by2);
+  ctx.beginPath();
+  for(let gx=vbX0;gx<=vbX1;gx++) for(let gy=vbY0;gy<=vbY1;gy++){
+    // gx-avenue: seam between (gx,gy) and (gx,gy+1) — both must be asphalt
+    if(dashOK(gx,gy,gx,gy+1)){ ctx.moveTo(isoX(gx,gy+0.5), isoY(gx,gy+0.5)); ctx.lineTo(isoX(gx+1,gy+1), isoY(gx+1,gy+1)); }
+    // gy-avenue: seam between (gx,gy) and (gx+1,gy) — both must be asphalt
+    if(dashOK(gx,gy,gx+1,gy)){ ctx.moveTo(isoX(gx+0.5,gy), isoY(gx+0.5,gy)); ctx.lineTo(isoX(gx+1,gy+1), isoY(gx+1,gy+1)); }
   }
-  for(const [y0,y1,seamX] of [[WORLD_MIN,24,-1],[WORLD_MIN,24,-7],[WORLD_MIN,10,14]]){
-    ctx.beginPath(); ctx.moveTo(isoX(seamX,y0), isoY(seamX,y0)); ctx.lineTo(isoX(seamX,y1), isoY(seamX,y1)); ctx.stroke();
-  }
+  ctx.stroke();
   ctx.setLineDash([]);
   /* ===== LAYER 2: GROUND OVERLAYS + EXACT ISOMETRIC CONTACT SHADOWS ===== */
   if(S.selBuilding){ ctx.strokeStyle='#ffd76e'; ctx.lineWidth=2; isoOutline(S.selBuilding.gx,S.selBuilding.gy); }
@@ -2301,8 +2545,9 @@ function draw(time){
     if(!vis(tx,ty)) continue;
     if(wp.t==='pier') isoShadow(tx,ty,28,10,6,0.20);
     else if(wp.t==='boat') isoShadow(tx,ty+2,22,9,5,0.18);
+    else if(wp.t==='hut') isoShadow(tx,ty,24,22,9,0.24);
     else { ctx.fillStyle='rgba(43,30,22,.22)'; ctx.beginPath();
-      ctx.ellipse(tx,ty+1,wp.t==='palm'?12:wp.t==='bush'?10:7,wp.t==='streetlight'?3:4.5,0,0,7); ctx.fill(); } }
+      ctx.ellipse(tx,ty+1,wp.t==='palm'?12:wp.t==='bush'||wp.t==='scrub'?10:wp.t==='rock'?9:7,wp.t==='streetlight'?3:4.5,0,0,7); ctx.fill(); } }
   ctx.fillStyle='rgba(43,30,22,.24)';
   for(const p of S.peds){ const pp=pedPos(p);
     ctx.beginPath(); ctx.ellipse(pp.x, pp.y+2, 6, 2.8, 0, 0, 7); ctx.fill(); }
@@ -2375,6 +2620,9 @@ function draw(time){
       const wp=e.o, tx=isoX(wp.gx,wp.gy), ty=isoY(wp.gx,wp.gy)+TH/2;
       if(wp.t==='palm'){ const f=((Math.floor(time*1.5+wp.gx)%2)+2)%2; ctx.drawImage(SPR.palm[f], Math.round(tx-36), Math.round(ty-101)); }
       else if(wp.t==='bush') ctx.drawImage(SPR.bush, Math.round(tx-14), Math.round(ty-16));
+      else if(wp.t==='scrub') ctx.drawImage(SPR.scrub, Math.round(tx-12), Math.round(ty-13));
+      else if(wp.t==='rock') ctx.drawImage(SPR.rock, Math.round(tx-13), Math.round(ty-14));
+      else if(wp.t==='hut') ctx.drawImage(SPR.hut, Math.round(tx-SPR.hut.ax), Math.round(ty-SPR.hut.ay));
       else if(wp.t==='streetlight') ctx.drawImage(SPR.streetlight, Math.round(tx-9), Math.round(ty-60));
       else if(wp.t==='signpost') ctx.drawImage(SPR.signpost, Math.round(tx-13), Math.round(ty-36));
       else if(wp.t==='pier') ctx.drawImage(SPR.pier, Math.round(tx-SPR.pier.ax), Math.round(ty-SPR.pier.ay));
@@ -2558,7 +2806,7 @@ cv.addEventListener('pointerup', e=>{
 });
 cv.addEventListener('wheel', e=>{
   e.preventDefault();
-  cam.z=Math.max(0.5,Math.min(2.2,cam.z*(e.deltaY<0?1.1:0.9)));
+  cam.z=Math.max(0.55,Math.min(2.2,cam.z*(e.deltaY<0?1.1:0.9)));
 },{passive:false});
 window.addEventListener('keydown', e=>{
   const k=e.key.toLowerCase();
@@ -2567,13 +2815,14 @@ window.addEventListener('keydown', e=>{
   if(k==='a'||k==='arrowleft') cam.x-=40/cam.z;
   if(k==='d'||k==='arrowright') cam.x+=40/cam.z;
   if(k==='+'||k==='=') cam.z=Math.min(2.2,cam.z*1.1);
-  if(k==='-') cam.z=Math.max(0.5,cam.z*0.9);
+  if(k==='-') cam.z=Math.max(0.55,cam.z*0.9);
   clampCam();
 });
 function clampCam(){
-  const m=26*TW/2;
-  cam.x=Math.max(-m,Math.min(m,cam.x));
-  cam.y=Math.max(-280,Math.min(m+280,cam.y));
+  // PASS 6: tight clamp — at z=0.55 & 1280x720 every screen corner stays 100%
+  // inside the 80x80 (-34..45) tile diamond, so the world edge is NEVER visible.
+  cam.x=Math.max(-750,Math.min(750,cam.x));
+  cam.y=Math.max(-120,Math.min(580,cam.y));
 }
 function handleClick(){
   // phantom hallucination buyer card (tier 3) — glitches away
@@ -2968,8 +3217,8 @@ function renderNasa(){
 bakeAll(); bakeDecor(); starterCompound(); spawnWorkers();
 spawnPeds(); spawnCars(); spawnBirds();
 cam.x=isoX(5.5,5.5); cam.y=isoY(5.5,5.5)+32; cam.z=W<=780?0.72:0.86;
-window.__TYCOON__.setZoom = z => { cam.z=Math.max(0.5,Math.min(2.2,z)); };
-window.__TYCOON__.setCam = (x,y) => { cam.x=x; cam.y=y; clampCam(); };
+window.__TYCOON__.setZoom = z => { cam.z=Math.max(0.55,Math.min(2.2,z)); };
+window.__TYCOON__.setCam = (x,y,z) => { cam.x=x; cam.y=y; if(z) cam.z=Math.max(0.55,Math.min(2.2,z)); clampCam(); };
 log('🏜 Welcome to Baghdad! Your filament compound awaits.');
 ticker('☀️ Baghdad, Day 1 — Import filament from China, print products, sell to Iraqi buyers!');
 refreshBadges(); refreshHUD(); refreshQuests();
